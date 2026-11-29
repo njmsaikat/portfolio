@@ -337,6 +337,15 @@ export const projects: Project[] = [
   },
   {
     type: "github",
+    name: "snap-orphans",
+    description:
+      "Finds and safely removes the disk space snapd leaves behind on Ubuntu: unused snap runtimes and bases, old disabled revisions and forgotten snapshots. One Python file using snapd's own API, read-only by default, with a dry run and per-category confirmation.",
+    url: "https://github.com/saikatnjm/snap-orphans",
+    language: "Python",
+    stars: 0,
+  },
+  {
+    type: "github",
     name: "routebd",
     description:
       "Dhaka bus route search (proof of concept): direct and one-transfer routes, an interactive map, a bus directory, stop explorer and fare calculator. Django REST Framework, PostgreSQL and Redis behind a Next.js and Leaflet front end.",
