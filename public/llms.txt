@@ -27,6 +27,8 @@ Python, JavaScript, TypeScript, PHP, HTML5, CSS3, Django, Django REST Framework,
 - SuperV — open-source Linux clipboard history manager that works like Win+V (Super+V shows the last 25 copied items), packaged for Debian/Ubuntu, Fedora/openSUSE and Arch: https://saikatnjm.github.io/superv/
 - Louder — GNOME Shell extension that boosts speaker volume up to 300% from Quick Settings: https://saikatnjm.github.io/louder/
 - SuperDot — open-source Linux emoji panel that works like Win+. (Super+. to search and type emoji, kaomoji and symbols), packaged for Debian/Ubuntu, Fedora/openSUSE and Arch: https://saikatnjm.github.io/superdot/
+- Tempo — super light GNOME Shell system monitor for the top bar (CPU and memory rings, temperature, internet speed, fans) with a music visualizer and desktop widgets, GNOME 42 to 51: https://saikatnjm.github.io/tempo/
+- Alcatraz — GNOME Shell extension for a Mac-style lock screen (desktop theme kept, sharp wallpaper, big clock near the top), GNOME 42 to 51: https://saikatnjm.github.io/alcatraz/
 
 ## Note on project visibility
 
@@ -61,7 +63,7 @@ Each guide is also available in Bangla at /bn/blog/<slug> and as Markdown at /bl
 ## Links
 
 - About Saikat Roy (canonical profile page): https://saikatroy.netlify.app/about
-- Product pages: https://saikatroy.netlify.app/projects/hisabbd, /projects/hottogol, /projects/bd-rail-ticket-alarm, /projects/bangladesh-healthcare-search, /projects/pujo-guide, /projects/bd-price-compare, /projects/dimly, /projects/superv, /projects/louder, /projects/superdot
+- Product pages: https://saikatroy.netlify.app/projects/hisabbd, /projects/hottogol, /projects/bd-rail-ticket-alarm, /projects/bangladesh-healthcare-search, /projects/pujo-guide, /projects/bd-price-compare, /projects/dimly, /projects/superv, /projects/louder, /projects/superdot, /projects/tempo, /projects/alcatraz
 - Portfolio: https://saikatroy.netlify.app
 - GitHub: https://github.com/njmsaikat
 - LinkedIn: https://www.linkedin.com/in/njmsaikat/
