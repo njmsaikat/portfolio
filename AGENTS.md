@@ -42,6 +42,7 @@ app/                 Routes (App Router)
   resume/            "/resume"         HTML résumé, print-styled (browser "Save as PDF" is the PDF)
   services/          "/services"       service hub; services/[slug]/ renders each `page` in data/services.ts
   work/[slug]/       "/work/<slug>"    case studies from data/caseStudies.ts (/work itself 301s to /portfolio-page)
+  tools/             "/tools"          free in-browser tools; tools/[slug]/ renders each tool in data/tools.ts
   blog/              "/blog"           post index; blog/[slug]/ renders content/blog/<slug>.mdx
   rss.xml/route.ts   "/rss.xml"        RSS feed (static GET route handler)
   opengraph-image.tsx                  build-time social images (also per page/post, via lib/og.tsx)
@@ -50,6 +51,7 @@ components/
   sections/          One component per home-page section (Hero, Expertise, About, Skills, Resume, Portfolio, Services, Testimonials, LatestPosts, Contact)
   ui/                Small presentational primitives (Button, Card, Badge, Section, icons)
   theme/             Hand-rolled dark/light/system theme (script + provider + toggle)
+  tools/             The interactive part of each /tools page (client components; CSS-only animations in globals.css)
   Header, Footer, ProjectCard, JsonLd, PrintButton
 content/blog/        Blog posts as MDX, each exporting `metadata` (see lib/posts.ts PostMeta)
 data/                ALL site content as typed TS objects (see below)

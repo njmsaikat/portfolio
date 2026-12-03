@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Local agent worktrees (gitignored) contain whole copies of the repo.
     ".claude/**",
+    // Third-party code copied in unmodified (with its licence).
+    "lib/vendor/**",
   ]),
 ]);
 

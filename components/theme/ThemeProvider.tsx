@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { sayHello } from "@/lib/consoleHello";
 
 type Theme = "light" | "dark" | "system";
 
@@ -38,6 +39,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       }
     };
     media.addEventListener("change", onChange);
+    sayHello();
     return () => media.removeEventListener("change", onChange);
   }, []);
 

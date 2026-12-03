@@ -561,3 +561,122 @@
     box-shadow: none;
   }
 }
+
+/* Tools (/tools/*): shared form controls and small, CSS-only feedback animations.
+   Nothing starts hidden (content is visible before JS), and every animation is
+   off under prefers-reduced-motion. */
+@layer components {
+  .tool-input {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border);
+    background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+    padding: 0.6rem 0.85rem;
+    font-size: 0.95rem;
+    color: var(--color-text);
+    outline: none;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .tool-input:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+  }
+  .tool-input[aria-invalid="true"] {
+    border-color: #dc2626;
+  }
+  .tool-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+  .tool-code {
+    overflow-x: auto;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-elevated);
+    padding: 1rem;
+    font-family: var(--font-technical), ui-monospace, monospace;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    white-space: pre;
+  }
+  .tool-seg {
+    border-radius: 9999px;
+    border: 1px solid var(--color-border);
+    padding: 0.35rem 0.85rem;
+    font-size: 0.85rem;
+    transition:
+      background 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .tool-seg[aria-pressed="true"],
+  .tool-seg[aria-selected="true"] {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+  .tool-bar {
+    height: 0.4rem;
+    border-radius: 9999px;
+    background: var(--color-accent);
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* A changed result settles into place (re-keyed elements replay it). */
+    .tool-pop {
+      animation: tool-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    /* "Copied" tick. */
+    .tool-tick {
+      animation: tool-tick 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    /* Live clock / "now" dot. */
+    .tool-pulse {
+      animation: tool-pulse 2s ease-out infinite;
+    }
+    /* Upcoming cron runs light up one after another. */
+    .tool-stagger > * {
+      animation: tool-pop 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .tool-stagger > :nth-child(2) { animation-delay: 60ms; }
+    .tool-stagger > :nth-child(3) { animation-delay: 120ms; }
+    .tool-stagger > :nth-child(4) { animation-delay: 180ms; }
+    .tool-stagger > :nth-child(5) { animation-delay: 240ms; }
+    /* Freshly generated secret key: characters sweep in. */
+    .tool-sweep {
+      animation: tool-sweep 0.5s steps(12, end);
+    }
+  }
+
+  @keyframes tool-pop {
+    from {
+      opacity: 0.35;
+      transform: translateY(3px);
+    }
+  }
+  @keyframes tool-tick {
+    from {
+      transform: scale(0.4);
+      opacity: 0.4;
+    }
+  }
+  @keyframes tool-pulse {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 55%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 0.55rem transparent;
+    }
+  }
+  @keyframes tool-sweep {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+}
