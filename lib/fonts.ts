@@ -12,6 +12,8 @@ export const technicalFont = JetBrains_Mono({
   weight: ["400", "500"],
   variable: "--font-technical",
   display: "swap",
+  // Not preloaded: small labels only, so it shouldn't compete with the body font.
+  preload: false,
 });
 
 // Bangla pages only (/bn/*): applied on the content wrapper, not globally.
@@ -20,4 +22,7 @@ export const banglaFont = Noto_Sans_Bengali({
   weight: ["400", "500", "600", "700"],
   variable: "--font-bangla",
   display: "swap",
+  // Not preloaded: a preload would fetch it (~105 KB) on every English page too.
+  // Its unicode-range means browsers download it only where Bangla text appears.
+  preload: false,
 });

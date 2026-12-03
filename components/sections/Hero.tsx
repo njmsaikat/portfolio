@@ -92,8 +92,8 @@ export function Hero() {
               <Image
                 src={profile.photo}
                 alt={`${profile.name}, ${profile.jobTitle} at ${profile.company}, in Dhaka`}
-                width={960}
-                height={1200}
+                width={880}
+                height={1100}
                 sizes="(max-width: 1024px) 384px, 440px"
                 fetchPriority="high"
                 loading="eager"

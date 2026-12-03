@@ -23,6 +23,8 @@ export const profile = {
   freelanceAvailable: true,
   photo: "/images/saikat-roy.jpg",
   photoSquare: "/images/saikat-roy-square.jpg",
+  // 128px copy for the small header and author-box avatars (the square one is 600px).
+  photoAvatar: "/images/saikat-roy-avatar.webp",
   // First software role was Aug 2020 (Dokmi BD) — bump this occasionally, not computed live.
   softwareSinceYear: 2020,
   yearsExperience: "6+",

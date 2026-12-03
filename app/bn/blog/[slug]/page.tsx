@@ -122,7 +122,7 @@ export default async function BanglaPostPage({ params }: Props) {
         <SeriesNav post={post} />
 
         <footer className="surface-panel mt-10 flex items-center gap-4 rounded-xl p-5">
-          <Image src={profile.photoSquare} alt="" width={56} height={56} className="h-14 w-14 rounded-full object-cover" />
+          <Image src={profile.photoAvatar} alt="" width={56} height={56} className="h-14 w-14 rounded-full object-cover" />
           <div>
             <p className="font-semibold">{profile.name}</p>
             <p className="text-sm text-[var(--color-text-muted)]">
