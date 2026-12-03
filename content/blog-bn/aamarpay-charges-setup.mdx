@@ -1,0 +1,97 @@
+export const metadata = {
+  title: "ওয়েবসাইটের জন্য aamarPay-এর চার্জ: ট্রানজ্যাকশন ফি, প্ল্যান আর যা যা লাগবে (২০২৬)",
+  seoTitle: "aamarPay চার্জ: ট্রানজ্যাকশন ফি, প্ল্যান আর রিকোয়ারমেন্ট (২০২৬)",
+  description:
+    "প্রতিটা প্ল্যানে aamarPay-এর প্রকাশিত ট্রানজ্যাকশন ফি (১.৭৫% থেকে ২.৭৫%), এককালীন ফি আর পেমেন্ট পাওয়ার নিয়ম, তারা কোন কাগজপত্র চায়, আর কী প্রকাশ করে না।",
+  date: "2026-12-03",
+  tags: ["পেমেন্ট", "aamarPay", "বাংলাদেশ"],
+  summary:
+    "aamarPay-এর প্রাইসিং পেজে তিনটা প্ল্যানের প্রতি ট্রানজ্যাকশনের ফি দেওয়া আছে: aamarGrowth-এ বিকাশ-নগদে ২.০০% আর কার্ডে ২.৫৫%, aamarEducation-এ (শুধু স্কুল, কলেজ, বিশ্ববিদ্যালয়) ১.৭৫% আর ১.৮৫%, আর Easy Trx-এ ২.২০% আর ২.৭৫%। প্রতিটা প্ল্যানে এককালীন, অফেরতযোগ্য একটা ফি আছে, লেখা \"Call For Price\", আর কোনো মাসিক ফি নেই।",
+  faqs: [
+    { question: "aamarPay প্রতি ট্রানজ্যাকশনে কত চার্জ নেয়?", answer: "aamarPay-এর প্রাইসিং পেজ অনুযায়ী aamarGrowth প্ল্যানে (SME আর বাড়তে থাকা ব্যবসার জন্য) Visa আর Mastercard-এ ২.৫৫% আর বিকাশ, নগদ ইত্যাদিতে ২.০০%, aamarEducation-এ (শুধু স্কুল, কলেজ, বিশ্ববিদ্যালয়) ১.৮৫% আর ১.৭৫%, আর Easy Trx-এ ২.৭৫% আর ২.২০%।" },
+    { question: "aamarPay-এর সেটআপ ফি কত?", answer: "aamarPay এটা প্রকাশ করে না। প্রাইসিং পেজের প্রতিটা প্ল্যানে এককালীন, অফেরতযোগ্য একটা ফি আছে, লেখা \"Call For Price\", তাই aamarPay-এর কাছ থেকে লিখিত কোটেশন নিন।" },
+    { question: "aamarPay-এর কি মাসিক ফি আছে?", answer: "না। aamarPay-এর প্রাইসিং পেজের প্রতিটা প্ল্যানে লেখা \"No Monthly Fee\", আর তাদের FAQ বলছে তারা মাসিক ফি বা কোনো লুকানো চার্জ নেয় না, তবে চার্জব্যাক হলে তাদের চার্জব্যাক পলিসির অনুপাতে চার্জ কাটা হয়।" },
+    { question: "aamarPay কত দিন পরপর মার্চেন্টকে টাকা দেয়?", answer: "aamarPay-এর FAQ অনুযায়ী তারা সপ্তাহে দুবার, কর্মদিবসে পেমেন্ট দেয়, আর ব্যাংক ছুটি, সাপ্তাহিক ছুটি বা সরকারি ছুটির দিনে দেয় না।" },
+    { question: "aamarPay-এর জন্য কী কী কাগজপত্র লাগে?", answer: "aamarPay-এর FAQ অনুযায়ী ট্রেড লাইসেন্স, TIN, VAT রেজিস্ট্রেশন (থাকলে), NID আর একটা ছবি, সাথে পার্টনারশিপ হলে পার্টনারশিপ ডিড, আর প্রাইভেট লিমিটেড কোম্পানির জন্য certificate of incorporation আর মেমোরেন্ডাম। এছাড়া aamarPay-এর আবেদন ফর্ম আর একটা bank sub-merchant registration ফর্ম পূরণ করতে হয়।" },
+  ],
+};
+
+aamarPay প্রতিটা প্ল্যানের ট্রানজ্যাকশন ফি প্রকাশ করে, তাই দামের দিক থেকে তুলনা করা সহজ। যা প্রকাশ করে না তা হলো এককালীন ফি, যেটা প্রতিটা প্ল্যানে লেখা "Call For Price"। এই লেখায় ফি, পেমেন্ট পাওয়া আর onboarding নিয়ে aamarPay অফিশিয়ালি যা বলে, সব এক জায়গায়। কোডের অংশটা আছে আমার [Django-তে aamarPay গাইডে](/bn/blog/aamarpay-django-integration)।
+
+> **সোর্স নিয়ে।** এখানকার সবকিছু aamarPay-এর নিজের সাইট থেকে, ৩ ডিসেম্বর ২০২৬-এ পড়া: [প্রাইসিং পেজ](https://www.aamarpay.com/pricing), [FAQ](https://aamarpay.com/index.php/faq) আর [API ডকুমেন্টেশন](https://aamarpay.readme.io/reference/overview)। aamarPay যা প্রকাশ করে না, এই লেখা ব্লগের সংখ্যা না বসিয়ে সেটা সরাসরি বলে দেয়। দাম বদলায়, তাই চুক্তির আগে aamarPay-এর সাথে কনফার্ম করে নিন।
+
+## aamarPay কত চার্জ নেয়
+
+aamarPay-এর [প্রাইসিং পেজে](https://www.aamarpay.com/pricing) তিনটা প্ল্যানের ট্রানজ্যাকশন ফি দেওয়া আছে:
+
+| প্ল্যান | কার জন্য | Visa ও Mastercard | বিকাশ, নগদ ইত্যাদি |
+| --- | --- | --- | --- |
+| **aamarGrowth** | "Best for SME & Growing Business" | প্রতি ট্রানজ্যাকশনে **২.৫৫%** | প্রতি ট্রানজ্যাকশনে **২.০০%** |
+| **aamarEducation** | "Only for School / College / University" | **১.৮৫%** | **১.৭৫%** |
+| **Easy Trx** | "Make Your Own Plan" | **২.৭৫%** | **২.২০%** |
+
+অর্থাৎ aamarGrowth-এ ৳১,০০০-এর একটা অর্ডারে কাস্টমার বিকাশে দিলে ফি ৳২০, কার্ডে দিলে ৳২৫.৫০ (VAT থাকলে তার আগে, পেজে VAT-এর কথা নেই)।
+
+প্রতিটা প্ল্যানে আরও লেখা আছে:
+
+- **এককালীন ফি, "Call For Price"**, অফেরতযোগ্য। aamarPay পরিমাণটা প্রকাশ করে না: "Get in touch and we will reach back to you with a quote."
+- **"No Monthly Fee"।**
+- **"All Payment Methods By Default"** আর **"No Additional Payment Method Fee"।**
+- **একটা স্টোর** অন্তর্ভুক্ত, প্রতিটা বাড়তি স্টোরে "Additional Charge", যার পরিমাণ প্রকাশ করা নেই।
+- EMI আর ডিসকাউন্ট অফার, SMS আর ইমেইলে ইনভয়েস, QR পেমেন্ট, পেমেন্ট লিংক, ট্রানজ্যাকশন অ্যালার্ট, পোর্টাল আর অ্যাপে স্টেটমেন্ট, আর একজন ডেডিকেটেড key account manager।
+
+পেজে **aamarSME** ("Best for SME Business") নামে আরেকটা প্ল্যানও আছে, তবে তার ট্রানজ্যাকশন ফি প্রকাশ করা নেই।
+
+**লুকানো চার্জ?** aamarPay-এর FAQ বলছে: "We do not charge monthly nor we have any hidden charges. But if any charge back happens through your merchant account, we will charge you back as per charge back policy ratio." সেই অনুপাত প্রকাশ করা নেই।
+
+## টাকা কবে পাবেন
+
+[FAQ](https://aamarpay.com/index.php/faq) অনুযায়ী aamarPay কর্মদিবস অনুযায়ী **সপ্তাহে দুবার** পেমেন্ট দেয়। "During bank holidays or weekly holiday or government declared holidays we do not disburse any payment." settlement-এর ব্যাংক অ্যাকাউন্ট বদলাতে নতুন তথ্য কোম্পানির প্যাডে সিল আর সই দিয়ে পাঠাতে হয়।
+
+ট্রানজ্যাকশন, settlement, রিফান্ড আর চার্জব্যাক দেখা যায় মার্চেন্ট প্যানেল বা aamarPay Merchant অ্যাপে।
+
+## aamarPay যে কাগজপত্র চায়
+
+aamarPay-এর FAQ-এ এগুলোর তালিকা আছে, সফট কপিতে পাঠাতে হয়:
+
+| কাগজ | কার লাগবে |
+| --- | --- |
+| ট্রেড লাইসেন্স | সবার |
+| TIN | সবার |
+| VAT রেজিস্ট্রেশন | "if any" |
+| NID | সবার |
+| ছবি (১ কপি) | সবার |
+| পার্টনারশিপ ডিড | পার্টনারশিপ, "where owners are more than one" |
+| Certificate of incorporation | প্রাইভেট লিমিটেড কোম্পানি |
+| মেমোরেন্ডাম (article memorandum) | প্রাইভেট লিমিটেড কোম্পানি |
+
+এরপর aamarPay আপনাকে তাদের **আবেদন ফর্ম** আর একটা **bank sub-merchant registration ফর্ম** পাঠায়, যেটা প্রিন্ট করে, সিল দিয়ে সই করে, স্ক্যান করে ইমেইলে ফেরত পাঠাতে হয়। সাথে চায় কোম্পানির নাম, যোগাযোগের ব্যক্তি, ইমেইল, ফোন, ঠিকানা, ডোমেইন নাম আর **hosting IP**।
+
+## কার্ড আর পেমেন্টের মাধ্যম
+
+- **কার্ড:** Visa বা Mastercard লোগোওয়ালা ডেবিট আর ক্রেডিট কার্ড, যদি ব্যাংক কার্ডটা অনলাইনে ব্যবহারের জন্য চালু রাখে।
+- **আন্তর্জাতিক কার্ড:** নেওয়া হয় শুধু "if it is issued by any bank"। "No virtual card or prepaid card will be allowed to avoid fraudulent activities."
+- **আন্তর্জাতিক পেমেন্ট:** প্রাইসিং পেজ অনুযায়ী বিদেশ থেকে পেমেন্ট নেওয়া যায় "with no additional integration costs on aamarPay's international payment gateway"।
+
+## রিফান্ড আর বিরোধ
+
+aamarPay-এর FAQ অনুযায়ী রিফান্ড হয় বিরোধ (dispute) ধরে: "We receive the dispute and investigate, if it is found valid we refund the payment to customer directly after checking with Bank or MFI & the merchant itself." তাদের পাবলিক API ডকুমেন্টেশনে রিফান্ডের কোনো API নেই, তাই ধরে নিন রিফান্ড হবে aamarPay-এর মাধ্যমে, আপনার নিজের অ্যাডমিন প্যানেল থেকে না।
+
+## API অ্যাক্সেস পাওয়া
+
+aamarPay-এর [API ডকুমেন্টেশন](https://aamarpay.readme.io/reference/overview) পাবলিক, সাইন আপের আগেই টেস্ট করার জন্য একটা sandbox-সহ, আর লাইভ অ্যাক্সেস আসে onboarding-এর পর। আমার [Django ইন্টিগ্রেশন গাইড](/bn/blog/aamarpay-django-integration) সেই ডক ধাপে ধাপে অনুসরণ করে, অর্ডারকে paid করার আগে প্রতিটা পেমেন্ট সার্ভার থেকে যাচাই করাসহ।
+
+## aamarPay-এর কাছে লিখিতভাবে যা জেনে নেবেন
+
+- [ ] আপনার প্ল্যানের এককালীন ফি।
+- [ ] ফিতে VAT ধরা আছে, নাকি আলাদা যোগ হবে।
+- [ ] aamarSME-এর রেট, যদি তারা সেই প্ল্যানটা সাজেস্ট করে।
+- [ ] চার্জব্যাকের "policy ratio", আর প্রতিটা বাড়তি স্টোরের খরচ।
+- [ ] রিফান্ডে কোনো ফি আছে কি না, আর রিফান্ড কীভাবে চাইবেন।
+- [ ] আপনার অ্যাকাউন্টের পেমেন্টের সময়সূচি, আর কোনো পেআউট ফি আছে কি না।
+
+## সংক্ষেপে
+
+aamarPay প্রতি ট্রানজ্যাকশনের ফি প্রকাশ করে, ১.৭৫% (বিকাশ ইত্যাদি, শুধু শিক্ষা প্রতিষ্ঠানের প্ল্যানে) থেকে ২.৭৫% (কার্ড, Easy Trx-এ), কোনো মাসিক ফি নেই, আর পেমেন্ট সপ্তাহে দুবার। এককালীন ফি জানা যায় অনুরোধ করলে, তাই সেটা VAT আর চার্জব্যাকের শর্তসহ লিখিতভাবে নিন।
+
+ইন্টিগ্রেশনে সাহায্য চাইলে, সেটাই [আমার কাজ](/services/payment-gateway-integration-bangladesh)। দামের দিক থেকে aamarPay-কে SSLCommerz, বিকাশ আর অন্যদের সাথে তুলনা করতে দেখুন [বাংলাদেশে পেমেন্ট গেটওয়ের চার্জ](/bn/blog/payment-gateway-charges-bangladesh)।

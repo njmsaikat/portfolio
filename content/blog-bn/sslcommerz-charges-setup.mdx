@@ -1,0 +1,114 @@
+export const metadata = {
+  title: "ওয়েবসাইটের জন্য SSLCommerz-এর চার্জ: সেটআপ ফি, ট্রানজ্যাকশন ফি আর যা যা লাগবে (২০২৬)",
+  seoTitle: "SSLCommerz চার্জ: সেটআপ ফি, ট্রানজ্যাকশন ফি আর রিকোয়ারমেন্ট (২০২৬)",
+  description:
+    "SSLCommerz অফিশিয়ালি কত চার্জ নেয় (এককালীন ৳২৫,৫০০ সেটআপ ফি আর প্রতি ট্রানজ্যাকশনে ২.৫%), কোন কাগজপত্র আর ওয়েবসাইটে কোন পেজ চায়, আর কী তারা প্রকাশ করে না।",
+  date: "2026-12-03",
+  tags: ["পেমেন্ট", "SSLCommerz", "বাংলাদেশ"],
+  summary:
+    "SSLCommerz-এর নিজের প্রাইসিং পেজে Basic প্ল্যানের এককালীন, অফেরতযোগ্য সেটআপ ফি ৳২৫,৫০০, তারপর প্রতিটা সফল ট্রানজ্যাকশনে ২.৫% (AMEX-এ ৩.৫%), কার্ড, বিকাশ, নগদ, রকেটসহ সব স্ট্যান্ডার্ড পেমেন্ট চ্যানেলে। VAT, settlement-এর সময় আর EMI-এর খরচ প্রকাশ করা নেই, তাই সেগুলো লিখিতভাবে নিন।",
+  faqs: [
+    { question: "SSLCommerz কত চার্জ নেয়?", answer: "SSLCommerz-এর প্রাইসিং পেজ অনুযায়ী Basic প্ল্যানে এককালীন, অফেরতযোগ্য সেটআপ ফি ৳২৫,৫০০, যার মধ্যে বেসিক API ইন্টিগ্রেশন আর মার্চেন্ট ড্যাশবোর্ড অ্যাক্সেস আছে, আর প্রতিটা সফল ট্রানজ্যাকশনে ২.৫% (American Express-এ ৩.৫%)। পেজে বলা আছে, এই রেট Visa, Mastercard, বিকাশ, নগদ, রকেটসহ সব স্ট্যান্ডার্ড পেমেন্ট চ্যানেলে প্রযোজ্য।" },
+    { question: "SSLCommerz-এর চার্জে কি VAT ধরা আছে?", answer: "VAT ধরা আছে নাকি আলাদা যোগ হবে, SSLCommerz-এর প্রাইসিং পেজে বলা নেই, তাই চুক্তির আগে SSLCommerz-এর কাছ থেকে লিখিতভাবে জেনে নিন।" },
+    { question: "SSLCommerz-এর কি মাসিক বা বার্ষিক ফি আছে?", answer: "প্রাইসিং পেজে শুধু এককালীন সেটআপ ফি আর প্রতি ট্রানজ্যাকশনের ফি আছে। মাসিক বা বার্ষিক ফির কথা নেই, তাই আপনার প্ল্যানে এমন কোনো ফি নেই কি না কনফার্ম করে নিন।" },
+    { question: "SSLCommerz-এর জন্য কী কী কাগজপত্র লাগে?", answer: "এটা ব্যবসার ধরনের ওপর নির্ভর করে। SSLCommerz-এর onboarding চেকলিস্টে প্রোপ্রাইটরশিপের জন্য অন্যান্যের মধ্যে ট্রেড লাইসেন্স, TIN, VAT রেজিস্ট্রেশন, Digital Business Identification Number (DBID) আর সই করা Merchant Enrollment Form (MEF) চাওয়া আছে। প্রাইভেট আর পাবলিক লিমিটেড কোম্পানির জন্য incorporation certificate আর MOA/AOA-ও লাগে।" },
+    { question: "সেটআপ ফি দেওয়ার আগে কি SSLCommerz টেস্ট করা যায়?", answer: "হ্যাঁ। SSLCommerz-এর ডেভেলপার ডকুমেন্টেশন অনুযায়ী যে কেউ sandbox অ্যাকাউন্টের জন্য রেজিস্টার করতে পারে, যেটা আলাদা টেস্ট credential দেয়। লাইভ credential আসে মার্চেন্ট হিসেবে রেজিস্টার করে onboarding শেষ করার পর।" },
+    { question: "SSLCommerz-এ একটা ট্রানজ্যাকশনে সর্বোচ্চ কত টাকা নেওয়া যায়?", answer: "SSLCommerz-এর FAQ বলছে, লিমিট নির্ভর করে acquiring ব্যাংকের ওপর, আর তাদের গেটওয়ে দিয়ে একটা ট্রানজ্যাকশনের স্ট্যান্ডার্ড লিমিট ৫ লাখ টাকা।" },
+  ],
+};
+
+বাংলাদেশের অল্প কয়েকটা পেমেন্ট গেটওয়ের মধ্যে SSLCommerz একটা, যারা নিজেদের দাম প্রকাশ করে। তাই এই লেখা এমন কিছু করতে পারে যা আমার [বিকাশের চার্জ নিয়ে লেখা](/bn/blog/bkash-payment-gateway-charges-setup) পারেনি: আসল সংখ্যা দিতে পারে। সাথে আছে SSLCommerz কোন কাগজপত্র চায়, অনুমোদনের আগে আপনার ওয়েবসাইটে কোন পেজ লাগবে, আর তাদের পাবলিক পেজে কোন প্রশ্নের উত্তর নেই। কোডের অংশটা আছে আমার [Django-তে SSLCommerz গাইডে](/bn/blog/sslcommerz-django-integration)।
+
+> **সোর্স নিয়ে।** এখানকার সবকিছু SSLCommerz-এর নিজের সাইট থেকে, ৩ ডিসেম্বর ২০২৬-এ পড়া: [প্রাইসিং পেজ](https://sslcommerz.com/pricing/), [FAQ](https://sslcommerz.com/faq/), [onboarding requirements](https://sslcommerz.com/onboarding-requirements/), [terms and conditions](https://sslcommerz.com/terms-and-conditions/), [EMI](https://sslcommerz.com/emi/) আর [payment links](https://sslcommerz.com/payment-links/) পেজ, আর [v4 ডেভেলপার ডকুমেন্টেশন](https://developer.sslcommerz.com/doc/v4/)। SSLCommerz যা প্রকাশ করে না, এই লেখা ব্লগের সংখ্যা না বসিয়ে সেটা সরাসরি বলে দেয়। দাম বদলায়, তাই চুক্তির আগে SSLCommerz-এর সাথে কনফার্ম করে নিন।
+
+## SSLCommerz কত চার্জ নেয়
+
+SSLCommerz-এর [প্রাইসিং পেজে](https://sslcommerz.com/pricing/) একটা প্ল্যান আছে, **Basic**:
+
+| ফি | পরিমাণ (SSLCommerz-এর প্রাইসিং পেজ থেকে) |
+| --- | --- |
+| **এককালীন সেটআপ ফি** | **৳২৫,৫০০**, অফেরতযোগ্য। "Includes basic API integration and access to the merchant dashboard." |
+| **ট্রানজ্যাকশন ফি** | **প্রতিটা সফল ট্রানজ্যাকশনে ২.৫%**, **AMEX-এ ৩.৫%** |
+| **কোন পেমেন্টে** | "Applicable for all standard payment channels – Visa, Mastercard, bKash, Nagad, Rocket, and more." |
+
+অর্থাৎ কার্ড বা বিকাশে ৳১,০০০-এর একটা অর্ডারে ২.৫% হারে ট্রানজ্যাকশন ফি ৳২৫ (VAT থাকলে তার আগে, পেজে VAT-এর কথা নেই)। পেজে ফিটা লেখা "per successful transaction" হিসেবে।
+
+পেজের শিরোনামে লেখা "rates starting at just 2.5%", আর প্ল্যানের নাম Basic, যা থেকে মনে হয় অন্য শর্তও সম্ভব, কিন্তু অন্য কোনো প্ল্যান প্রকাশ করা নেই। আপনার ট্রানজ্যাকশন বেশি হলে জিজ্ঞেস করুন।
+
+**প্রাইসিং পেজে যা বলা নেই:**
+
+- **VAT।** VAT ধরা আছে নাকি আলাদা যোগ হবে, বলা নেই।
+- **মাসিক বা বার্ষিক ফি।** কোনোটার উল্লেখ নেই। শুধু সেটআপ ফি আর ট্রানজ্যাকশন ফি আছে।
+- **Settlement।** টাকা কত দিন পরপর ব্যাংক অ্যাকাউন্টে যায় বা settlement ফি আছে কি না, বলা নেই। FAQ শুধু বলে, মার্চেন্ট প্যানেল থেকে settlement রিপোর্ট ডাউনলোড করা যায়।
+- **EMI।** [EMI পেজ](https://sslcommerz.com/emi/) অনুযায়ী আপনি "zero-cost EMI or EMI with interest" দিতে পারেন, কিন্তু মার্চেন্টের জন্য EMI-এর খরচ কত, বলা নেই।
+- **রিফান্ডের ফি।** FAQ বলে কীভাবে রিফান্ড করবেন, খরচ আছে কি না সেটা বলে না।
+
+## কী কী কাজে লাগানো যায়
+
+| প্রোডাক্ট | কোড লাগবে? | SSLCommerz যা বলে |
+| --- | --- | --- |
+| **পেমেন্ট গেটওয়ে** (API) | হ্যাঁ | আপনার ওয়েবসাইট বা অ্যাপের চেকআউট। sandbox আর লাইভের জন্য আলাদা credential। |
+| **পেমেন্ট লিংক** | না | "Payment links are simple URLs that you can instantly create and share with your customers", বানানো যায় "from SSLCOMMERZ dashboard" |
+| **QR পেমেন্ট** | না | রসিদ, টেবিল বা ডেলিভারির জন্য: "receive payments directly into your bank account" |
+| **EMI** | আলাদা ইন্টিগ্রেশন লাগে না | EMI পেজে ক্রেডিট কার্ডে "30+ banks"; FAQ-এ লেখা "18+ banks", তাই বর্তমান তালিকা দেখে নিন |
+
+একটা গেটওয়েতেই কার্ড, মোবাইল ব্যাংকিং আর ইন্টারনেট ব্যাংকিং। আপনার বেশিরভাগ কাস্টমার যদি বিকাশে পেমেন্ট করে আর আপনি বিকাশের নিজের ওয়ালেটের অভিজ্ঞতা চান, দেখুন [বাংলাদেশের পেমেন্ট গেটওয়েগুলোর তুলনা](/bn/blog/bangladesh-payment-gateways-for-developers)।
+
+## SSLCommerz যে কাগজপত্র চায়
+
+SSLCommerz তাদের [onboarding requirements পেজে](https://sslcommerz.com/onboarding-requirements/) প্রতিটা ধরনের ব্যবসার জন্য কাগজপত্রের চেকলিস্ট প্রকাশ করে। সবচেয়ে প্রচলিতগুলো:
+
+| ব্যবসার ধরন | তালিকায় থাকা কাগজপত্র |
+| --- | --- |
+| **প্রোপ্রাইটরশিপ** | ট্রেড লাইসেন্স, TIN, VAT, DBID, MEF (Merchant Enrollment Form) |
+| **পার্টনারশিপ** | ওপরেরগুলো, সাথে পার্টনারশিপ ডিড |
+| **প্রাইভেট বা পাবলিক লিমিটেড** | ট্রেড লাইসেন্স, TIN, VAT, DBID, MEF, সাথে certificate of incorporation (COI), MOA/AOA, CBR আর RCBFI |
+| **SME** | MEF |
+| **অলাভজনক প্রতিষ্ঠান** | TIN, MEF, NGO Bureau রেজিস্ট্রেশন, ট্রাস্টি সদস্যদের তথ্য |
+| **শিক্ষা প্রতিষ্ঠান** | MEF, EIIN, প্রধান শিক্ষক বা অধ্যক্ষের অনুমতিপত্র, ট্রাস্টি বোর্ড |
+
+প্রোপ্রাইটরশিপের বিস্তারিত তালিকায় আরও আছে: হালনাগাদ ট্রেড লাইসেন্স, কোম্পানির ব্যাংক অ্যাকাউন্ট আর চেকের পাতা, স্বাক্ষরকারীর NID আর সত্যায়িত পাসপোর্ট সাইজ ছবি, সই আর সিল দেওয়া MEF, আর প্রযোজ্য হলে ড্রাগ লাইসেন্স (ফার্মেসি), ISP লাইসেন্স, BTRC বা অন্য সরকারি ছাড়পত্র, আর ট্রাভেল এজেন্সির জন্য হজ বা সিভিল এভিয়েশন লাইসেন্স। DBID হলো সরকারের Digital Business Identification Number; এর জন্য SSLCommerz [dbid.gov.bd](https://dbid.gov.bd/application-info)-এর লিংক দেয়।
+
+## অনুমোদনের আগে ওয়েবসাইটে যা লাগবে
+
+SSLCommerz-এর [terms and conditions](https://sslcommerz.com/terms-and-conditions/) মার্চেন্টের ওয়েবসাইটের জন্য কিছু শর্ত দেয়। আবেদনের আগেই এগুলো ঠিক করে নিন, কারণ এগুলো সহজেই চোখ এড়িয়ে যায়:
+
+- [ ] ওয়েবসাইটের footer-এ **Terms and Conditions, Return and Refund Policy আর Privacy Policy**-র লিংক।
+- [ ] রিটার্ন আর রিফান্ড পলিসিতে **রিফান্ডের সময়সীমা**। SSLCommerz-এর উদাহরণ: "7 to 10 working days"।
+- [ ] সাইটে **ডেলিভারির সময়** লেখা। SSLCommerz-এর উদাহরণ: "Inside Dhaka – 5 days & Outside Dhaka – 10 days"।
+- [ ] অর্ডার দেওয়ার ঠিক আগে **চেকআউটে একটা চেকবক্স**, যেটা কাস্টমারকে আপনার Terms & Conditions, Privacy Policy আর Return and Refund Policy-তে সম্মতি দিতে বলে, প্রতিটার লিংকসহ। চেকবক্সটা শুরুতে খালি থাকতে হবে।
+
+## API অ্যাক্সেস পাওয়া
+
+[ডেভেলপার ডকুমেন্টেশন](https://developer.sslcommerz.com/doc/v4/) অনুযায়ী:
+
+1. **নিজেই sandbox চালু করুন।** [ডেভেলপার রেজিস্ট্রেশন পেজ](https://developer.sslcommerz.com/registration/) থেকে যে কেউ sandbox অ্যাকাউন্ট খুলতে পারে। SSLCommerz দেয় "separate store ID for live and test"।
+2. **মার্চেন্ট হিসেবে রেজিস্টার করুন** [signup.sslcommerz.com](https://signup.sslcommerz.com/register)-এ, আর ওপরের কাগজপত্র দিয়ে onboarding শেষ করুন। লাইভ credential আসে এর পরে।
+3. **ঠিকভাবে বানান।** ডক বলছে, আপনাকে "must validate your transaction and amount by calling our Order Validation API" আর "must develop the IPN url to receive the payment notification"। SSLCommerz শুধু "TLS 1.2 or upper version" গ্রহণ করে। আমার [Django গাইডে](/bn/blog/sslcommerz-django-integration) তিনটাই আছে।
+
+## রিফান্ড, লিমিট আর চার্জব্যাক
+
+SSLCommerz-এর [FAQ](https://sslcommerz.com/faq/) থেকে:
+
+- **রিফান্ড** করা হয় মার্চেন্ট প্যানেল থেকে (transaction details, তারপর refund request), আর **আংশিক রিফান্ডও** সম্ভব। কাস্টমার টাকা পায় **৫ থেকে ৭ কর্মদিবসে**।
+- **ট্রানজ্যাকশন লিমিট:** এটা "depends on the acquiring bank", আর "the standard limit for a single transaction through our gateway is 5 Lac BDT"।
+- **চার্জব্যাক:** SSLCommerz আপনার কাছে ডেলিভারির প্রমাণ চায় আর সেটা ব্যাংকে দেয়; "Chargeback executed as per agreement."
+- **একাধিক ওয়েবসাইট** হলে প্রতিটার জন্য আলাদা মার্চেন্ট আইডি (MID) লাগে: আপনার অ্যাকাউন্ট ম্যানেজারকে জানান।
+- **সন্দেহজনক ট্রানজ্যাকশন:** SSLCommerz-এর ফ্রড সিস্টেম কিছু পেমেন্ট ফ্ল্যাগ করে, "most of which are made by foreign cards", আর 3D Secure ছাড়া কার্ডকে ঝুঁকিপূর্ণ ধরে।
+
+## SSLCommerz-এর কাছে লিখিতভাবে যা জেনে নেবেন
+
+প্রকাশিত দাম বড় প্রশ্নটার উত্তর দেয়। এগুলোর উত্তরও নিয়ে নিন:
+
+- [ ] সেটআপ ফি আর ২.৫%-এ VAT ধরা আছে, নাকি আলাদা যোগ হবে।
+- [ ] কোনো মাসিক, বার্ষিক বা রিনিউয়াল ফি আছে কি না।
+- [ ] Settlement: কত দিন পরপর, কোন অ্যাকাউন্টে, আর কোনো settlement ফি আছে কি না।
+- [ ] EMI-তে আপনার খরচ কত, zero-cost EMI আর সুদসহ EMI দুটোরই।
+- [ ] রিফান্ড বা চার্জব্যাকে কোনো ফি আছে কি না।
+- [ ] আপনার ট্রানজ্যাকশনের পরিমাণে কম রেট পাওয়া যায় কি না।
+
+## সংক্ষেপে
+
+SSLCommerz তাদের দাম প্রকাশ করে: একবার ৳২৫,৫০০, তারপর প্রতিটা সফল পেমেন্টের ২.৫% (AMEX-এ ৩.৫%), কাস্টমার কার্ড, বিকাশ, নগদ বা রকেট যেভাবেই দিক। আবেদনের আগে আপনার ব্যবসার ধরন অনুযায়ী কাগজপত্র তৈরি রাখুন, আর তাদের শর্ত অনুযায়ী পলিসি পেজ আর চেকআউটের চেকবক্স যোগ করুন। VAT, settlement আর EMI-এর খরচ প্রকাশ করা নেই, তাই সেগুলো লিখিতভাবে নিন।
+
+ইন্টিগ্রেশনে সাহায্য চাইলে, সেটাই [আমার কাজ](/services/payment-gateway-integration-bangladesh)। দামের দিক থেকে SSLCommerz-কে বিকাশ, aamarPay আর অন্যদের সাথে তুলনা করতে দেখুন [বাংলাদেশে পেমেন্ট গেটওয়ের চার্জ](/bn/blog/payment-gateway-charges-bangladesh)।

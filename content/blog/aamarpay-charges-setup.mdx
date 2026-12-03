@@ -1,0 +1,97 @@
+export const metadata = {
+  title: "aamarPay charges for your website: transaction fees, plans and requirements (2026)",
+  seoTitle: "aamarPay charges: transaction fees, plans & requirements (2026)",
+  description:
+    "aamarPay's published transaction fees for each plan (from 1.75% to 2.75%), what its one-time fee and payouts look like, the documents it asks for, and what it doesn't publish.",
+  date: "2026-12-03",
+  tags: ["Payments", "aamarPay", "Bangladesh"],
+  summary:
+    "aamarPay's pricing page publishes per-transaction fees for three plans: 2.00% for bKash and Nagad and 2.55% for cards on aamarGrowth, 1.75% and 1.85% on aamarEducation (schools, colleges and universities only), and 2.20% and 2.75% on Easy Trx. Every plan has a one-time, non-refundable fee marked \"Call For Price\" and no monthly fee.",
+  faqs: [
+    { question: "How much does aamarPay charge per transaction?", answer: "aamarPay's pricing page lists 2.55% for Visa and Mastercard and 2.00% for bKash, Nagad and similar on the aamarGrowth plan (for SMEs and growing businesses), 1.85% and 1.75% on aamarEducation (schools, colleges and universities only), and 2.75% and 2.20% on Easy Trx." },
+    { question: "What is aamarPay's setup fee?", answer: "aamarPay doesn't publish it. Every plan on its pricing page shows a one-time, non-refundable fee marked \"Call For Price\", so ask aamarPay for a quote in writing." },
+    { question: "Does aamarPay have a monthly fee?", answer: "No. Every plan on aamarPay's pricing page says \"No Monthly Fee\", and its FAQ says it doesn't charge monthly or have hidden charges, but chargebacks are charged back as per its chargeback policy ratio." },
+    { question: "How often does aamarPay pay merchants?", answer: "aamarPay's FAQ says it disburses payments twice a week on working days, and not on bank, weekly or government holidays." },
+    { question: "What documents does aamarPay need?", answer: "aamarPay's FAQ lists a trade license, TIN, VAT registration (if any), NID and one photo, plus a partnership deed for partnerships and the certificate of incorporation and memorandum for private limited companies. You also fill in aamarPay's application form and a bank sub-merchant registration form." },
+  ],
+};
+
+aamarPay publishes its transaction fees, plan by plan, which makes it easy to compare on price. What it doesn't publish is the one-time fee, which every plan lists as "Call For Price". This page collects what aamarPay officially says about fees, payouts and onboarding. The code side is in my [aamarPay Django guide](/blog/aamarpay-django-integration).
+
+> **About the sources.** Everything here comes from aamarPay's own sites, read on 3 December 2026: the [pricing page](https://www.aamarpay.com/pricing), the [FAQ](https://aamarpay.com/index.php/faq) and the [API documentation](https://aamarpay.readme.io/reference/overview). Where aamarPay doesn't publish something, this page says so rather than repeating numbers from blogs. Prices change, so confirm them with aamarPay before you sign.
+
+## What aamarPay charges
+
+aamarPay's [pricing page](https://www.aamarpay.com/pricing) publishes the transaction fee for three plans:
+
+| Plan | Who it's for | Visa & Mastercard | bKash, Nagad etc. |
+| --- | --- | --- | --- |
+| **aamarGrowth** | "Best for SME & Growing Business" | **2.55%** per transaction | **2.00%** per transaction |
+| **aamarEducation** | "Only for School / College / University" | **1.85%** | **1.75%** |
+| **Easy Trx** | "Make Your Own Plan" | **2.75%** | **2.20%** |
+
+So on aamarGrowth, a ৳1,000 order costs ৳20 in fees if the customer pays with bKash and ৳25.50 by card (before any VAT, which the page doesn't mention).
+
+Every plan also shows:
+
+- **A one-time fee, "Call For Price"**, marked non-refundable. aamarPay doesn't publish the amount: "Get in touch and we will reach back to you with a quote."
+- **"No Monthly Fee".**
+- **"All Payment Methods By Default"** and **"No Additional Payment Method Fee".**
+- **One store** included, with each additional store at an "Additional Charge" that isn't published.
+- EMI and discount offers, invoices by SMS and email, QR payments, payment links, transaction alerts, statements in the portal and app, and a dedicated key account manager.
+
+The page also lists an **aamarSME** plan ("Best for SME Business"), but without published transaction fees.
+
+**Hidden charges?** aamarPay's FAQ says: "We do not charge monthly nor we have any hidden charges. But if any charge back happens through your merchant account, we will charge you back as per charge back policy ratio." That ratio isn't published.
+
+## When you get paid
+
+From the [FAQ](https://aamarpay.com/index.php/faq): aamarPay disburses payments **twice a week**, based on working days. "During bank holidays or weekly holiday or government declared holidays we do not disburse any payment." To change your settlement bank account, send the new details on your company letterhead with a seal and signature.
+
+You can follow transactions, settlements, refunds and chargebacks in the merchant panel or the aamarPay Merchant app.
+
+## Documents aamarPay asks for
+
+aamarPay's FAQ lists these, sent as soft copies:
+
+| Document | Who needs it |
+| --- | --- |
+| Trade license | Everyone |
+| TIN | Everyone |
+| VAT registration | "if any" |
+| NID | Everyone |
+| Photo (1 copy) | Everyone |
+| Partnership deed | Partnerships "where owners are more than one" |
+| Certificate of incorporation | Private limited companies |
+| Memorandum (article memorandum) | Private limited companies |
+
+aamarPay then sends you its **application form** and a **bank sub-merchant registration form**, which you print, sign with your seal, scan and email back. It also asks for your company name, contact person, email, phone, address, domain name and **hosting IP**.
+
+## Cards and payment methods
+
+- **Cards:** debit and credit cards with the Visa or Mastercard logo, as long as the card is enabled for online use by the bank.
+- **International cards:** accepted only "if it is issued by any bank". "No virtual card or prepaid card will be allowed to avoid fraudulent activities."
+- **International payments:** the pricing page says you can take payments from abroad "with no additional integration costs on aamarPay's international payment gateway".
+
+## Refunds and disputes
+
+aamarPay's FAQ describes refunds as dispute-driven: "We receive the dispute and investigate, if it is found valid we refund the payment to customer directly after checking with Bank or MFI & the merchant itself." Its public API documentation doesn't include a refund API, so plan for refunds to go through aamarPay rather than your own admin panel.
+
+## Getting API access
+
+aamarPay's [API documentation](https://aamarpay.readme.io/reference/overview) is public, including a sandbox for testing before you sign up, with live access after onboarding. My [Django integration guide](/blog/aamarpay-django-integration) follows those docs step by step, including how to verify every payment from your server before marking an order paid.
+
+## What to ask aamarPay in writing
+
+- [ ] The one-time fee for your plan.
+- [ ] Whether VAT is included in the fees or added on top.
+- [ ] The rate for aamarSME, if that's the plan they suggest.
+- [ ] The chargeback "policy ratio", and the cost of each additional store.
+- [ ] Whether refunds carry a fee, and how you request one.
+- [ ] The payout schedule for your account, and any payout fee.
+
+## The short version
+
+aamarPay publishes its per-transaction fees, from 1.75% (bKash and similar, on the education-only plan) to 2.75% (cards, on Easy Trx), with no monthly fee and payouts twice a week. The one-time fee is quoted on request, so get it in writing along with VAT and the chargeback terms.
+
+If you'd like help with the integration, that's [what I do](/services/payment-gateway-integration-bangladesh). To compare aamarPay with SSLCommerz, bKash and others on price, see [payment gateway charges in Bangladesh](/blog/payment-gateway-charges-bangladesh).

@@ -40,6 +40,9 @@ Each guide is also available in Bangla at /bn/blog/<slug> and as Markdown at /bl
 
 - Which payment gateway should a Bangladeshi website use (bKash, Nagad, SSLCommerz or aamarPay), and how do they differ? https://saikatroy.netlify.app/blog/bangladesh-payment-gateways-for-developers
 - What does the bKash payment gateway cost, which merchant account do I need (trade license or Personal Retail Account), and how do I get bKash API keys? https://saikatroy.netlify.app/blog/bkash-payment-gateway-charges-setup
+- How much do payment gateways in Bangladesh charge (SSLCommerz, aamarPay, bKash, Nagad, shurjoPay), from each provider's own published fees? https://saikatroy.netlify.app/blog/payment-gateway-charges-bangladesh
+- What does SSLCommerz cost (setup fee, transaction fee), which documents does it need, and what must my website have before approval? https://saikatroy.netlify.app/blog/sslcommerz-charges-setup
+- What does aamarPay charge per plan, how often does it pay out, and which documents does it need? https://saikatroy.netlify.app/blog/aamarpay-charges-setup
 - How do I integrate bKash Tokenized Checkout in Django (tokens, Execute Payment, callbacks, refunds)? https://saikatroy.netlify.app/blog/bkash-tokenized-checkout-django
 - How do I integrate SSLCommerz in Django (session, IPN, Validation API, refunds)? https://saikatroy.netlify.app/blog/sslcommerz-django-integration
 - How do I integrate aamarPay in Django (callbacks, Search Transaction, no refund API)? https://saikatroy.netlify.app/blog/aamarpay-django-integration
