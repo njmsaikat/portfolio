@@ -5,7 +5,7 @@ import { site } from "@/data/site";
 import { tools, type Tool } from "@/data/tools";
 
 const description =
-  "Free tools that run in your browser: a Bangladesh payment gateway fee calculator, Django secret key and Docker Compose generators, a JWT decoder, a cron explainer and a timestamp converter.";
+  "Free tools that run in your browser: a Bangladesh payment gateway fee calculator, Django secret key and Docker Compose generators, a Bijoy to Unicode converter, a JWT decoder, a cron explainer and a timestamp converter.";
 
 export const metadata: Metadata = {
   title: "Free tools for developers and online businesses",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
 };
 
-const categories: Tool["category"][] = ["Payments", "Django", "Developer"];
+const categories: Tool["category"][] = ["Payments", "Bangla", "Django", "Developer"];
 
 export default function ToolsPage() {
   return (

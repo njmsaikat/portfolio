@@ -9,12 +9,13 @@ export type ToolSlug =
   | "django-docker-compose-generator"
   | "jwt-decoder"
   | "cron-expression-explainer"
-  | "unix-timestamp-converter";
+  | "unix-timestamp-converter"
+  | "bijoy-to-unicode-converter";
 
 export interface Tool {
   slug: ToolSlug; // URL: /tools/<slug> — never rename once published
   name: string; // card title and breadcrumb
-  category: "Payments" | "Django" | "Developer";
+  category: "Payments" | "Django" | "Developer" | "Bangla";
   summary: string; // card text on /tools
   metaTitle: string; // full <title>, ~60 chars
   metaDescription: string; // ~155 chars
@@ -309,6 +310,56 @@ export const tools: Tool[] = [
       },
     ],
     applicationCategory: "DeveloperApplication",
+  },
+  {
+    slug: "bijoy-to-unicode-converter",
+    name: "Bijoy to Unicode converter",
+    category: "Bangla",
+    summary: "Bangla text from Bijoy (SutonnyMJ) to Unicode and back, for the web, Word, Facebook and search. Converted in your browser.",
+    metaTitle: "Bijoy to Unicode Converter (and Unicode to Bijoy), free",
+    metaDescription:
+      "Convert Bangla text from Bijoy (SutonnyMJ) to Unicode, or Unicode back to Bijoy, free in your browser. Handles conjuncts, ref and ya-phala; nothing is uploaded.",
+    headline: "Bijoy to Unicode converter",
+    intro:
+      "Paste Bangla text typed in Bijoy (SutonnyMJ and other MJ fonts) to get Unicode Bangla you can use on websites, Facebook, Google Docs and Word with any Bangla font, or convert Unicode back to Bijoy for older design and print files.",
+    sections: [
+      {
+        heading: "Why Bijoy text needs converting",
+        body: [
+          "Bijoy is an older ANSI encoding: it stores Bangla letters as Latin characters and relies on a SutonnyMJ-style font to draw them, so আমার is saved as Avgvi. Without that font, or anywhere online, it shows up as random letters and can't be searched.",
+          "Unicode gives every Bangla letter its own code, so the text displays correctly with any Bangla font, on any device, and search engines can read it. Government, newspaper and print workflows still often use Bijoy, which is why both directions are useful.",
+        ],
+      },
+      {
+        heading: "How it works",
+        body: [
+          "The converter reorders vowel signs that Bijoy types before the consonant (like ি and ে), rebuilds conjuncts, ref and ya-phala, and maps Bijoy digits to Bangla digits. \"Keep English words\" leaves English words in mixed text as they are instead of converting them as Bijoy.",
+          "It uses the open-source @kovapdf/bijoy-unicode engine (MIT licence), loaded only when you start converting, and runs entirely in your browser.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I convert Bijoy to Unicode?",
+        answer:
+          "Paste the Bijoy text into the box on this page with \"Bijoy → Unicode\" selected, then copy the Unicode result. It works for text typed in SutonnyMJ and other MJ fonts.",
+      },
+      {
+        question: "Why does my Bangla text show as English letters like Avgvi?",
+        answer:
+          "It was typed in Bijoy, which stores Bangla as Latin characters for a SutonnyMJ font. On a computer or site without that font it shows the raw letters. Converting it to Unicode fixes it everywhere.",
+      },
+      {
+        question: "Can I convert Unicode back to Bijoy?",
+        answer:
+          "Yes. Choose \"Unicode → Bijoy\", paste Unicode Bangla, and paste the result into a document that uses a SutonnyMJ font.",
+      },
+      {
+        question: "Is my text uploaded anywhere?",
+        answer: "No. The conversion runs in your browser, and the text isn't sent to a server or stored.",
+      },
+    ],
+    applicationCategory: "UtilitiesApplication",
   },
 ];
 

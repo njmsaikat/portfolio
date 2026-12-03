@@ -41,6 +41,7 @@ Run in the browser; nothing entered is sent to a server.
 - JWT decoder: https://saikatroy.netlify.app/tools/jwt-decoder
 - Cron expression explainer: https://saikatroy.netlify.app/tools/cron-expression-explainer
 - Unix timestamp converter (with Bangladesh time): https://saikatroy.netlify.app/tools/unix-timestamp-converter
+- Bijoy to Unicode Bangla converter (and Unicode to Bijoy): https://saikatroy.netlify.app/tools/bijoy-to-unicode-converter
 
 ## Note on project visibility
 
