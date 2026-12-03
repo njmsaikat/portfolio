@@ -1,0 +1,114 @@
+export const metadata = {
+  title: "SSLCommerz charges for your website: setup fee, transaction fees and requirements (2026)",
+  seoTitle: "SSLCommerz charges: setup fee, transaction fee & requirements (2026)",
+  description:
+    "What SSLCommerz officially charges (a ৳25,500 one-time setup fee and 2.5% per transaction), the documents and website pages it asks for, and what it doesn't publish.",
+  date: "2026-12-03",
+  tags: ["Payments", "SSLCommerz", "Bangladesh"],
+  summary:
+    "SSLCommerz's own pricing page lists a one-time, non-refundable setup fee of ৳25,500 on its Basic plan, then 2.5% per successful transaction (3.5% for AMEX) across its standard payment channels, including cards, bKash, Nagad and Rocket. VAT, settlement timing and EMI costs aren't published, so get those in writing.",
+  faqs: [
+    { question: "How much does SSLCommerz charge?", answer: "SSLCommerz's pricing page lists a one-time, non-refundable setup fee of ৳25,500 on the Basic plan, which includes basic API integration and merchant dashboard access, and 2.5% per successful transaction (3.5% for American Express). It says the rate applies to all standard payment channels, such as Visa, Mastercard, bKash, Nagad and Rocket." },
+    { question: "Is VAT included in SSLCommerz's charges?", answer: "SSLCommerz's pricing page doesn't say whether VAT is included or added, so ask SSLCommerz in writing before you sign." },
+    { question: "Does SSLCommerz have a monthly or annual fee?", answer: "The pricing page lists only the one-time setup fee and the per-transaction fee. It doesn't mention a monthly or annual fee, so confirm that none applies to your plan." },
+    { question: "What documents does SSLCommerz need?", answer: "It depends on your business type. SSLCommerz's onboarding checklist asks a proprietorship for a trade license, TIN, VAT registration, a Digital Business Identification Number (DBID) and its signed Merchant Enrollment Form (MEF), among others. Private and public limited companies also need their incorporation certificate and MOA/AOA." },
+    { question: "Can I test SSLCommerz before paying the setup fee?", answer: "Yes. SSLCommerz's developer documentation lets anyone register for a sandbox account, which gives separate test credentials. Live credentials come after you register as a merchant and complete onboarding." },
+    { question: "What is the maximum transaction amount on SSLCommerz?", answer: "SSLCommerz's FAQ says the limit depends on the acquiring bank, and that the standard limit for a single transaction through its gateway is 5 lakh taka." },
+  ],
+};
+
+SSLCommerz is one of the few payment gateways in Bangladesh that publishes its price, so this page can do something my [bKash charges page](/blog/bkash-payment-gateway-charges-setup) couldn't: give you real numbers. It also covers the documents SSLCommerz asks for, the pages your website needs before it's approved, and the questions its public pages leave open. The code side is in my [SSLCommerz Django guide](/blog/sslcommerz-django-integration).
+
+> **About the sources.** Everything here comes from SSLCommerz's own sites, read on 3 December 2026: the [pricing page](https://sslcommerz.com/pricing/), [FAQ](https://sslcommerz.com/faq/), [onboarding requirements](https://sslcommerz.com/onboarding-requirements/), [terms and conditions](https://sslcommerz.com/terms-and-conditions/), [EMI](https://sslcommerz.com/emi/) and [payment links](https://sslcommerz.com/payment-links/) pages, and the [v4 developer documentation](https://developer.sslcommerz.com/doc/v4/). Where SSLCommerz doesn't publish something, this page says so rather than repeating numbers from blogs. Prices change, so confirm them with SSLCommerz before you sign.
+
+## What SSLCommerz charges
+
+SSLCommerz's [pricing page](https://sslcommerz.com/pricing/) lists one plan, **Basic**:
+
+| Fee | Amount (from SSLCommerz's pricing page) |
+| --- | --- |
+| **One-time setup fee** | **৳25,500**, non-refundable. "Includes basic API integration and access to the merchant dashboard." |
+| **Transaction fee** | **2.5% per successful transaction**, **3.5% for AMEX** |
+| **Which payments** | "Applicable for all standard payment channels – Visa, Mastercard, bKash, Nagad, Rocket, and more." |
+
+So for a ৳1,000 order paid by card or bKash, the transaction fee at 2.5% is ৳25 (before any VAT, which the page doesn't mention). The page words the fee as "per successful transaction".
+
+The headline on the page says "rates starting at just 2.5%", and the plan is called Basic, which suggests other terms are possible, but no other plan is published. If your volume is high, ask.
+
+**What the pricing page doesn't say:**
+
+- **VAT.** It doesn't say whether VAT is included or added on top.
+- **Monthly or annual fees.** None are listed. Only the setup fee and the transaction fee appear.
+- **Settlement.** It doesn't say how often money reaches your bank account or whether there's a settlement fee. The FAQ only says you can download settlement reports from the merchant panel.
+- **EMI.** The [EMI page](https://sslcommerz.com/emi/) lets you offer "zero-cost EMI or EMI with interest", but doesn't say what EMI costs the merchant.
+- **Refund fees.** The FAQ explains how to refund, not whether it costs anything.
+
+## What you can use it for
+
+| Product | Coding needed | What SSLCommerz says |
+| --- | --- | --- |
+| **Payment gateway** (API) | Yes | The checkout for your website or app. Separate credentials for the sandbox and for live. |
+| **Payment links** | None | "Payment links are simple URLs that you can instantly create and share with your customers", created "from SSLCOMMERZ dashboard" |
+| **QR payments** | None | For receipts, tables or delivery: "receive payments directly into your bank account" |
+| **EMI** | No extra integration | Credit-card EMI with "30+ banks" on the EMI page; the FAQ says "18+ banks", so check the current list |
+
+One gateway covers cards, mobile banking and internet banking. If most of your customers pay with bKash and you want bKash's own wallet experience, see the [comparison of Bangladesh payment gateways](/blog/bangladesh-payment-gateways-for-developers).
+
+## Documents SSLCommerz asks for
+
+SSLCommerz publishes a document checklist for each type of business on its [onboarding requirements page](https://sslcommerz.com/onboarding-requirements/). The most common ones:
+
+| Business type | Documents listed |
+| --- | --- |
+| **Proprietorship** | Trade license, TIN, VAT, DBID, MEF (Merchant Enrollment Form) |
+| **Partnership** | The above, plus the deed of partnership |
+| **Private or public limited** | Trade license, TIN, VAT, DBID, MEF, plus the certificate of incorporation (COI), MOA/AOA, CBR and RCBFI |
+| **SME** | MEF |
+| **Nonprofit** | TIN, MEF, NGO Bureau registration, trustee member details |
+| **Education** | MEF, EIIN, a permission letter from the headmaster or principal, trustee board |
+
+For a proprietorship, the detailed list also includes: an updated trade license, a company bank account and cheque leaf, the signatory's NID and attested passport-size photo, a duly signed and sealed MEF, and, where they apply, a drug license (pharmacies), ISP license, BTRC or other government clearance, and Hajj or Civil Aviation licenses for travel agencies. The DBID is the government's Digital Business Identification Number; SSLCommerz links to [dbid.gov.bd](https://dbid.gov.bd/application-info) for it.
+
+## Your website needs these before approval
+
+SSLCommerz's [terms and conditions](https://sslcommerz.com/terms-and-conditions/) set requirements for the merchant's website. Fix these before you apply, because they're easy to miss:
+
+- [ ] **Terms and Conditions, Return and Refund Policy, and Privacy Policy** linked in the website footer.
+- [ ] A **refund timeline** in your return and refund policy. SSLCommerz's example: "7 to 10 working days".
+- [ ] **Delivery times** stated on the site. SSLCommerz's example: "Inside Dhaka – 5 days & Outside Dhaka – 10 days".
+- [ ] A **checkbox at checkout**, right before placing the order, asking the customer to agree to your Terms & Conditions, Privacy Policy and Return and Refund Policy, each linked. It must start unchecked.
+
+## Getting API access
+
+From the [developer documentation](https://developer.sslcommerz.com/doc/v4/):
+
+1. **Try the sandbox yourself.** Anyone can register for a sandbox account from the [developer registration page](https://developer.sslcommerz.com/registration/). SSLCommerz provides "separate store ID for live and test".
+2. **Register as a merchant** at [signup.sslcommerz.com](https://signup.sslcommerz.com/register) and complete onboarding with the documents above. Live credentials come after that.
+3. **Build it properly.** The docs say you "must validate your transaction and amount by calling our Order Validation API" and "must develop the IPN url to receive the payment notification". SSLCommerz also accepts "only TLS 1.2 or upper version". My [Django guide](/blog/sslcommerz-django-integration) covers all three.
+
+## Refunds, limits and chargebacks
+
+From SSLCommerz's [FAQ](https://sslcommerz.com/faq/):
+
+- **Refunds** are made from the merchant panel (transaction details, then refund request), and **partial refunds** are possible. The customer receives the money in **5 to 7 working days**.
+- **Transaction limit:** it "depends on the acquiring bank", and "the standard limit for a single transaction through our gateway is 5 Lac BDT".
+- **Chargebacks:** SSLCommerz asks you for proof of delivery and passes it to the bank; "Chargeback executed as per agreement."
+- **More than one website** needs its own merchant ID (MID): ask your account manager.
+- **Suspicious transactions:** SSLCommerz's fraud system flags some payments, "most of which are made by foreign cards", and treats cards without 3D Secure as risky.
+
+## What to ask SSLCommerz in writing
+
+The published price answers the big question. Get these answered too:
+
+- [ ] Whether VAT is included in the setup fee and the 2.5%, or added on top.
+- [ ] Whether any monthly, annual or renewal fee applies.
+- [ ] Settlement: how often, to which account, and any settlement fee.
+- [ ] What EMI costs you, both zero-cost EMI and EMI with interest.
+- [ ] Whether refunds or chargebacks carry a fee.
+- [ ] Whether a lower rate is available for your volume.
+
+## The short version
+
+SSLCommerz publishes its price: ৳25,500 once, then 2.5% of each successful payment (3.5% for AMEX), whether the customer pays by card, bKash, Nagad or Rocket. Before you apply, prepare the documents for your business type and add the policy pages and checkout checkbox its terms require. VAT, settlement and EMI costs aren't published, so get them in writing.
+
+If you'd like help with the integration, that's [what I do](/services/payment-gateway-integration-bangladesh). To compare SSLCommerz with bKash, aamarPay and others on price, see [payment gateway charges in Bangladesh](/blog/payment-gateway-charges-bangladesh).

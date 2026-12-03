@@ -28,7 +28,7 @@ export function Header() {
       >
         <Link href="/" className="flex items-center gap-2.5 rounded-full py-1 pl-1 pr-2 text-sm font-semibold">
           <Image
-            src={profile.photoSquare}
+            src={profile.photoAvatar}
             alt=""
             width={30}
             height={30}

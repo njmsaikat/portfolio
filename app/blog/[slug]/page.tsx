@@ -113,7 +113,7 @@ export default async function PostPage({ params }: Props) {
         )}
 
         <footer className="surface-panel mt-6 flex items-center gap-4 rounded-xl p-5">
-          <Image src={profile.photoSquare} alt="" width={56} height={56} className="h-14 w-14 rounded-full object-cover" />
+          <Image src={profile.photoAvatar} alt="" width={56} height={56} className="h-14 w-14 rounded-full object-cover" />
           <div>
             <p className="font-semibold">{profile.name}</p>
             <p className="text-sm text-[var(--color-text-muted)]">
