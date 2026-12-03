@@ -164,6 +164,32 @@ export const projects: Project[] = [
   },
   {
     type: "product",
+    slug: "amardin",
+    name: "AmarDin",
+    description:
+      "A free, voice-first, Bangla-first app for everyday life: say \"eggs 12 pieces 150 taka\" and the expense is saved with its quantity and category. Shopping list, tasks and reminders, lend and borrow, and notes, all with one mic. Works offline, and your data stays yours.",
+    overview: [
+      "AmarDin (আমারদিন) is a free app for the everyday hisab of a Bangladeshi household. Speak naturally in Bangla, English or Banglish, and it works out whether you meant an expense, a shopping-list item, a task, a loan or a note, splits one sentence into several entries when needed, and shows you before saving. \"মসুর ডাল পাঁচশো গ্রাম একশো দশ টাকা\" becomes red lentils, 0.5 kg, ৳110, under Food › Bazar.",
+      "It opens on \"My day\": today's spending and what's left of the budget, overdue and today's tasks, the shopping list, bills due and Bangla and Hijri dates. Behind it are expense reports and budgets, monthly bills and shop credit (বাকি), a shopping list shared with the family that turns into expenses after the bazaar, tasks with reminders that ring even when the app is closed, money lent and borrowed with instalments, and notes. A nutrition view estimates, on the phone, how much protein, fibre, iron and other nutrients the family gets from the food bought, using the Food Composition Table for Bangladesh.",
+      "Records live in the phone's browser and work offline; signing in syncs them between phone, PC and family, and backups go to the user's own Google Drive, with an optional PIN lock and on-phone encryption. It's plain JavaScript with no framework, web fonts or images, so even the first visit is about 380 KB, and everything runs on free tiers: Cloudflare Pages, a Cloudflare Worker for reminder pushes, Firebase for login and sync, and Whisper as the voice fallback outside Chrome.",
+    ],
+    features: [
+      "Voice or typed entry in Bangla, English or Banglish, with Bangla number words, dates like \"gotokal\" and quantities like হালি and পোয়া",
+      "\"My day\" home: today's spending, budget left, tasks, shopping list, bills due, Bangla and Hijri dates",
+      "Expense reports, budgets, monthly bills, income and shop credit (বাকি)",
+      "Shopping list shared with the family, turned into expenses with one tap",
+      "Tasks and family lists with reminders that fire even when the app is closed",
+      "Lend and borrow, instalments (কিস্তি) with reminders, savings and cash in hand",
+      "Nutrition estimates from the food you bought, worked out on the phone",
+      "Works offline; sync across devices, Google Drive backup and an optional PIN lock",
+    ],
+    stack: ["JavaScript (no framework)", "IndexedDB", "Service worker (PWA)", "Firebase Auth + Firestore", "Cloudflare Pages + Workers", "Web Push", "Whisper"],
+    image: "/images/projects/amardin.webp",
+    liveUrl: "https://amardin-site.pages.dev/en/",
+    featured: true,
+  },
+  {
+    type: "product",
     slug: "dimly",
     name: "Dimly",
     description:
