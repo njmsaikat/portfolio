@@ -31,6 +31,17 @@ Python, JavaScript, TypeScript, PHP, HTML5, CSS3, Django, Django REST Framework,
 - Tempo — super light GNOME Shell system monitor for the top bar (CPU and memory rings, temperature, internet speed, fans) with a music visualizer and desktop widgets, GNOME 42 to 51: https://saikatnjm.github.io/tempo/
 - Alcatraz — GNOME Shell extension for a Mac-style lock screen (desktop theme kept, sharp wallpaper, big clock near the top), GNOME 42 to 51: https://saikatnjm.github.io/alcatraz/
 
+## Free tools
+
+Run in the browser; nothing entered is sent to a server.
+
+- Payment gateway fee calculator for Bangladesh (SSLCommerz and aamarPay published rates; fee, amount received, price to charge): https://saikatroy.netlify.app/tools/payment-gateway-fee-calculator-bangladesh
+- Django secret key generator: https://saikatroy.netlify.app/tools/django-secret-key-generator
+- Django + PostgreSQL Docker Compose generator: https://saikatroy.netlify.app/tools/django-docker-compose-generator
+- JWT decoder: https://saikatroy.netlify.app/tools/jwt-decoder
+- Cron expression explainer: https://saikatroy.netlify.app/tools/cron-expression-explainer
+- Unix timestamp converter (with Bangladesh time): https://saikatroy.netlify.app/tools/unix-timestamp-converter
+
 ## Note on project visibility
 
 Most production work (current employer and freelance clients) lives in private repositories under NDA and isn't publicly browsable. The Portfolio section shows public GitHub repositories and client sites where a live/public link exists; it is not a complete list of work performed — see Experience and Skills for the fuller picture.

@@ -165,3 +165,5 @@ The template was written for Python 3.8 and Django 3.2, and both have since reac
 ## Takeaway
 
 Docker volumes fail silently. A wrong mount path is still a valid mount path, and an image's anonymous volume will happily cover for you until the day you run `docker compose down`. If your local database has ever "reset itself", check the spelling of your volume path, then pin your Postgres version.
+
+Starting a new project? The [Django + PostgreSQL Docker Compose generator](/tools/django-docker-compose-generator) writes the compose file, Dockerfile and settings with the right volume path for your Postgres version and a healthcheck, and the [secret key generator](/tools/django-secret-key-generator) makes the `SECRET_KEY` for your `.env`.

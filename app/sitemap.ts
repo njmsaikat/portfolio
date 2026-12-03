@@ -4,6 +4,7 @@ import { getAllPosts } from "@/lib/posts";
 import { servicePages } from "@/data/services";
 import { caseStudies } from "@/data/caseStudies";
 import { projects } from "@/data/projects";
+import { tools } from "@/data/tools";
 import { hasPost } from "@/lib/posts";
 
 export const dynamic = "force-static";
@@ -29,6 +30,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.9,
+    })),
+    { url: `${site.url}/tools`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+    ...tools.map((t) => ({
+      url: `${site.url}/tools/${t.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
     })),
     { url: `${site.url}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     // Product pages exist once a product has a `slug` (/projects/<slug>).

@@ -21,7 +21,7 @@ export function Footer() {
         <nav aria-label="Footer">
           <p className="eyebrow">Explore</p>
           <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
-            {[...navItems, resumeLink, { href: "/portfolio-page", label: "All projects" }].map((item) => (
+            {[...navItems, resumeLink, { href: "/tools", label: "Free tools" }, { href: "/portfolio-page", label: "All projects" }].map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
