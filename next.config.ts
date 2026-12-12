@@ -3,7 +3,9 @@ import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
   output: "export",
-  images: { unoptimized: true },
+  // Static export has no image server: lib/image-loader.ts serves pre-made
+  // 480 px copies of project screenshots to small screens via srcset.
+  images: { loader: "custom", loaderFile: "./lib/image-loader.ts", deviceSizes: [480, 960, 1920] },
   trailingSlash: false,
 };
 
