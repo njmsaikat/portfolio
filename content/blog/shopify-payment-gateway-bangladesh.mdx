@@ -1,0 +1,107 @@
+export const metadata = {
+  title: "Shopify in Bangladesh (2026): payment gateways that work: bKash, SSLCommerz, aamarPay and COD",
+  seoTitle: "Shopify Bangladesh payment gateway options (2026)",
+  description:
+    "Shopify Payments isn't available in Bangladesh. Here is what is: manual methods like cash on delivery, local gateway apps, and how to pay your Shopify bill.",
+  date: "2026-12-12",
+  tags: ["Shopify", "Payments", "Bangladesh"],
+  summary:
+    "Shopify works in Bangladesh, but Shopify Payments doesn't: Bangladesh isn't on Shopify's supported-country list, so you use a third-party gateway or manual methods such as cash on delivery. SSLCommerz publishes its own Shopify app; aamarPay's App Store listing comes from another company; I found no official bKash, Nagad or ShurjoPay Shopify app. Shopify bills need a credit card or a co-branded debit card, not a prepaid or virtual one.",
+  faqs: [
+    { question: "Does Shopify work in Bangladesh?", answer: "Yes, you can run a store and sell to customers in Bangladesh, but Shopify Payments is not available here. Shopify's own supported-country list doesn't include Bangladesh, and Shopify says merchants in unlisted countries should use a third-party payment provider." },
+    { question: "What payment options can a Bangladeshi Shopify store use?", answer: "Manual payment methods such as cash on delivery or bank transfer, and third-party gateway apps from the Shopify App Store. Manual orders show as unpaid until you mark them paid. Gateway apps depend on the provider, so check who made the app and what it charges." },
+    { question: "Is there an official bKash app for Shopify?", answer: "I found none. bKash's official pages and GitHub show API documentation and WooCommerce code, not a Shopify app. You can still show bKash payment instructions with a custom manual payment method, but you then confirm each payment yourself." },
+    { question: "Does Shopify charge extra for third-party gateways?", answer: "Shopify's help center says third-party transaction fees apply to payments through third-party and alternate gateways, but it doesn't list the rates on that page. Check the rate for your plan on Shopify's pricing page or with Shopify Support. Shopify doesn't charge them on manual payments." },
+    { question: "How do I pay my Shopify bill from Bangladesh?", answer: "Shopify accepts credit cards from Mastercard, Visa, American Express, Diners Club and Discover, plus co-branded debit cards that allow recurring payments. Prepaid and virtual cards aren't accepted. Ask your bank whether your card supports international recurring charges." },
+  ],
+};
+
+"Does Shopify work in Bangladesh?" is a question I hear before any other. It does, with one big catch: the easy built-in card payments aren't available here. This post covers what you *can* use for payments, and how to pay Shopify itself. I build Shopify stores for clients in my [Shopify development work](/services/shopify-development), and this is the set-up question that comes up every time.
+
+> **About the sources.** Shopify claims come from help.shopify.com and apps.shopify.com, read on 12 December 2026. Gateway claims come from each gateway's own site where it loaded for me. Where I couldn't confirm something from an official page, I say so. Apps, terms and fees change, so check the live pages before you decide.
+
+## Is Shopify Payments available in Bangladesh?
+
+No. Shopify's [supported countries page](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries) says Shopify Payments is available if "your business is located in one of the supported countries listed on this page." Bangladesh isn't in that list, and there is no Bangladesh page under it. Shopify's advice for unlisted countries is to use a third-party payment provider.
+
+So the real question isn't "which Shopify option", it's "which provider, or which manual method".
+
+## Option 1: cash on delivery and other manual methods
+
+Shopify's [manual payments help](https://help.shopify.com/en/manual/payments/manual-payments) says these methods let customers order without a credit card, and you arrange payment yourself, "such as through cash on delivery, bank transfers, or money orders." Three things to know:
+
+- Orders using them show as **unpaid** on the Orders page. After you receive the money, "you need to manually mark the order as paid".
+- Shopify doesn't charge third-party transaction fees on manual payments.
+- Names like "Cash" and "Money Order" are reserved, so a custom method needs its own name.
+
+For Bangladesh, cash on delivery is the simplest start because it needs no gateway approval. The cost is on you: unpaid orders, failed deliveries, and reconciling every parcel by hand.
+
+### Showing bKash or Nagad instructions
+
+Shopify's [custom payment methods help](https://help.shopify.com/en/manual/payments/manual-payments/custom-payment-methods) lets you create a method under Settings, Payments, then "Create custom payment method". You add a name, details and "Payment instructions". The catch: the instructions don't appear at checkout. They show "on the order confirmation page after the customer completes their order."
+
+So a custom "bKash (send money)" method works like this: the customer orders, sees your number and steps, pays, and you check the payment and mark the order paid. That's a manual process, and Shopify doesn't verify the payment for you. Fine for low volume. Painful at scale.
+
+## Option 2: third-party gateway apps
+
+Shopify's [third-party providers page](https://help.shopify.com/en/manual/payments/third-party-providers) says you can use a provider "to access additional payment methods such as Shop Pay and local payment methods", and also as your only card provider. It adds: "Third-party transaction fees apply to all transactions processed through third-party and alternate payment gateways." That page gives no rates, and neither will I. Look up your plan's rate on Shopify's pricing page or ask Shopify Support.
+
+Here is what I found for each Bangladeshi provider.
+
+| Provider | Official Shopify app? | What I found |
+| --- | --- | --- |
+| **SSLCommerz** | Yes, by SSL Wireless | [App Store listing](https://apps.shopify.com/sslcommerz) names SSL Wireless of Dhaka as developer; "Free" to install |
+| **aamarPay** | A listing exists, but not from aamarPay | [App Store listing](https://apps.shopify.com/aamarpay) is by Nabeyond Ltd (cartdna.com) |
+| **bKash** | None found | Official pages cover API and WooCommerce code only |
+| **Nagad** | None found | No Shopify app located |
+| **ShurjoPay** | None found | Its plugin list doesn't include Shopify |
+
+### SSLCommerz
+
+The [SSLCOMMERZ listing](https://apps.shopify.com/sslcommerz) is published by SSL Wireless, in Dhaka, and says support comes from them. Installation is listed as free and the app is described as collecting payments "with different payment channels" including EMI with most Bangladesh banks. The listing didn't tell me how checkout works (on-site or redirect) or what the gateway's own rates are. SSLCommerz's developer pages also list Shopify among supported platforms, but I could only see that through a search result, not by opening the page. For rates and merchant account steps, see my [SSLCommerz charges and setup guide](/blog/sslcommerz-charges-setup).
+
+There's also a separate app called "SSLCOMMERZ CHECKOUT" on the App Store, from Nabeyond Ltd. I found nothing showing SSLCommerz endorses it, so treat it as third-party.
+
+### aamarPay
+
+The [Aamarpay listing](https://apps.shopify.com/aamarpay) says the developer is Nabeyond Ltd, and it never says it's made by aamarPay. Pricing reads "Free to install. Additional charges may apply," with a "minimum annual fee and volume-based usage fees", billed in USD. It lists cards, mobile wallets and bank transfers.
+
+I couldn't find a Shopify integration that aamarPay itself publishes, so if you want aamarPay on Shopify, ask aamarPay in writing what they support and what it costs. My [aamarPay charges guide](/blog/aamarpay-charges-setup) covers what to ask.
+
+### bKash, Nagad and ShurjoPay
+
+- **bKash:** I found no official Shopify app. bKash's official GitHub offers WooCommerce plugin code labelled "for community learning and demonstration". Apps on the App Store that claim to accept bKash are third-party. See [bKash charges and setup](/blog/bkash-payment-gateway-charges-setup).
+- **Nagad:** I couldn't find an official Shopify app or page.
+- **ShurjoPay:** Its official plugin list covers WooCommerce, OpenCart, Magento and others, but I didn't see Shopify on it.
+
+"No official app found" doesn't mean you can't accept these wallets. Some gateway apps (like the two above) bundle mobile wallets, and a developer can build a custom integration. But if a third party sits between you and bKash, you need to know whose merchant account receives the money, and what that party charges on top.
+
+## How to vet any Bangladeshi gateway app
+
+Before you install one, I'd check:
+
+- **Who is the developer?** The listing shows it. Does the gateway's own site point to that app?
+- **What do the fees say?** Both listings above warn of charges beyond "free to install", so get the full cost, in writing, including the gateway's own rate. My [overview of Bangladesh gateway charges](/blog/payment-gateway-charges-bangladesh) lists the official published rates.
+- **Whose account gets paid?** Yours, ideally, with settlement terms you've seen.
+- **Is there a test mode?** Place a test order, then a refund, before you go live.
+- **What happens when the customer closes the tab?** Ask how orders get marked paid if the customer never returns to your store.
+
+## How do Bangladeshi merchants pay their Shopify bill?
+
+By card. Shopify's [payment methods for bills page](https://help.shopify.com/en/manual/your-account/manage-billing/paying-your-bills/making-payments/payment-methods-for-bills) accepts credit cards from Mastercard, Visa, American Express, Diners Club or Discover, and "co-branded debit cards with international capabilities" set up for recurring transactions. It also says:
+
+- "Prepaid and virtual credit cards aren't accepted."
+- Debit cards that aren't co-branded with Mastercard, Visa or American Express can't pay Shopify bills.
+- Your card must allow recurring payments.
+
+Shopify's pages don't mention bKash, Nagad or bank transfer as ways to pay the bill, and I found no mention of Bangladesh-specific billing. Before you start the trial, check with your bank that the card supports international recurring charges. That is the card side only; I'm not giving advice on which card or bank to pick.
+
+## What I'd do
+
+| Your stage | Start with |
+| --- | --- |
+| Just launching, low volume | Cash on delivery, plus a custom method with bKash or Nagad instructions |
+| Growing, tired of manual checks | An online gateway app, after the vetting checklist above |
+| Unusual needs (specific gateway, custom flow) | A developer to integrate it properly |
+
+Start simple, measure how many orders you'd lose without online payment, and then pay for the gateway. If you want help choosing or building it, that's part of my [Shopify development](/services/shopify-development) work.

@@ -1,0 +1,91 @@
+export const metadata = {
+  title: "Nagad merchant account and payment gateway for your website: charges, how to apply and the API (2026)",
+  seoTitle: "Nagad merchant account & payment gateway: charges, API (2026)",
+  description:
+    "What Nagad officially publishes about merchant accounts, payment gateway charges and API access, how to apply online, and what to get from Nagad in writing.",
+  date: "2026-12-12",
+  tags: ["Payments", "Nagad", "Bangladesh"],
+  summary:
+    "You apply for a Nagad merchant account through the online form on nagad.com.bd; a representative then contacts you. Nagad doesn't publish merchant fees for online payments, and I found no public payment gateway API documentation or sandbox, so rates and integration details must come from Nagad in writing.",
+  faqs: [
+    { question: "How do I open a Nagad merchant account online?", answer: "Fill in the \"Merchant Sign Up\" form on nagad.com.bd: shop name, area, district, contact person, phone and whether you have an NID, a valid trade license and a bank account. Nagad says a representative will contact you." },
+    { question: "What are the Nagad merchant charges?", answer: "I couldn't find a merchant fee for online payments on nagad.com.bd. Its \"Limits and charges\" page lists customer limits and bill-pay charges, but no merchant rate, so ask Nagad for the rate, VAT treatment and any other fees in writing." },
+    { question: "Does Nagad have a public payment gateway API?", answer: "I found no public Nagad merchant API documentation, sandbox or developer portal on nagad.com.bd. Integration material appears to come from Nagad directly, so request it during onboarding. Code on GitHub or Packagist is community-written, not official." },
+    { question: "Do I need a trade license for a Nagad merchant account?", answer: "Nagad's sign-up form asks whether you have a valid trade license, an NID and a bank account, but the page doesn't say which are mandatory. Ask your Nagad representative what your business type needs." },
+    { question: "Where is the Nagad merchant portal?", answer: "I couldn't find a merchant portal login linked from nagad.com.bd, so I can't point you to an official URL. Nagad's sign-up page only says a representative will contact you, so ask them how you'll access your account and keys." },
+  ],
+};
+
+If you run an online shop in Bangladesh, you'll hear "can customers pay with Nagad?" soon after you hear it about bKash. The questions behind it are the same: *which account do I need, what does it cost, and is there an API?* This page answers them from Nagad's own website, and says plainly where Nagad publishes nothing.
+
+> **About the sources.** Everything here comes from nagad.com.bd, read on 12 December 2026: the [merchant sign-up form](https://nagad.com.bd/en/forms/?form=be-a-merchant), the [limits and charges page](https://nagad.com.bd/en/limit-charges/), the [FAQ](https://nagad.com.bd/en/faq/), the [Merchant Pay page](https://nagad.com.bd/bn/services/?service=merchant-pay) and the [contact page](https://nagad.com.bd/en/contact/). I didn't use third-party blogs for fees or steps. Terms change, so confirm everything with Nagad before you sign.
+
+## What Nagad charges merchants
+
+**Nagad doesn't publish a merchant rate for online payments.** I found no percentage, setup fee, monthly fee or settlement fee for a merchant account or a payment gateway on nagad.com.bd. Blogs quote figures; they aren't from Nagad, so don't plan around them.
+
+What Nagad *does* publish on its [limits and charges page](https://nagad.com.bd/en/limit-charges/):
+
+- **A minimum payment of 1 taka.** The page says "Minimum payment amount per payment transaction is 1 taka. In other cases, the maximum limit may vary depending on the type of merchant."
+- **Customer limits** for services like Send Money, Cash Out and Add Money. They're for wallet holders, not your shop. Note that the page says the increased limits were "effective until 30 May 2026", a date that has passed, so check it again before relying on any figure.
+- **Bill-pay charges** per biller (for example 0.90%, max Tk. 30 for Dhaka WASA). These apply to bill payments, not to merchants selling goods.
+
+The page doesn't say who pays what when a customer pays a merchant, or what a merchant is charged. That's the number you need from Nagad.
+
+## How to apply for a Nagad merchant account online
+
+Nagad has one official route, the [Merchant Sign Up form](https://nagad.com.bd/en/forms/?form=be-a-merchant) (the site's "Be a Merchant" link). It says you can "accept payments digitally and conveniently from millions of Nagad customers" and lists "Merchant QR, counter payment, 24/7 payment collection, transaction history, and more".
+
+| Step | What happens |
+| --- | --- |
+| 1. Open the form | nagad.com.bd, "Be a Merchant" |
+| 2. Fill it in | Shop name, area, district, contact person, phone, optional email and extra information |
+| 3. Answer three yes/no questions | Do you have an NID, a valid trade license, a bank account? |
+| 4. Submit | "Our representative will contact you as soon as possible." |
+
+Two honest gaps. First, the page doesn't say which of the three yes/no answers are required, or list documents such as a TIN. Second, it describes in-store features (QR, counter payment) rather than website checkout. So when the representative calls, say clearly that you want to accept payments on a **website or app**, and ask whether your account type supports it. You can also reach Nagad on [16167 or 096 096 16167, or info@nagad.com.bd](https://nagad.com.bd/en/contact/).
+
+## Is there a Nagad merchant portal?
+
+I couldn't find a merchant portal login linked from nagad.com.bd, so I won't give you a URL. Ask your Nagad representative how you'll see transactions and settlements, and how you'll get any credentials. Be careful with search results: official-looking "Nagad merchant app" pages that aren't on nagad.com.bd aren't Nagad's.
+
+## Is there a Nagad payment gateway API?
+
+My [overview of Bangladesh gateways](/blog/bangladesh-payment-gateways-for-developers) said Nagad doesn't openly publish merchant API documentation. I checked again for this post: **that's still true.** There's no developer portal, API reference, sandbox sign-up or public test credentials on nagad.com.bd that I could find. What Nagad publishes about payments is the customer side: [Merchant Pay](https://nagad.com.bd/bn/services/?service=merchant-pay), where a customer enters a merchant number or scans a QR code in the app or via USSD, including payments to any Bangla QR.
+
+What turns up on GitHub and Packagist (PHP, Node, Python, Flutter packages) is community code written by other people. I don't treat it as a source of truth: I can't verify it against a specification Nagad has published, and you'd hand it your merchant keys. If you integrate Nagad, this is what I'd do:
+
+1. Complete merchant onboarding and say you need website or app checkout.
+2. Ask for the integration specification and sandbox access in writing, plus the process to go live.
+3. Build against that document, not a package. If you do use a package, read its code first.
+4. Keep the usual gateway rules: confirm each payment on your server before fulfilling an order, never trust a browser redirect alone, and keep keys out of your repository.
+
+If you want a worked example of how a documented gateway looks, my [bKash Tokenized Checkout guide](/blog/bkash-tokenized-checkout-django) is one. Nagad will get the same treatment once I can work from official documentation.
+
+## Nagad compared with bKash
+
+| | Nagad | bKash |
+| --- | --- | --- |
+| Online merchant sign-up | Yes, [form](https://nagad.com.bd/en/forms/?form=be-a-merchant) | Yes, [form](https://www.bkash.com/en/business/online-business) |
+| Published gateway rates | None found | None found |
+| Public API docs / sandbox | None found | Yes, [developer.bka.sh](https://developer.bka.sh/docs/product-overview) |
+
+For the bKash side, see [bKash payment gateway charges, API access and setup](/blog/bkash-payment-gateway-charges-setup). For published rates across providers, there's [payment gateway charges in Bangladesh](/blog/payment-gateway-charges-bangladesh).
+
+## What to ask Nagad in writing
+
+None of this is published, so get it before you sign:
+
+- [ ] The per-transaction rate, and whether VAT is on top.
+- [ ] Any setup, monthly or annual fee.
+- [ ] Whether your account type can accept payments on a website or app.
+- [ ] Which documents your business type needs (NID, trade license, bank details, anything else).
+- [ ] The integration specification, sandbox access and go-live process.
+- [ ] Settlement: how often, to which account, and any fee.
+- [ ] Refunds: whether they're supported, how, and at what cost.
+- [ ] Per-transaction and daily limits for your merchant type.
+- [ ] How you'll view transactions, and who your account manager is.
+
+## The short version
+
+Applying is easy: fill in Nagad's merchant form and wait for the call. Everything after that, including the rate and the API, comes from Nagad directly, because it isn't published. If you'd like a developer who has done these integrations, that's [what I do](/services/payment-gateway-integration-bangladesh).

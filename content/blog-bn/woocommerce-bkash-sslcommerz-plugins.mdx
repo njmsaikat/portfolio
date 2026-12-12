@@ -1,0 +1,100 @@
+export const metadata = {
+  title: "WooCommerce-এর জন্য bKash, SSLCommerz আর aamarPay প্লাগইন (২০২৬): অফিশিয়াল প্লাগইন কোনগুলো আর সেটআপ কীভাবে",
+  seoTitle: "WooCommerce-এর bKash, SSLCommerz, aamarPay প্লাগইন (২০২৬)",
+  description:
+    "bKash, SSLCommerz আর aamarPay-এর কোন WooCommerce প্লাগইনগুলো অফিশিয়াল, কোথায় পাবেন, কী credential লাগে, আর লাইভে যাওয়ার আগে কী দেখে নেবেন।",
+  date: "2026-12-12",
+  tags: ["WooCommerce", "পেমেন্ট", "বাংলাদেশ"],
+  summary:
+    "SSLCommerz-এর অফিশিয়াল প্লাগইন wordpress.org আর GitHub-এ আছে, আর aamarPay তাদের নিজেদের ডকুমেন্টেশন থেকে অফিশিয়াল zip দেয়। bKash তাদের GitHub-এ WooCommerce-এর কোড প্রকাশ করে শুধু শেখা আর demonstration-এর জন্য, আর তাদের wordpress.org লিস্টিং বন্ধ। Nagad-এর কোনো অফিশিয়াল প্লাগইন আমি পাইনি।",
+  faqs: [
+    { question: "WooCommerce-এর জন্য কি bKash-এর অফিশিয়াল প্লাগইন আছে?", answer: "bKash তাদের অফিশিয়াল GitHub রিপোজিটরিতে WooCommerce প্লাগইনের কোড প্রকাশ করে, কিন্তু README-তে লেখা, এটা শুধু community learning আর demonstration-এর জন্য, আর প্রোডাকশন-লেভেলের সিকিউরিটির নিশ্চয়তা নেই। wordpress.org-এর 'bkashpayment' লিস্টিং ২০২৩ সালের ডিসেম্বরে বন্ধ হয়ে গেছে, তাই সেখান থেকে ডাউনলোড করা যায় না। সত্যিকারের টাকা নিয়ে ব্যবহারের আগে একজন ডেভেলপারকে দিয়ে কোডটা রিভিউ করিয়ে নিন।" },
+    { question: "SSLCommerz-এর WooCommerce প্লাগইন কি ফ্রি?", answer: "প্লাগইনটা wordpress.org আর GitHub থেকে ডাউনলোড করা যায়। ট্রানজ্যাকশনের জন্য SSLCommerz আপনার কাছ থেকে কত নেয়, সেটা আলাদা বিষয়: আমার SSLCommerz চার্জের গাইড দেখুন, আর রেট SSLCommerz-এর কাছ থেকে লিখিতভাবে নিন।" },
+    { question: "SSLCommerz-এর জন্য কি IPN URL সেট করতে হয়?", answer: "অফিশিয়াল প্লাগইনে না। এর README বলছে, প্লাগইন নিজেই IPN URL সেট করে নেয়, মার্চেন্ট প্যানেলে সেট করা লাগে না।" },
+    { question: "aamarPay-এর কি wordpress.org-এ প্লাগইন আছে?", answer: "অফিশিয়াল কোনোটা পাইনি। aamarPay-এর নিজের ডকুমেন্টেশনে একটা প্লাগইন zip-এর লিংক আছে, যেটা Plugins, Add New, Upload Plugin দিয়ে আপলোড করতে হয়। wordpress.org-এ একই ধরনের নামের যে লিস্টিংগুলো আছে, আমি যতদূর দেখেছি সেগুলো aamarPay-এর নিজের না।" },
+    { question: "Nagad-এর কি অফিশিয়াল WooCommerce প্লাগইন আছে?", answer: "Nagad-এর নিজের কোনো সোর্স থেকে এমন কিছু নিশ্চিত হতে পারিনি। wordpress.org-এ প্লাগইন আছে, কিন্তু কিছু রিভিউতে 'official' বলা থাকলেও সেটা প্রমাণ না। Nagad-এর কাছ থেকে তাদের অফিশিয়াল ইন্টিগ্রেশন ডকুমেন্টেশন চেয়ে নিন।" },
+    { question: "টেস্ট অর্ডার ছাড়াই কি লাইভ পেমেন্ট নেওয়া যায়?", answer: "যায়, কিন্তু নেওয়া উচিত না। আগে sandbox-এ পুরো ফ্লো দিয়ে একটা অর্ডার চালান, তারপর credential বদলে একটা ছোট লাইভ অর্ডার দিন, আর দেখে নিন WooCommerce-এ অর্ডার ঠিক স্ট্যাটাসে যাচ্ছে কি না।" },
+  ],
+};
+
+"কোন bKash প্লাগইন ইনস্টল করব?" বাংলাদেশের WooCommerce দোকানদাররা আমাকে পেমেন্ট নিয়ে সবচেয়ে বেশি এই প্রশ্নটাই করেন, আর সার্চ রেজাল্টে উত্তর পাওয়া কঠিন: কয়েক ডজন প্লাগইন, অনেকগুলোই নিজেকে "official" বলে। এই লেখায় আলাদা করেছি কোনগুলো সত্যিই গেটওয়ের নিজেদের, কোথায় থেকে ডাউনলোড করবেন, আর নিরাপদে সেটআপ কীভাবে করবেন। আমি সৈকত, ঢাকার ডেভেলপার, ক্লায়েন্টদের জন্য WordPress দোকান বানাই।
+
+> **সোর্স নিয়ে।** নিচের সবকিছু wordpress.org-এর লিস্টিং, গেটওয়েগুলোর অফিশিয়াল GitHub রিপোজিটরি আর aamarPay-এর অফিশিয়াল ডকুমেন্টেশন থেকে, ১২ ডিসেম্বর ২০২৬-এ পড়া। ভার্সন আর তারিখ ওই দিন পেজগুলোতে যেমন দেখিয়েছিল তেমন, পরে বদলাবে। অফিশিয়াল সোর্স থেকে যা নিশ্চিত হতে পারিনি, সেটা সরাসরি বলেছি। এখানে আমি কোনো তৃতীয় পক্ষের প্লাগইন রেকমেন্ড করছি না।
+
+## সংক্ষেপে উত্তর
+
+| গেটওয়ে | অফিশিয়াল WooCommerce প্লাগইন আছে? | কোথায় |
+| --- | --- | --- |
+| **SSLCommerz** | হ্যাঁ | [wordpress.org](https://wordpress.org/plugins/wc-sslcommerz-easycheckout/) আর [GitHub](https://github.com/sslcommerz/SSLCommerz-Woocommerce) |
+| **aamarPay** | হ্যাঁ, তাদের ডকুমেন্টেশন থেকে | [aamarPay docs](https://aamarpay.readme.io/reference/woocommerce-payment-plugin) (zip ডাউনলোড) |
+| **bKash** | শুধু কোড, শেখা আর demonstration-এর জন্য | [bKash GitHub](https://github.com/bKash-developer/bKash-for-woocommerce) |
+| **Nagad** | নিশ্চিত হতে পারিনি | Nagad-কে জিজ্ঞেস করুন |
+
+## SSLCommerz
+
+**SSLCommerz Payment Gateway** প্লাগইনটা wordpress.org-এ "SSLCommerz" নামের লেখকের অধীনে লিস্টেড। আমি যখন দেখেছি, লিস্টিংয়ে ছিল ভার্সন 6.3.1, শেষ পরিবর্তন ১৬ নভেম্বর ২০২৬, WordPress 7.1.5 পর্যন্ত টেস্ট করা, আর WordPress 5.8+ ও PHP 7.4+ লাগে। [GitHub রিপোজিটরিটা](https://github.com/sslcommerz/SSLCommerz-Woocommerce) `sslcommerz` অর্গানাইজেশনের অধীনে, আর সেখানে WooCommerce 3.6+ ও PHP cURL এক্সটেনশন লেখা আছে।
+
+**Credential:** একটা Store ID আর একটা Store Password। Sandbox credential আসে SSLCommerz-এর ডেভেলপার রেজিস্ট্রেশন থেকে; লাইভ credential আসে মার্চেন্ট রেজিস্ট্রেশন থেকে।
+
+**সেটআপ, README যেভাবে বলেছে:**
+
+1. Plugins, Add New, Upload Plugin, তারপর zip বেছে অ্যাক্টিভেট করুন (wordpress.org-এর লিস্টিংও আপলোডের পথটার কথা বলেছে)।
+2. WooCommerce, Settings, Payments, তারপর **SSLCommerz**-এ ক্লিক করুন।
+3. Enable করুন, একটা title আর description দিন, আর Store ID ও Store Password বসান।
+4. Success আর fail/cancel পেজ বেছে নিন।
+5. Hosted/Popup মোড ("Hosted EasyCheckout") অন বা অফ করুন।
+
+**IPN:** README বলছে প্লাগইন "will automatically set the IPN url", তাই মার্চেন্ট প্যানেলে কিছু সেট করতে হয় না। "store is de-active" এরর দেখলে README বলছে Testmode সেটিং, Store ID আর Store Password চেক করতে, তারপর আপনার Key Account Manager-এর সাথে যোগাযোগ করতে।
+
+লিস্টিংয়ে রিফান্ডের কথা নেই, তাই ধরে নেবেন না যে প্লাগইন রিফান্ড সামলায়। ফির জন্য দেখুন আমার [SSLCommerz চার্জের গাইড](/bn/blog/sslcommerz-charges-setup)।
+
+## aamarPay
+
+aamarPay-এর ডকুমেন্টেশনে একটা পেজ আছে, [aamarPay Payment Module Installation Guide for WooCommerce](https://aamarpay.readme.io/reference/woocommerce-payment-plugin)। zip-টা aamarPay-এর নিজের CDN-এ হোস্ট করা, আর ফাইলের নামে ভার্সন 2.0.1 দেখা যায়। wordpress.org-এ aamarPay-এর অফিশিয়াল কোনো লিস্টিং পাইনি, আর পেজে রিলিজের তারিখ দেওয়া নেই, তাই যে ভার্সন ডাউনলোড করছেন সেটা দেখে নিন।
+
+**সেটআপ, গাইড যেভাবে বলেছে:**
+
+1. WordPress admin, Plugins, Add New, Upload Plugin, zip বেছে নিন, Install Now।
+2. অ্যাক্টিভেট করুন, তারপর aamarPay মডিউলের সেটিংস খুলুন।
+3. **Enable aamarPay** টিক দিন।
+4. আপনার Merchant ID (Store ID) আর Signature Key বসান।
+5. লাইভ ট্রানজ্যাকশনের জন্য **Sandbox mode** Off করুন, তারপর সেভ করুন।
+
+গাইডে টেস্টের জন্য sandbox credential দেওয়া আছে, তাই মার্চেন্ট অ্যাকাউন্ট থাকার আগেই ফ্লোটা চেষ্টা করা যায় (ব্লগ থেকে না, পেজ থেকেই কপি করুন)। লাইভ মোডের জন্য আপনার নিজের Store ID আর Signature Key লাগবে, আর পেজ বলছে সেগুলোর জন্য support@aamarpay.com-এ যোগাযোগ করতে। callback বা IPN সেটআপ নিয়ে কিছু বলা নেই; সেটার জন্য পেজ integration@aamarpay.com দেখিয়েছে। ব্যবসার দিকটা আছে আমার [aamarPay চার্জের গাইডে](/bn/blog/aamarpay-charges-setup)।
+
+## bKash
+
+এখানেই বেশিরভাগ দোকানদার গুলিয়ে ফেলেন, তাই সঠিকভাবে বলা দরকার।
+
+- **GitHub:** bKash-এর অফিশিয়াল [bKash-for-woocommerce](https://github.com/bKash-developer/bKash-for-woocommerce) রিপোজিটরি। এর README বলছে কোডটা "is provided for community learning and demonstration purposes only", আর প্রোডাকশন-লেভেলের সিকিউরিটি, নির্ভরযোগ্যতা বা পারফরম্যান্সের নিশ্চয়তা নেই। রিপোজিটরিতে ২০২৬ সালের অক্টোবরে অ্যাক্টিভিটি দেখা গেছে, কিন্তু এর Releases সেকশন খালি, আর README-র নিজের ভার্সন নোটের তারিখ ২০২১ সালের মে (ভার্সন 1.0.5)।
+- **wordpress.org:** "bkashpayment" অ্যাকাউন্টের নামে একটা প্লাগইন আছে, কিন্তু লিস্টিং বলছে ৭ ডিসেম্বর ২০২৩-এ এটা বন্ধ হয়ে গেছে আর ডাউনলোডের জন্য আর নেই। অ্যাকাউন্টের পেছনে কে, পেজে সেটা বলা নেই, তাই একে অফিশিয়াল বলতে পারি না।
+
+তাই bKash-এর এমন কোনো পরিপাটি, সাপোর্টেড প্লাগইন নেই যেটা আমি যাচাই করতে পেরেছি। GitHub-এর কোড ব্যবহার করলে একে শুরুর পয়েন্ট ধরুন: একজন ডেভেলপারকে দিয়ে রিভিউ করান, আর ঠিকমতো টেস্ট করুন।
+
+**README যা চায়:** একটা অ্যাক্টিভ bKash মার্চেন্ট অ্যাকাউন্ট আর Sandbox ও Production-এর জন্য bKash গেটওয়ে credential, যেগুলো প্লাগইন সাপোর্ট করে বলে লেখা। যে সেটআপের কথা বলা আছে: WooCommerce ইনস্টল করুন, প্লাগইন zip আপলোড করে অ্যাক্টিভেট করুন, WooCommerce, Settings, Payments-এর ভেতরে কনফিগার করুন, permalink post-name স্ট্রাকচারে সেট করুন, আর webhook URL bKash-এর সাথে শেয়ার করুন।
+
+ওই credential পাওয়া নিজেই একটা আলাদা প্রক্রিয়া; সেটা আমি ব্যাখ্যা করেছি [bKash payment gateway: charges, API access and setup](/bn/blog/bkash-payment-gateway-charges-setup) লেখায়। WordPress-এ কাস্টম কোড এড়াতে চাইলে bKash-এর কোড ছাড়া পেমেন্ট লিংক (ওই লেখাতেই আছে) আরেকটা পথ।
+
+## Nagad
+
+Nagad-এর অফিশিয়াল WooCommerce প্লাগইন খুঁজেছি আর wordpress.org-এ লিস্টিং পেয়েছি, কিন্তু Nagad-এর নিজের কোনো সোর্স থেকে এমন কিছু পাইনি যা নিশ্চিত করে যে ওগুলোর কোনোটা অফিশিয়াল। একটা লিস্টিংয়ে এমন সেটআপের বর্ণনা আছে যেখানে merchant ID, merchant private key আর Nagad-এর gateway public key লাগে, আর Nagad মার্চেন্ট প্যানেলে যোগ করার জন্য একটা callback URL দেওয়া হয়। কিছু রিভিউ কোনো প্লাগইনকে "official" বলে, কিন্তু রিভিউ প্রমাণ না। কিছু বেছে নেওয়ার আগে Nagad-কে জিজ্ঞেস করুন তারা কোন ইন্টিগ্রেশন সাপোর্ট করে।
+
+## অফিশিয়াল বনাম তৃতীয় পক্ষ
+
+তৃতীয় পক্ষের প্লাগইন নিজে থেকেই খারাপ না, তবে সেটা আলাদা সিদ্ধান্ত। লেখক গেটওয়ে নিজে না, তাই দেখে নিন কে মেইনটেইন করে, শেষ কবে আপডেট হয়েছে, আর তারা নিজেদের ফি যোগ করে কি না বা টাকা আপনার অ্যাকাউন্টের বদলে নিজেদের অ্যাকাউন্টের ভেতর দিয়ে ঘোরায় কি না। wordpress.org-এর কিছু লিস্টিং শুধু আপনার হাতে কনফার্ম করা পেমেন্ট রেকর্ড করে ("manual verification"), যেটা কোনো পেমেন্ট গেটওয়েই না। কোনো লিস্টিংয়ের নাম গেটওয়ের নামের মতো দেখালে ইনস্টলের আগে লেখকের নাম দেখে নিন।
+
+## লাইভে যাওয়ার আগে
+
+1. **সবখানে HTTPS।** শুধু চেকআউট না, পুরো দোকান HTTPS-এ লোড হওয়া উচিত। bKash-এর ডেভেলপার ডক বলছে গেটওয়ে TLS 1.2 আর তার ওপরের ভার্সন সাপোর্ট করে।
+2. **Callback, webhook বা IPN।** SSLCommerz-এর প্লাগইন নিজেই IPN URL সেট করে। bKash-এর README চায় webhook URL bKash-এর সাথে শেয়ার করতে, আর aamarPay-এর গাইডে এটা নেই, তাই জিজ্ঞেস করুন। আর দেখুন permalink যেন "Plain" না থাকে।
+3. **আগে sandbox-এ টেস্ট করুন।** success, failure আর cancel, তিন ধরনের ফলাফলেই অর্ডার দিন, আর প্রতিবার WooCommerce-এর অর্ডার স্ট্যাটাস দেখে নিন।
+4. **লাইভ credential বসান, তারপর একটা ছোট সত্যিকারের অর্ডার দিন।** টাকা আপনার মার্চেন্ট অ্যাকাউন্টে এসেছে কি না দেখুন।
+5. **রিফান্ড।** ধরে নেবেন না যে প্লাগইন রিফান্ড দেয়। একটা টেস্ট রিফান্ড করুন আর দেখুন সেটা WooCommerce-এ হয়, নাকি শুধু গেটওয়ের প্যানেলে।
+6. **সার্ভারে যাচাই।** কাস্টমার আপনার thank-you পেজে এসেছে মানেই পেমেন্ট হয়েছে, এমন না। ভালো প্লাগইন অর্ডার paid করার আগে গেটওয়ের কাছ থেকে পেমেন্ট নিশ্চিত করে নেয়; এটা একজন ডেভেলপারকে দিয়ে দেখিয়ে নেওয়া ভালো, বিশেষ করে bKash-এর demo কোডের ক্ষেত্রে।
+7. **ফি লিখিতভাবে।** রেটের জন্য দেখুন [বাংলাদেশের পেমেন্ট গেটওয়ের চার্জ](/bn/blog/payment-gateway-charges-bangladesh)।
+
+Shopify ব্যবহার করলে? অপশনগুলো আলাদা, আর সেগুলো আমি লিখেছি [Shopify payment gateways in Bangladesh](/bn/blog/shopify-payment-gateway-bangladesh) লেখায়।
+
+## সংক্ষেপে
+
+SSLCommerz আর aamarPay, দুটোই আজই ইনস্টল করার মতো অফিশিয়াল প্লাগইন দেয়। bKash দেয় demonstration কোড, সাপোর্টেড প্লাগইন না। Nagad-এর জন্য জিজ্ঞেস করুন। আপনার দোকানে গেটওয়েগুলো আমাকে দিয়ে সেটআপ আর টেস্ট করাতে চাইলে সেটা আমার [WordPress আর WooCommerce-এর কাজের](/services/wordpress-development) অংশ।
