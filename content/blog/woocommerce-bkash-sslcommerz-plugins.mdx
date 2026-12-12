@@ -1,0 +1,100 @@
+export const metadata = {
+  title: "bKash, SSLCommerz and aamarPay for WooCommerce (2026): the official plugins and how to set them up",
+  seoTitle: "bKash, SSLCommerz & aamarPay WooCommerce plugins (2026)",
+  description:
+    "Which bKash, SSLCommerz and aamarPay WooCommerce plugins are official, where to get them, what credentials they ask for, and what to check before going live.",
+  date: "2026-12-12",
+  tags: ["WooCommerce", "Payments", "Bangladesh"],
+  summary:
+    "SSLCommerz has an official plugin on wordpress.org and GitHub, and aamarPay gives you an official zip from its own docs. bKash publishes WooCommerce code on its GitHub for learning and demonstration only, and its wordpress.org listing is closed. I found no official Nagad plugin.",
+  faqs: [
+    { question: "Is there an official bKash plugin for WooCommerce?", answer: "bKash publishes WooCommerce plugin code in its official GitHub repository, but the README says it is provided for community learning and demonstration purposes only and isn't guaranteed to meet production-level security. The 'bkashpayment' listing on wordpress.org was closed in December 2023, so you can't download it there. Have a developer review the code before using it with real money." },
+    { question: "Is the SSLCommerz WooCommerce plugin free?", answer: "The plugin itself is on wordpress.org and GitHub to download. What SSLCommerz charges you for transactions is a separate matter: see my SSLCommerz charges guide, and get rates from SSLCommerz in writing." },
+    { question: "Do I need to set an IPN URL for SSLCommerz?", answer: "Not with the official plugin. Its README says it sets the IPN URL automatically and that you don't need to set it in the merchant panel." },
+    { question: "Does aamarPay have a plugin on wordpress.org?", answer: "I didn't find an official one. aamarPay's own documentation links to a plugin zip that you upload through Plugins, Add New, Upload Plugin. Listings with a similar name on wordpress.org aren't from aamarPay as far as I could tell." },
+    { question: "Is there an official Nagad WooCommerce plugin?", answer: "I couldn't confirm one from a Nagad-owned source. There are plugins on wordpress.org, but some reviews calling them 'official' aren't proof. Ask Nagad for its official integration documentation." },
+    { question: "Can I take live payments without a test order?", answer: "You can, but you shouldn't. Run a sandbox order through the whole flow first, then a small live order after switching credentials, and check that the order moves to the right status in WooCommerce." },
+  ],
+};
+
+"Which bKash plugin should I install?" is the most common payment question WooCommerce shop owners in Bangladesh ask me, and the search results make it hard to answer: dozens of plugins, many calling themselves "official". This post sorts out which ones come from the gateways themselves, where to download them, and how to set them up safely. I'm Saikat, a Dhaka developer who builds WordPress stores for clients.
+
+> **About the sources.** Everything below comes from wordpress.org listings, the gateways' official GitHub repositories and aamarPay's official documentation, read on 12 December 2026. Versions and dates are as those pages showed them that day and will change. Where I couldn't confirm something from an official source, I say so. I don't recommend any third-party plugin here.
+
+## The short answer
+
+| Gateway | Official WooCommerce plugin? | Where |
+| --- | --- | --- |
+| **SSLCommerz** | Yes | [wordpress.org](https://wordpress.org/plugins/wc-sslcommerz-easycheckout/) and [GitHub](https://github.com/sslcommerz/SSLCommerz-Woocommerce) |
+| **aamarPay** | Yes, from its docs | [aamarPay docs](https://aamarpay.readme.io/reference/woocommerce-payment-plugin) (zip download) |
+| **bKash** | Code only, for learning and demonstration | [bKash GitHub](https://github.com/bKash-developer/bKash-for-woocommerce) |
+| **Nagad** | Couldn't confirm | Ask Nagad |
+
+## SSLCommerz
+
+The **SSLCommerz Payment Gateway** plugin is listed on wordpress.org under the author "SSLCommerz". When I read the listing it showed version 6.3.1, last modified 16 November 2026, tested up to WordPress 7.1.5, and requiring WordPress 5.8+ and PHP 7.4+. The [GitHub repository](https://github.com/sslcommerz/SSLCommerz-Woocommerce) is under the `sslcommerz` organisation and lists WooCommerce 3.6+ and the PHP cURL extension.
+
+**Credentials:** a Store ID and Store Password. Sandbox credentials come from SSLCommerz's developer registration; live credentials come from merchant registration.
+
+**Setup, as the README describes it:**
+
+1. Plugins, Add New, Upload Plugin, then choose the zip and activate it (the wordpress.org listing also describes the upload route).
+2. WooCommerce, Settings, Payments, then click **SSLCommerz**.
+3. Enable it, set a title and description, and enter the Store ID and Store Password.
+4. Choose the success and fail/cancel pages.
+5. Turn Hosted/Popup mode ("Hosted EasyCheckout") on or off.
+
+**IPN:** the README says the plugin "will automatically set the IPN url", so there's nothing to set in the merchant panel. If you see a "store is de-active" error, the README says to check the Testmode setting, Store ID and Store Password, and then contact your Key Account Manager.
+
+The listing doesn't mention refunds, so don't assume the plugin handles them. For fees, see my [SSLCommerz charges guide](/blog/sslcommerz-charges-setup).
+
+## aamarPay
+
+aamarPay's documentation has a page called [aamarPay Payment Module Installation Guide for WooCommerce](https://aamarpay.readme.io/reference/woocommerce-payment-plugin). The zip is hosted on aamarPay's own CDN, and the file name shows version 2.0.1. I found no official aamarPay listing on wordpress.org, and the page gives no release date, so check the version you download.
+
+**Setup, as the guide describes it:**
+
+1. WordPress admin, Plugins, Add New, Upload Plugin, choose the zip, Install Now.
+2. Activate it, then open the aamarPay module's settings.
+3. Tick **Enable aamarPay**.
+4. Enter your Merchant ID (Store ID) and Signature Key.
+5. Set **Sandbox mode** to Off for live transactions, then save.
+
+The guide publishes sandbox credentials for testing, so you can try the flow before you have a merchant account (copy them from the page rather than from a blog). For live mode you need your own Store ID and Signature Key, and the page says to contact support@aamarpay.com for them. It doesn't cover callback or IPN setup; for that, the page points to integration@aamarpay.com. My [aamarPay charges guide](/blog/aamarpay-charges-setup) covers the business side.
+
+## bKash
+
+This is where most shop owners get confused, so precision matters.
+
+- **GitHub:** bKash's official [bKash-for-woocommerce](https://github.com/bKash-developer/bKash-for-woocommerce) repository. Its README says the code "is provided for community learning and demonstration purposes only", and that it isn't guaranteed to meet production-level security, reliability or performance. The repository showed activity in October 2026, but its Releases section is empty, and the README's own version note is dated May 2021 (version 1.0.5).
+- **wordpress.org:** a plugin published under the account "bkashpayment" exists, but the listing says it was closed on 7 December 2023 and is no longer available for download. The page doesn't state who is behind the account, so I can't call it official.
+
+So bKash has no polished, supported plugin that I could verify. If you use the GitHub code, treat it as a starting point: have a developer review it, and test it properly.
+
+**What the README asks for:** an active bKash merchant account and bKash gateway credentials for Sandbox and Production, which it says the plugin supports. The setup it describes is: install WooCommerce, upload and activate the plugin zip, configure it under WooCommerce, Settings, Payments, set permalinks to a post-name structure, and share the webhook URL with bKash.
+
+Getting those credentials is its own process; I explain it in [bKash payment gateway: charges, API access and setup](/blog/bkash-payment-gateway-charges-setup). If you'd rather skip custom code on WordPress, bKash's no-code payment links (also in that post) are another route.
+
+## Nagad
+
+I searched for an official Nagad WooCommerce plugin and found wordpress.org listings, but nothing from a Nagad-owned source confirming that any of them is official. One listing describes a setup that asks for a merchant ID, a merchant private key and Nagad's gateway public key, and gives you a callback URL to add in the Nagad merchant panel. Some reviews call a plugin "official", but a review isn't proof. Ask Nagad which integration it supports before you pick anything.
+
+## Official versus third-party
+
+A third-party plugin isn't automatically bad, but it's a different decision. The author isn't the gateway, so check who maintains it, when it was last updated, and whether it adds its own fee or routes money through its own account instead of yours. Some wordpress.org listings only record payments you confirm by hand ("manual verification"), which is not a payment gateway at all. If a listing's name looks like a gateway's, check the author name before installing.
+
+## Before you go live
+
+1. **HTTPS everywhere.** Your whole store, not just checkout, should load over HTTPS. bKash's developer docs say the gateway supports TLS 1.2 and higher.
+2. **Callback, webhook or IPN.** SSLCommerz's plugin sets its IPN URL itself. bKash's README asks you to share a webhook URL with bKash, and aamarPay's guide doesn't cover it, so ask. Also check that permalinks aren't set to "Plain".
+3. **Test in sandbox first.** Place orders with success, failure and cancel outcomes, and confirm the WooCommerce order status after each.
+4. **Switch to live credentials, then place a small real order.** Check the money arrives in your merchant account.
+5. **Refunds.** Don't assume the plugin issues them. Do a test refund and see whether it happens in WooCommerce or only in the gateway's panel.
+6. **Verify on the server.** A customer landing on your thank-you page isn't proof of payment. A good plugin confirms the payment with the gateway before marking the order paid, which is worth asking a developer to check, especially with the bKash demo code.
+7. **Fees in writing.** For rates, see [payment gateway charges in Bangladesh](/blog/payment-gateway-charges-bangladesh).
+
+On Shopify instead? The options are different, and I cover them in [Shopify payment gateways in Bangladesh](/blog/shopify-payment-gateway-bangladesh).
+
+## The short version
+
+SSLCommerz and aamarPay both give you an official plugin you can install today. bKash gives you demonstration code, not a supported plugin. For Nagad, ask. If you'd like me to set up and test the gateways on your store, that's part of my [WordPress and WooCommerce work](/services/wordpress-development).

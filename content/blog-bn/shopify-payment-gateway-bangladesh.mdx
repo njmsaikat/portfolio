@@ -1,0 +1,107 @@
+export const metadata = {
+  title: "বাংলাদেশে Shopify (২০২৬): যেসব পেমেন্ট গেটওয়ে কাজ করে: bKash, SSLCommerz, aamarPay আর COD",
+  seoTitle: "বাংলাদেশে Shopify-র পেমেন্ট গেটওয়ে অপশন (২০২৬)",
+  description:
+    "বাংলাদেশে Shopify Payments নেই। তাহলে কী আছে: ক্যাশ অন ডেলিভারির মতো ম্যানুয়াল পেমেন্ট, লোকাল গেটওয়ে অ্যাপ, আর Shopify-র বিল দেওয়ার উপায়।",
+  date: "2026-12-12",
+  tags: ["Shopify", "পেমেন্ট", "বাংলাদেশ"],
+  summary:
+    "বাংলাদেশে Shopify চালানো যায়, কিন্তু Shopify Payments পাওয়া যায় না: বাংলাদেশ Shopify-র সাপোর্টেড দেশের তালিকায় নেই, তাই ব্যবহার করতে হয় থার্ড-পার্টি গেটওয়ে অথবা ক্যাশ অন ডেলিভারির মতো ম্যানুয়াল পদ্ধতি। SSLCommerz নিজেরাই Shopify অ্যাপ প্রকাশ করে; aamarPay-এর App Store লিস্টিং অন্য একটা কোম্পানির; bKash, Nagad বা ShurjoPay-র কোনো অফিশিয়াল Shopify অ্যাপ পাইনি। Shopify-র বিল দিতে লাগে ক্রেডিট কার্ড অথবা co-branded ডেবিট কার্ড, প্রিপেইড বা ভার্চুয়াল কার্ড চলে না।",
+  faqs: [
+    { question: "বাংলাদেশে কি Shopify কাজ করে?", answer: "হ্যাঁ, বাংলাদেশে স্টোর চালানো আর বাংলাদেশের কাস্টমারের কাছে বিক্রি করা যায়, কিন্তু Shopify Payments এখানে পাওয়া যায় না। Shopify-র নিজস্ব সাপোর্টেড দেশের তালিকায় বাংলাদেশ নেই, আর Shopify বলে, তালিকার বাইরের দেশের মার্চেন্টরা থার্ড-পার্টি পেমেন্ট প্রোভাইডার ব্যবহার করবেন।" },
+    { question: "বাংলাদেশের Shopify স্টোর কী কী পেমেন্ট অপশন ব্যবহার করতে পারে?", answer: "ক্যাশ অন ডেলিভারি বা ব্যাংক ট্রান্সফারের মতো ম্যানুয়াল পেমেন্ট পদ্ধতি, আর Shopify App Store-এর থার্ড-পার্টি গেটওয়ে অ্যাপ। ম্যানুয়াল অর্ডার আপনি paid মার্ক না করা পর্যন্ত unpaid দেখায়। গেটওয়ে অ্যাপ নির্ভর করে প্রোভাইডারের ওপর, তাই অ্যাপটা কারা বানিয়েছে আর কত চার্জ নেয়, দেখে নিন।" },
+    { question: "Shopify-র জন্য কি bKash-এর অফিশিয়াল অ্যাপ আছে?", answer: "আমি পাইনি। bKash-এর অফিশিয়াল পেজ আর GitHub-এ API ডকুমেন্টেশন আর WooCommerce-এর কোড আছে, Shopify অ্যাপ না। তবে কাস্টম ম্যানুয়াল পেমেন্ট মেথড দিয়ে bKash পেমেন্টের নির্দেশনা দেখানো যায়, কিন্তু তখন প্রতিটা পেমেন্ট আপনাকে নিজে যাচাই করতে হবে।" },
+    { question: "থার্ড-পার্টি গেটওয়ের জন্য কি Shopify বাড়তি চার্জ নেয়?", answer: "Shopify-র help center বলে, থার্ড-পার্টি আর alternate গেটওয়ের পেমেন্টে third-party transaction fee প্রযোজ্য, কিন্তু ওই পেজে রেট দেওয়া নেই। আপনার প্ল্যানের রেট Shopify-র pricing পেজে বা Shopify Support-এর কাছে দেখে নিন। ম্যানুয়াল পেমেন্টে Shopify এই ফি নেয় না।" },
+    { question: "বাংলাদেশ থেকে Shopify-র বিল কীভাবে দেব?", answer: "Shopify নেয় Mastercard, Visa, American Express, Diners Club আর Discover-এর ক্রেডিট কার্ড, সাথে recurring পেমেন্ট করা যায় এমন co-branded ডেবিট কার্ড। প্রিপেইড আর ভার্চুয়াল কার্ড নেয় না। আপনার কার্ড আন্তর্জাতিক recurring চার্জ সাপোর্ট করে কি না, ব্যাংককে জিজ্ঞেস করে নিন।" },
+  ],
+};
+
+"বাংলাদেশে কি Shopify কাজ করে?" এই প্রশ্নটা আমি সবার আগে শুনি। কাজ করে, তবে একটা বড় ঝামেলা আছে: সহজ বিল্ট-ইন কার্ড পেমেন্ট এখানে পাওয়া যায় না। এই লেখায় আছে পেমেন্টের জন্য আপনি *কী কী* ব্যবহার করতে পারেন, আর Shopify-কে নিজে কীভাবে পে করবেন। আমার [Shopify ডেভেলপমেন্টের কাজে](/services/shopify-development) ক্লায়েন্টদের জন্য Shopify স্টোর বানাই, আর প্রতিবার এই সেটআপের প্রশ্নটাই সামনে আসে।
+
+> **সোর্স নিয়ে।** Shopify-সংক্রান্ত তথ্য help.shopify.com আর apps.shopify.com থেকে, পড়েছি ১২ ডিসেম্বর ২০২৬-এ। গেটওয়ের তথ্য প্রতিটা গেটওয়ের নিজের সাইট থেকে, যেখানে সাইট আমার কাছে লোড হয়েছে। কোনো কিছু অফিশিয়াল পেজ থেকে নিশ্চিত হতে না পারলে সেটা বলে দিয়েছি। অ্যাপ, শর্ত আর ফি বদলায়, তাই সিদ্ধান্তের আগে লাইভ পেজগুলো দেখে নিন।
+
+## বাংলাদেশে কি Shopify Payments পাওয়া যায়?
+
+না। Shopify-র [supported countries পেজ](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries) বলে, Shopify Payments পাওয়া যায় যদি "your business is located in one of the supported countries listed on this page." বাংলাদেশ ওই তালিকায় নেই, আর এর নিচে বাংলাদেশের কোনো পেজও নেই। তালিকার বাইরের দেশের জন্য Shopify-র পরামর্শ হলো থার্ড-পার্টি পেমেন্ট প্রোভাইডার ব্যবহার করা।
+
+তাই আসল প্রশ্নটা "Shopify-র কোন অপশন" না, বরং "কোন প্রোভাইডার, অথবা কোন ম্যানুয়াল পদ্ধতি"।
+
+## অপশন ১: ক্যাশ অন ডেলিভারি আর অন্য ম্যানুয়াল পদ্ধতি
+
+Shopify-র [manual payments help](https://help.shopify.com/en/manual/payments/manual-payments) বলে, এই পদ্ধতিগুলোতে কাস্টমার ক্রেডিট কার্ড ছাড়াই অর্ডার দিতে পারে, আর পেমেন্টের ব্যবস্থা আপনি নিজে করেন, "such as through cash on delivery, bank transfers, or money orders." তিনটা জিনিস জেনে রাখুন:
+
+- এগুলো দিয়ে করা অর্ডার Orders পেজে **unpaid** দেখায়। টাকা হাতে পাওয়ার পর "you need to manually mark the order as paid"।
+- ম্যানুয়াল পেমেন্টে Shopify third-party transaction fee নেয় না।
+- "Cash" আর "Money Order"-এর মতো নাম reserved, তাই কাস্টম মেথডের জন্য আলাদা নাম দিতে হবে।
+
+বাংলাদেশে ক্যাশ অন ডেলিভারি শুরু করার সবচেয়ে সহজ উপায়, কারণ এতে কোনো গেটওয়ের অনুমোদন লাগে না। তবে খরচটা আপনার ঘাড়ে: unpaid অর্ডার, ব্যর্থ ডেলিভারি, আর প্রতিটা পার্সেলের হিসাব হাতে মেলানো।
+
+### bKash বা Nagad-এর নির্দেশনা দেখানো
+
+Shopify-র [custom payment methods help](https://help.shopify.com/en/manual/payments/manual-payments/custom-payment-methods) অনুযায়ী Settings, Payments-এ গিয়ে "Create custom payment method" দিয়ে একটা মেথড বানানো যায়। সেখানে নাম, বিবরণ আর "Payment instructions" দেবেন। ঝামেলাটা হলো: নির্দেশনা চেকআউটে দেখা যায় না। দেখায় "on the order confirmation page after the customer completes their order."
+
+তাই "bKash (send money)" নামে একটা কাস্টম মেথডের কাজ হয় এভাবে: কাস্টমার অর্ডার দেয়, আপনার নম্বর আর ধাপগুলো দেখে, পেমেন্ট করে, তারপর আপনি পেমেন্ট যাচাই করে অর্ডার paid মার্ক করেন। পুরোটাই ম্যানুয়াল, আর Shopify পেমেন্ট যাচাই করে দেয় না। কম ভলিউমে চলে। স্কেলে গেলে কষ্টের।
+
+## অপশন ২: থার্ড-পার্টি গেটওয়ে অ্যাপ
+
+Shopify-র [third-party providers পেজ](https://help.shopify.com/en/manual/payments/third-party-providers) বলে, "to access additional payment methods such as Shop Pay and local payment methods" প্রোভাইডার ব্যবহার করা যায়, আর একমাত্র কার্ড প্রোভাইডার হিসেবেও। সাথে আছে: "Third-party transaction fees apply to all transactions processed through third-party and alternate payment gateways." ওই পেজে রেট দেওয়া নেই, আমিও দিচ্ছি না। আপনার প্ল্যানের রেট Shopify-র pricing পেজে দেখুন বা Shopify Support-কে জিজ্ঞেস করুন।
+
+বাংলাদেশের প্রতিটা প্রোভাইডারের ব্যাপারে আমি যা পেয়েছি:
+
+| প্রোভাইডার | অফিশিয়াল Shopify অ্যাপ? | যা পেয়েছি |
+| --- | --- | --- |
+| **SSLCommerz** | হ্যাঁ, SSL Wireless-এর | [App Store লিস্টিং](https://apps.shopify.com/sslcommerz) ডেভেলপার হিসেবে ঢাকার SSL Wireless-কে দেখায়; ইনস্টল "Free" |
+| **aamarPay** | লিস্টিং আছে, কিন্তু aamarPay-এর না | [App Store লিস্টিং](https://apps.shopify.com/aamarpay) Nabeyond Ltd-এর (cartdna.com) |
+| **bKash** | পাইনি | অফিশিয়াল পেজে শুধু API আর WooCommerce-এর কোড |
+| **Nagad** | পাইনি | কোনো Shopify অ্যাপ খুঁজে পাইনি |
+| **ShurjoPay** | পাইনি | এদের প্লাগইনের তালিকায় Shopify নেই |
+
+### SSLCommerz
+
+[SSLCOMMERZ লিস্টিংটা](https://apps.shopify.com/sslcommerz) প্রকাশ করেছে ঢাকার SSL Wireless, আর সাপোর্টও তাদের কাছ থেকেই আসে বলা আছে। ইনস্টল ফ্রি লেখা, আর অ্যাপটাকে বর্ণনা করা হয়েছে এমন হিসেবে, যা "with different payment channels" পেমেন্ট নেয়, বাংলাদেশের বেশিরভাগ ব্যাংকের EMI-সহ। চেকআউট কীভাবে কাজ করে (অন-সাইট নাকি রিডাইরেক্ট) বা গেটওয়ের নিজের রেট কত, লিস্টিং থেকে বুঝতে পারিনি। SSLCommerz-এর ডেভেলপার পেজও সাপোর্টেড প্ল্যাটফর্মের মধ্যে Shopify-র নাম রেখেছে, কিন্তু সেটা আমি শুধু সার্চ রেজাল্টে দেখেছি, পেজটা খুলে দেখতে পারিনি। রেট আর মার্চেন্ট অ্যাকাউন্টের ধাপের জন্য আমার [SSLCommerz চার্জ ও সেটআপ গাইড](/bn/blog/sslcommerz-charges-setup) দেখুন।
+
+App Store-এ "SSLCOMMERZ CHECKOUT" নামে আলাদা একটা অ্যাপও আছে, Nabeyond Ltd-এর। SSLCommerz এটাকে সমর্থন করে, এমন কিছু পাইনি, তাই এটাকে থার্ড-পার্টি ধরে নিন।
+
+### aamarPay
+
+[Aamarpay লিস্টিং](https://apps.shopify.com/aamarpay) বলে ডেভেলপার Nabeyond Ltd, আর কোথাও বলে না যে এটা aamarPay বানিয়েছে। প্রাইসিংয়ে লেখা "Free to install. Additional charges may apply," সাথে "minimum annual fee and volume-based usage fees", বিল হয় USD-তে। কার্ড, মোবাইল ওয়ালেট আর ব্যাংক ট্রান্সফারের কথা বলা আছে।
+
+aamarPay নিজে প্রকাশ করেছে, এমন কোনো Shopify ইন্টিগ্রেশন পাইনি। তাই Shopify-তে aamarPay চাইলে তারা কী সাপোর্ট করে আর কত খরচ, লিখিতভাবে aamarPay-কে জিজ্ঞেস করুন। কী কী জিজ্ঞেস করবেন, তা আমার [aamarPay চার্জ গাইডে](/bn/blog/aamarpay-charges-setup) আছে।
+
+### bKash, Nagad আর ShurjoPay
+
+- **bKash:** অফিশিয়াল কোনো Shopify অ্যাপ পাইনি। bKash-এর অফিশিয়াল GitHub-এ WooCommerce প্লাগইনের কোড আছে, "for community learning and demonstration" বলে লেখা। App Store-এ যেসব অ্যাপ bKash নেওয়ার দাবি করে, সেগুলো থার্ড-পার্টি। দেখুন [bKash চার্জ ও সেটআপ](/bn/blog/bkash-payment-gateway-charges-setup)।
+- **Nagad:** অফিশিয়াল কোনো Shopify অ্যাপ বা পেজ খুঁজে পাইনি।
+- **ShurjoPay:** এদের অফিশিয়াল প্লাগইনের তালিকায় WooCommerce, OpenCart, Magento আর আরও কয়েকটা আছে, কিন্তু Shopify চোখে পড়েনি।
+
+"অফিশিয়াল অ্যাপ পাওয়া যায়নি" মানে এই না যে ওয়ালেটগুলো নেওয়া যাবে না। কিছু গেটওয়ে অ্যাপ (উপরের দুটোর মতো) মোবাইল ওয়ালেট বান্ডল করে, আর ডেভেলপার কাস্টম ইন্টিগ্রেশনও বানাতে পারে। কিন্তু আপনার আর bKash-এর মাঝখানে কোনো থার্ড পার্টি থাকলে জেনে নিতে হবে টাকাটা কার মার্চেন্ট অ্যাকাউন্টে যায়, আর ওই পক্ষ ওপরে কত চার্জ নেয়।
+
+## বাংলাদেশের যেকোনো গেটওয়ে অ্যাপ কীভাবে যাচাই করবেন
+
+ইনস্টলের আগে আমি এগুলো দেখব:
+
+- **ডেভেলপার কে?** লিস্টিংয়েই দেখা যায়। গেটওয়ের নিজের সাইট কি ওই অ্যাপের দিকে ইশারা করে?
+- **ফি নিয়ে কী লেখা?** উপরের দুটো লিস্টিংই "free to install"-এর বাইরের চার্জের কথা বলে, তাই গেটওয়ের নিজের রেট-সহ পুরো খরচটা লিখিতভাবে নিন। আমার [বাংলাদেশের গেটওয়ে চার্জের ওভারভিউতে](/bn/blog/payment-gateway-charges-bangladesh) অফিশিয়ালি প্রকাশিত রেটগুলো আছে।
+- **টাকা কার অ্যাকাউন্টে যাবে?** আদর্শভাবে আপনার, আর settlement-এর শর্ত আপনার দেখা থাকবে।
+- **টেস্ট মোড আছে কি?** লাইভে যাওয়ার আগে একটা টেস্ট অর্ডার দিন, তারপর একটা রিফান্ড করুন।
+- **কাস্টমার ট্যাব বন্ধ করে দিলে কী হয়?** কাস্টমার আপনার স্টোরে ফিরে না এলে অর্ডার কীভাবে paid মার্ক হয়, জিজ্ঞেস করুন।
+
+## বাংলাদেশের মার্চেন্টরা Shopify-র বিল কীভাবে দেন?
+
+কার্ডে। Shopify-র [payment methods for bills পেজ](https://help.shopify.com/en/manual/your-account/manage-billing/paying-your-bills/making-payments/payment-methods-for-bills) Mastercard, Visa, American Express, Diners Club বা Discover-এর ক্রেডিট কার্ড নেয়, আর recurring লেনদেনের জন্য সেট করা "co-branded debit cards with international capabilities"-ও। সাথে আরও বলে:
+
+- "Prepaid and virtual credit cards aren't accepted."
+- Mastercard, Visa বা American Express-এর সাথে co-branded না, এমন ডেবিট কার্ড দিয়ে Shopify-র বিল দেওয়া যায় না।
+- আপনার কার্ডকে recurring পেমেন্ট allow করতে হবে।
+
+Shopify-র পেজে বিল দেওয়ার উপায় হিসেবে bKash, Nagad বা ব্যাংক ট্রান্সফারের কথা নেই, আর বাংলাদেশের জন্য আলাদা বিলিংয়ের কথাও পাইনি। ট্রায়াল শুরুর আগে ব্যাংকের কাছ থেকে জেনে নিন, আপনার কার্ড আন্তর্জাতিক recurring চার্জ সাপোর্ট করে কি না। এটা শুধু কার্ডের দিক; কোন কার্ড বা ব্যাংক নেবেন, সে ব্যাপারে আমি পরামর্শ দিচ্ছি না।
+
+## আমি কী করতাম
+
+| আপনার ধাপ | শুরু করুন |
+| --- | --- |
+| সবে লঞ্চ করছেন, কম ভলিউম | ক্যাশ অন ডেলিভারি, সাথে bKash বা Nagad-এর নির্দেশনাসহ একটা কাস্টম মেথড |
+| বড় হচ্ছেন, ম্যানুয়াল চেকে ক্লান্ত | একটা অনলাইন গেটওয়ে অ্যাপ, উপরের যাচাইয়ের তালিকা মেনে |
+| বিশেষ চাহিদা (নির্দিষ্ট গেটওয়ে, কাস্টম ফ্লো) | ঠিকঠাক ইন্টিগ্রেট করার জন্য একজন ডেভেলপার |
+
+সহজ কিছু দিয়ে শুরু করুন, মেপে দেখুন অনলাইন পেমেন্ট না থাকলে কত অর্ডার হারাতেন, তারপর গেটওয়ের জন্য খরচ করুন। বাছাই বা বানানোর কাজে সাহায্য চাইলে সেটা আমার [Shopify ডেভেলপমেন্ট](/services/shopify-development) কাজেরই অংশ।

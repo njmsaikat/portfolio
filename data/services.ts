@@ -105,7 +105,7 @@ export const services: Service[] = [
       ],
       stack: ["Python", "Django", "Django REST Framework", "PostgreSQL", "bKash", "Nagad", "SSLCommerz", "aamarPay"],
       relatedProjects: [],
-      relatedPosts: ["bangladesh-payment-gateways-for-developers", "bkash-payment-gateway-charges-setup", "bkash-tokenized-checkout-django", "sslcommerz-django-integration", "aamarpay-django-integration"],
+      relatedPosts: ["bangladesh-payment-gateways-for-developers", "bkash-payment-gateway-charges-setup", "bkash-tokenized-checkout-django", "sslcommerz-django-integration", "aamarpay-django-integration", "nagad-merchant-account-payment-gateway", "stripe-in-bangladesh"],
       faqs: [
         {
           question: "Which payment gateways can you integrate?",
@@ -235,6 +235,7 @@ export const services: Service[] = [
       ],
       stack: ["Shopify", "HTML5", "CSS3", "JavaScript"],
       relatedProjects: ["Women's fashion store", "Skincare store", "Health supplements store"],
+      relatedPosts: ["shopify-payment-gateway-bangladesh"],
       faqs: [
         {
           question: "Can you customise my existing theme?",
@@ -287,6 +288,7 @@ export const services: Service[] = [
       ],
       stack: ["WordPress", "WooCommerce", "PHP", "MySQL", "JavaScript", "Bootstrap", "cPanel"],
       relatedProjects: ["Farm & garden supply website", "Mattress & sleep products store", "Personal care brand website"],
+      relatedPosts: ["woocommerce-bkash-sslcommerz-plugins"],
       faqs: [
         {
           question: "Can you fix or extend my existing WordPress site?",

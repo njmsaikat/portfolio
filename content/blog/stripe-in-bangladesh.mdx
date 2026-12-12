@@ -1,0 +1,96 @@
+export const metadata = {
+  title: "Stripe in Bangladesh (2026): is it available, and what to use instead",
+  seoTitle: "Stripe in Bangladesh (2026): available? What to use instead",
+  description:
+    "Is Stripe available in Bangladesh? Stripe's own country list says no. What that means for accounts, Connect and Atlas, and which local gateways to use instead.",
+  date: "2026-12-12",
+  tags: ["Payments", "Stripe", "Bangladesh"],
+  summary:
+    "Bangladesh is not on Stripe's list of supported countries, so a Bangladeshi business can't open a normal Stripe account to take payments. Stripe Atlas, a US company set up for a one-time $500, is Stripe's own route for founders abroad, but it's a legal and tax decision, not a workaround. To charge customers in Bangladesh, use a local gateway such as SSLCommerz, aamarPay or bKash.",
+  faqs: [
+    { question: "Is Stripe available in Bangladesh?", answer: "No. Stripe's global page lists the countries and regions where Stripe is currently supported, and Bangladesh isn't one of them. The page doesn't mention a waitlist for Stripe payments in Bangladesh." },
+    { question: "Can I open a Stripe account in Bangladesh as a freelancer or shop owner?", answer: "Not as a business based in Bangladesh. Stripe's services agreement ties your terms to the country of your business address, and Stripe only supports the countries on its list. Giving Stripe a false address or someone else's identity would go against its terms, so don't." },
+    { question: "Does Stripe Connect work in Bangladesh?", answer: "Not as a self-serve option. Stripe's cross-border payout docs say it doesn't support self-serve cross-border payouts outside the US, UK, EEA, Canada and Switzerland. Separately, Stripe's Global Payouts docs list Bangladesh as a recipient country for platforms in the US and UK, which is about a foreign platform paying you, not you owning a Stripe account." },
+    { question: "What is Stripe Atlas and does it make Stripe work in Bangladesh?", answer: "Atlas lets founders anywhere incorporate a US company (a Delaware C corporation or LLC) for a one-time $500, per Stripe's Atlas page. The company is a US business with US taxes and compliance duties. Stripe's pages don't say Atlas makes Stripe available in Bangladesh, and I can't give tax or legal advice, so speak to a qualified adviser first." },
+    { question: "What can I use instead of Stripe to accept payments in Bangladesh?", answer: "Local gateways: SSLCommerz, aamarPay and bKash, among others. SSLCommerz and aamarPay publish their fees; bKash doesn't publish a gateway rate and quotes it during onboarding. Compare them using each provider's own pricing page." },
+    { question: "Can I accept international cards without Stripe?", answer: "Local gateways are the main route. aamarPay's pricing page mentions taking payments from abroad on its international payment gateway, and SSLCommerz's fraud system notes foreign cards. Whether a card from abroad is approved depends on the gateway and your account, so ask them directly." },
+  ],
+};
+
+"Is Stripe available in Bangladesh?" is one of the most-searched payments questions from Bangladeshi developers, freelancers and shop owners. I'm Saikat, a backend engineer in Dhaka who integrates local payment gateways for a living, so here's the short, sourced answer and what to do about it.
+
+> **About the sources.** Everything below comes from Stripe's own pages ([stripe.com/global](https://stripe.com/global), [stripe.com/atlas](https://stripe.com/atlas), [docs.stripe.com](https://docs.stripe.com) and Stripe's [services agreement](https://stripe.com/legal/ssa)) and from the gateways' own sites, which I read in December 2026. Stripe's coverage changes, so check the live pages before you decide. I'm not a lawyer or tax adviser, and nothing here is legal or tax advice.
+
+## Is Stripe available in Bangladesh?
+
+**No, not as of this writing.** Stripe's [global availability page](https://stripe.com/global) says Stripe "is currently supported in the following countries/regions, with more to come", and Bangladesh isn't on that list. Some countries are tagged "Extended network" or "Preview", but Bangladesh doesn't appear in any group.
+
+The page also says nothing about a waitlist for Stripe payments in Bangladesh. Its "Register interest" link is for a different product, stablecoin treasury access, and the page states "Payments not supported yet" for those other countries.
+
+So for "stripe account bangladesh", the honest answer is that a business based in Bangladesh can't sign up for a normal Stripe account to take card payments from customers.
+
+## What Stripe's terms say about your country
+
+Stripe's [services agreement](https://stripe.com/legal/ssa) ties your terms to your "Stripe Account Country", defined as "the country or region where User's business address, as reflected in User's account details, is located". It also requires you to "provide accurate information" when Stripe asks, and says Stripe may suspend access if you don't respond to its requests for information.
+
+In plain terms: Stripe decides your country from the business details you give it, and expects them to be true. That's why I won't suggest the tricks you'll see in forums, like using a friend's foreign address, a borrowed ID or someone else's business. They break Stripe's terms, and the realistic result is a frozen account with your customers' money held. The legitimate routes are below.
+
+## Stripe Connect and Express in Bangladesh
+
+People search "stripe express bangladesh" or "stripe connect bangladesh" because they want to receive payouts from a platform or marketplace. Two different things are going on here.
+
+| Question | What Stripe's docs say |
+| --- | --- |
+| Can I run a Connect platform from Bangladesh? | Not covered by supported-country availability: Bangladesh isn't on the [supported list](https://stripe.com/global). |
+| Self-serve cross-border payouts to Bangladesh? | The [cross-border payouts doc](https://docs.stripe.com/connect/cross-border-payouts) says platforms in the US, UK, EEA, Canada or Switzerland can pay accounts in those regions, and that Stripe "doesn't support self-serve cross-border payouts to countries outside the listed regions". |
+| Can a US or UK platform pay a recipient in Bangladesh? | The [Global Payouts recipient list](https://docs.stripe.com/global-payouts/recipient-requirements) includes Bangladesh, in BDT by bank method or wire, with USD wires listed as "private preview". Recipients are asked for details such as email, name, ID and phone number (more for companies). |
+
+The last row matters if a foreign client or platform pays you through Stripe. That's the platform's Stripe account paying out to you as a recipient, not you holding a Stripe account. Whether that suits you depends on the platform, so ask them what payout options they offer. I couldn't find an official Stripe page promising that any particular platform uses it.
+
+## Stripe Atlas: a US company, not a shortcut
+
+Stripe's own route for founders abroad is [Stripe Atlas](https://stripe.com/atlas). Stripe describes it as a way to "Incorporate a US company from anywhere in the world", and says you don't need to be a US citizen or resident. What its page lists:
+
+- **Entity:** a Delaware C corporation or LLC.
+- **Cost:** a one-time $500 that includes Delaware filing fees and the first year of registered agent service, then $100 a year for the registered agent.
+- **Other costs:** Stripe says Delaware C corporations pay an annual report fee and franchise tax, and LLCs pay an annual tax, but its page doesn't give those amounts.
+- **Extras:** an EIN (tax ID) from the IRS, founder documents, and the option to open a Stripe Treasury account (Stripe says accounts are provided by Fifth Third Bank).
+
+Be clear on what this is. You'd own a **US company** with its own tax filings, annual obligations and a bank account in that company's name. It isn't a Bangladeshi business that happens to use Stripe, and Stripe's pages don't claim Atlas makes Stripe payments available in Bangladesh. Whether it's worth it, how it interacts with Bangladeshi tax and Bangladesh Bank's foreign-exchange rules, and how money would come back to you are questions for a qualified accountant or lawyer. I haven't verified those rules from official sources here, so I won't guess.
+
+For many Bangladeshi shop owners selling to customers in Bangladesh, Atlas is overkill. It mostly makes sense for founders building an international product who are ready to run a US company properly.
+
+## What to use instead: local gateways
+
+If your customers are in Bangladesh, they pay in taka with bKash, Nagad, Rocket and local cards, and a local gateway is built for exactly that. International cards also go through these gateways, so you aren't giving up foreign customers by choosing one. Here's how the three I work with most compare, using only what each publishes:
+
+| Gateway | Published fees | Notes |
+| --- | --- | --- |
+| **SSLCommerz** | One-time setup fee of ৳25,500 (Basic plan) and 2.5% per successful transaction, 3.5% for AMEX | Standard channels include Visa, Mastercard, bKash, Nagad and Rocket. VAT treatment isn't published. [Full guide](/blog/sslcommerz-charges-setup) |
+| **aamarPay** | 1.75% to 2.75% per transaction depending on plan and method; one-time fee "Call For Price" | Its pricing page also mentions an international payment gateway. [Full guide](/blog/aamarpay-charges-setup) |
+| **bKash** | No gateway rate published; given during merchant onboarding | A Personal Retail Account is available if you have no trade license. [Full guide](/blog/bkash-payment-gateway-charges-setup) |
+
+Check the live pricing pages before you commit: fees change, and none of the providers say whether VAT is added on top. For a side-by-side view, see my [payment gateway charges comparison](/blog/payment-gateway-charges-bangladesh), and for the developer side, my [overview of Bangladesh payment gateways](/blog/bangladesh-payment-gateways-for-developers).
+
+## International cards without Stripe
+
+This is where I'd be careful with claims. What I can say from the providers' own pages:
+
+- aamarPay's pricing page says you can take payments from abroad on its international payment gateway at no additional integration cost.
+- SSLCommerz's fraud documentation mentions foreign-card payments as a source of flagged transactions, which tells you they reach its system and get extra scrutiny.
+
+What I can't say is which foreign cards will be approved for your account, what the settlement currency and timing are, or what the rules from Bangladesh Bank require for foreign-currency receipts. I couldn't confirm those from official pages, so ask the gateway in writing and ask your bank about foreign-currency settlement.
+
+## Which route fits you
+
+| You are | Start with |
+| --- | --- |
+| Shop or service business selling to customers in Bangladesh | A local gateway (SSLCommerz, aamarPay or bKash) |
+| Freelancer paid by foreign clients | The client's or platform's own payout method; ask what they support for Bangladesh |
+| Founder building a global SaaS | A local gateway for Bangladeshi users, and an adviser's view on whether a US company (Atlas) makes sense |
+
+## The short version
+
+Stripe isn't available to businesses based in Bangladesh today, and trying to get around that with a borrowed address or identity risks your account and your customers' money. For customers in Bangladesh, a local gateway is the right tool. For a global product, Stripe Atlas exists, but it means running a US company, so get proper advice first.
+
+If you'd like a hand wiring a gateway into your Django or Python backend, that's [what I do](/services/payment-gateway-integration-bangladesh).
