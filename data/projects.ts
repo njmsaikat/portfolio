@@ -55,7 +55,6 @@ export const projects: Project[] = [
     image: "/images/projects/hottogol.webp",
     liveUrl: "https://hottogol.vercel.app",
     repoUrl: "https://github.com/saikatnjm/dopamine-site",
-    featured: true,
   },
   {
     type: "product",
@@ -81,7 +80,6 @@ export const projects: Project[] = [
     liveUrl: "https://saikatnjm.github.io/bd-rail-ticket-alarm/",
     repoUrl: "https://github.com/saikatnjm/bd-rail-ticket-alarm",
     platform: "Chrome",
-    featured: true,
   },
   {
     type: "product",
@@ -107,7 +105,6 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "Node.js data pipelines"],
     image: "/images/projects/bd-health-search.webp",
     liveUrl: "https://bdhealthsearch.vercel.app",
-    featured: true,
   },
   {
     type: "product",
@@ -133,7 +130,6 @@ export const projects: Project[] = [
     image: "/images/projects/pujo-guide.webp",
     liveUrl: "https://pujoguide.vercel.app",
     repoUrl: "https://github.com/saikatnjm/festival-atlas",
-    featured: true,
   },
   {
     type: "product",
@@ -160,7 +156,6 @@ export const projects: Project[] = [
     liveUrl: "https://saikatnjm.github.io/bd-price-compare/",
     repoUrl: "https://github.com/saikatnjm/bd-price-compare",
     platform: "Chrome",
-    featured: true,
   },
   {
     type: "product",
@@ -216,7 +211,6 @@ export const projects: Project[] = [
     liveUrl: "https://saikatnjm.github.io/dimly/",
     repoUrl: "https://github.com/saikatnjm/dimly",
     platform: "Linux",
-    featured: true,
   },
   {
     type: "product",
@@ -275,7 +269,6 @@ export const projects: Project[] = [
     liveUrl: "https://saikatnjm.github.io/louder/",
     repoUrl: "https://github.com/saikatnjm/louder",
     platform: "Linux",
-    featured: true,
   },
   {
     type: "product",
@@ -304,7 +297,6 @@ export const projects: Project[] = [
     liveUrl: "https://saikatnjm.github.io/superdot/",
     repoUrl: "https://github.com/saikatnjm/superdot",
     platform: "Linux",
-    featured: true,
   },
   {
     type: "product",
@@ -359,7 +351,6 @@ export const projects: Project[] = [
     liveUrl: "https://saikatnjm.github.io/alcatraz/",
     repoUrl: "https://github.com/saikatnjm/alcatraz",
     platform: "Linux",
-    featured: true,
   },
   {
     type: "product",

@@ -8,7 +8,8 @@
     "postbuild": "node scripts/optimize-og.mjs",
     "start": "next start",
     "lint": "eslint",
-    "check-links": "node scripts/check-links.mjs"
+    "check-links": "node scripts/check-links.mjs",
+    "thumbs": "node scripts/make-thumbs.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "3.1.1",
