@@ -73,7 +73,7 @@ export const services: Service[] = [
     page: {
       slug: "payment-gateway-integration-bangladesh",
       projectType: "payments",
-      metaTitle: "Payment Gateway Integration in Bangladesh | Saikat Roy",
+      metaTitle: "Payment Gateway Integration in Bangladesh: bKash, SSLCommerz",
       metaDescription:
         "bKash, Nagad, SSLCommerz and aamarPay payment gateway integration for Django and Python backends: checkout, verification, refunds and go-live support.",
       headline: "Payment gateway integration in Bangladesh",

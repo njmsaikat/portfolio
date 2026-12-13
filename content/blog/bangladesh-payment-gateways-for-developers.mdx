@@ -1,9 +1,10 @@
 export const metadata = {
-  title: "bKash, Nagad, SSLCommerz or aamarPay? A developer's guide to Bangladesh payment gateways",
-  seoTitle: "bKash, Nagad, SSLCommerz, aamarPay: a developer comparison",
+  title: "Payment gateways in Bangladesh: bKash, Nagad, SSLCommerz or aamarPay? A developer's guide",
+  seoTitle: "Payment gateway in Bangladesh: which one to choose? (2026)",
   description:
-    "How bKash, Nagad, SSLCommerz and aamarPay integrations work, how they differ, and how to pick one for your Django or Python backend.",
+    "Which online payment gateway to use in Bangladesh: how bKash, Nagad, SSLCommerz and aamarPay work, how they differ, and which fits your website or app.",
   date: "2026-11-03",
+  updated: "2026-12-13",
   tags: ["Payments", "bKash", "Nagad", "SSLCommerz", "aamarPay", "Bangladesh"],
   summary:
     "Integrate bKash directly if most of your customers pay with bKash; use an aggregator (SSLCommerz or aamarPay) to accept cards, internet banking and wallets through one integration. Whichever you pick, confirm every payment from your server before marking an order paid.",
@@ -12,12 +13,13 @@ export const metadata = {
     { question: "Can customers pay with bKash through SSLCommerz?", answer: "Yes. SSLCommerz's payment page offers mobile banking, including bKash, alongside cards and internet banking. Integrate bKash directly if you want its own wallet experience, such as saved wallets." },
     { question: "Which Bangladeshi payment gateways have a refund API?", answer: "In their public documentation, bKash and SSLCommerz have refund APIs and aamarPay doesn't. Nagad doesn't publish merchant API documentation openly, so ask Nagad." },
     { question: "Can I test a payment gateway before signing a merchant contract?", answer: "SSLCommerz lets you sign up for a sandbox yourself, and aamarPay publishes public test credentials. For bKash and Nagad, ask the provider for sandbox access." },
-    { question: "How much do payment gateways in Bangladesh charge?", answer: "Fees, settlement times and contracts are commercial terms that each provider sets, so get them from the provider in writing before you choose." },
+    { question: "What is a good alternative to SSLCommerz?", answer: "aamarPay is the other aggregator covered here: one integration for cards, internet banking and mobile wallets. If most of your customers pay with bKash, you can also integrate bKash directly instead of, or next to, an aggregator." },
+    { question: "How much do payment gateways in Bangladesh charge?", answer: "SSLCommerz and aamarPay publish their fees; bKash and Nagad don't publish a gateway rate. Fees, settlement times and contracts are commercial terms, so get them from the provider in writing before you choose." },
   ],
   series: { id: "bd-payment-gateways", part: 1 },
 };
 
-If you're building an app or online store in Bangladesh, sooner or later someone asks: "Can customers pay with bKash?" Then: "What about cards?" I've integrated bKash, Nagad, SSLCommerz and aamarPay into Django backends. This post is the short guide I wish I'd had the first time.
+If you're building an app or online store in Bangladesh, you need an online payment gateway, and sooner or later someone asks: "Can customers pay with bKash?" Then: "What about cards?" I've integrated bKash, Nagad, SSLCommerz and aamarPay into Django backends. This post is the short guide I wish I'd had the first time.
 
 > **The quick answer**
 >
@@ -117,4 +119,6 @@ Fees, settlement times and contracts are commercial terms, so get them from each
 
 Everything here comes from each gateway's official public documentation as of 3 November 2026. Gateways change their APIs, so check the latest docs and test in the sandbox before you take real money.
 
-**Next in the series:** a complete [bKash Tokenized Checkout integration in Django](/blog/bkash-tokenized-checkout-django), then [SSLCommerz in Django](/blog/sslcommerz-django-integration) and [aamarPay in Django](/blog/aamarpay-django-integration). Nagad will follow once I can work from official documentation.
+**Next in the series:** a complete [bKash Tokenized Checkout integration in Django](/blog/bkash-tokenized-checkout-django), then [SSLCommerz in Django](/blog/sslcommerz-django-integration) and [aamarPay in Django](/blog/aamarpay-django-integration). For Nagad, see [how to get a Nagad merchant account and payment gateway](/blog/nagad-merchant-account-payment-gateway).
+
+**Comparing costs?** Read [payment gateway charges in Bangladesh](/blog/payment-gateway-charges-bangladesh), or try the [payment gateway fee calculator](/tools/payment-gateway-fee-calculator-bangladesh). If you'd rather have it built for you, see my [payment gateway integration service](/services/payment-gateway-integration-bangladesh).
