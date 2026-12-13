@@ -463,4 +463,4 @@ aamarPay-এর ডকুমেন্টেশনে কোনো refund API ন
 
 aamarPay-এর API ছোট: পেমেন্ট শুরু করতে একটা কল, যাচাই করতে আরেকটা। তাই trust model-টাই আসল কাজ। Callback আপনাকে বলে কোন পেমেন্ট চেক করতে হবে, সেটা সফল হয়েছে কি না তা কখনো না; সেটা বলে Search Transaction-এর `status_code`, আপনার নিজের amount, currency আর transaction ID-র সাথে মিলিয়ে। এর সাথে একটা lock, যাতে duplicate callback দুটোই কাজ করে না বসে; যে callback কখনো আসে না তার জন্য একটা reconciliation job; আর রিফান্ডের একটা হাতে-করা প্রক্রিয়া। এগুলো থাকলে নেটওয়ার্ক বেঁকে বসলেও ইন্টিগ্রেশন ঠিক থাকে।
 
-আপাতত সিরিজ এখানেই শেষ: [ওভারভিউ](/bn/blog/bangladesh-payment-gateways-for-developers), [bKash](/bn/blog/bkash-tokenized-checkout-django), [SSLCommerz](/bn/blog/sslcommerz-django-integration) আর aamarPay। অফিশিয়াল ডকুমেন্টেশন থেকে কাজ করতে পারলে Nagad আসবে।
+আপাতত সিরিজ এখানেই শেষ: [ওভারভিউ](/bn/blog/bangladesh-payment-gateways-for-developers), [bKash](/bn/blog/bkash-tokenized-checkout-django), [SSLCommerz](/bn/blog/sslcommerz-django-integration) আর aamarPay। Nagad-এর জন্য দেখুন [Nagad মার্চেন্ট অ্যাকাউন্ট আর পেমেন্ট গেটওয়ে কীভাবে পাবেন](/bn/blog/nagad-merchant-account-payment-gateway)।

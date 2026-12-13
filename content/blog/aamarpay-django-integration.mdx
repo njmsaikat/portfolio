@@ -463,4 +463,4 @@ I'd rather list these than guess quietly:
 
 aamarPay's API is small: one call to start a payment, one to check it. That makes the trust model the whole job. The callback tells you which payment to check, never whether it succeeded; Search Transaction's `status_code` does, checked against your own amount, currency and transaction ID. Add a lock so duplicate callbacks can't both act, a reconciliation job for the callbacks that never arrive, and a manual refund process, and the integration stays correct when the network doesn't cooperate.
 
-This completes the series for now: the [overview](/blog/bangladesh-payment-gateways-for-developers), [bKash](/blog/bkash-tokenized-checkout-django), [SSLCommerz](/blog/sslcommerz-django-integration) and aamarPay. Nagad will follow once I can work from official documentation.
+This completes the series for now: the [overview](/blog/bangladesh-payment-gateways-for-developers), [bKash](/blog/bkash-tokenized-checkout-django), [SSLCommerz](/blog/sslcommerz-django-integration) and aamarPay. For Nagad, see [how to get a Nagad merchant account and payment gateway](/blog/nagad-merchant-account-payment-gateway).

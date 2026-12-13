@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Agent worktrees (local only)
 .claude/worktrees/
+
+# Local Search Console exports (private)
+/analytics/
