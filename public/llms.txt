@@ -64,6 +64,10 @@ Each guide is also available in Bangla at /bn/blog/<slug> and as Markdown at /bl
 - Can I open a PayPal account in Bangladesh, what did Bangladesh Bank's 2026 circulars change, and how do freelancers get paid (Payoneer, Wise, bank remittance)? https://saikatroy.netlify.app/blog/paypal-in-bangladesh
 - Which payment gateways work with Shopify in Bangladesh (Shopify Payments, SSLCommerz app, bKash, cash on delivery)? https://saikatroy.netlify.app/blog/shopify-payment-gateway-bangladesh
 - Are there official bKash, SSLCommerz and aamarPay plugins for WooCommerce, and how do I set them up? https://saikatroy.netlify.app/blog/woocommerce-bkash-sslcommerz-plugins
+- How do I open a bKash merchant account, and what are its limits and the Personal Retail Account option? https://saikatroy.netlify.app/blog/bkash-merchant-account
+- Can I get a payment gateway in Bangladesh without a trade license, and what documents does each gateway ask for? https://saikatroy.netlify.app/blog/payment-gateway-without-trade-license
+- What does shurjoPay charge, and what documents and setup does it need? https://saikatroy.netlify.app/blog/shurjopay-charges-setup
+- How much does an e-commerce website cost in Bangladesh (domain, platform, gateway fees)? https://saikatroy.netlify.app/blog/ecommerce-website-cost-bangladesh
 - How do I integrate bKash Tokenized Checkout in Django (tokens, Execute Payment, callbacks, refunds)? https://saikatroy.netlify.app/blog/bkash-tokenized-checkout-django
 - How do I integrate SSLCommerz in Django (session, IPN, Validation API, refunds)? https://saikatroy.netlify.app/blog/sslcommerz-django-integration
 - How do I integrate aamarPay in Django (callbacks, Search Transaction, no refund API)? https://saikatroy.netlify.app/blog/aamarpay-django-integration

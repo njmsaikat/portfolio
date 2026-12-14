@@ -1,0 +1,118 @@
+export const metadata = {
+  title: "bKash merchant account in 2026: how to open one, charges, limits and what you need",
+  seoTitle: "bKash merchant account: how to open, charges & limits (2026)",
+  description:
+    "How to open a bKash merchant account, how it differs from the payment gateway, its published limits, and the PRA option if you have no trade license.",
+  date: "2026-12-14",
+  tags: ["Payments", "bKash", "Bangladesh"],
+  summary:
+    "A bKash merchant account (Merchant App, Merchant QR, counter payment) is opened through a web form on bkash.com, after which bKash contacts you. Without a trade license you can open a Personal Retail Account (PRA) with your NID. The payment gateway (API) is a separate, online product. bKash doesn't publish merchant charges or the limits of its merchant categories, so ask in writing.",
+  faqs: [
+    { question: "How do I open a bKash merchant account?", answer: "bKash's merchant page has a sign-up form asking for your shop name, district or area, contact person, phone, optional email, and whether you have an NID, a valid trade license (number and expiry date) and a bank account. bKash says it will contact you. For an online business there is a separate form on its online business page." },
+    { question: "What is the bKash merchant account charge?", answer: "bKash doesn't publish merchant account charges on its merchant page or online business page. Ask bKash for your rate, VAT treatment and any other fee in writing. For a Personal Retail Account, bKash's PRA page lists receiving payment from customers as Free, but lists no amount for cash out, saying only that charges and limits are applicable." },
+    { question: "What is the bKash merchant account limit?", answer: "bKash doesn't publish limits for its merchant categories. For a Personal Retail Account it publishes them: payment receive is 30,000 taka per transaction, 30,000 per day and 500,000 per month, and the maximum balance is 500,000 taka at any moment. For customers paying a website or app, bKash's limits page says 20 payments a day and 100 a month, with a 1 taka minimum." },
+    { question: "Can I get a bKash merchant account without a trade license?", answer: "bKash's online business page says: if you don't have a trade license, you may open a bKash Personal Retail Account. It needs your NID, a mobile number registered against your NID that has never had a bKash account, proof of SIM ownership, and a nominee's NID if applicable." },
+    { question: "Does a bKash merchant account give me API access?", answer: "Not by itself. API access is the payment gateway product, which comes through onboarding. bKash's sandbox is open to everyone for testing; production credentials are issued only after onboarding is officially complete." },
+    { question: "What is the difference between a bKash merchant account and the payment gateway?", answer: "The merchant account is the account that receives money, used with the Merchant App, Merchant QR and counter payment. The payment gateway is the online checkout API your website or app uses to take payments. A shop with a counter needs the first; a website needs the gateway as well." },
+  ],
+};
+
+"bKash merchant account" gets searched for two different things: a shop that wants to take bKash payments at the counter, and a website that wants a bKash button at checkout. They are related, but they aren't the same product. This page explains the difference, how to apply, and what bKash does and doesn't say publicly about charges and limits.
+
+> **Quick answer.** Apply through the form on bKash's [merchant page](https://www.bkash.com/en/business/merchant) and bKash contacts you. No trade license? Open a Personal Retail Account (PRA) instead. The payment gateway (API) is a separate product for websites and apps. bKash doesn't publish merchant charges, so ask in writing.
+
+> **About the sources.** Everything here comes from bKash's own sites, read on 14 December 2026: the [merchant page](https://www.bkash.com/en/business/merchant), [online business page](https://www.bkash.com/en/business/online-business), [Personal Retail Account page](https://www.bkash.com/en/page/personal-retail-account), [customer limits page](https://www.bkash.com/en/customer-service/limits), and the developer portal's [product overview](https://developer.bka.sh/docs/product-overview) and [FAQ](https://developer.bka.sh/docs/faq.md). Where bKash doesn't publish something, this page says so rather than repeating numbers from blogs. Terms change, so confirm everything with bKash before you apply.
+
+## Merchant account or payment gateway?
+
+| | Merchant account | Payment gateway (PGW) |
+| --- | --- | --- |
+| **What it is** | The account that accepts payments: Merchant App, Merchant QR, counter payment | The online checkout and API for your website or app |
+| **Who needs it** | Any business taking bKash payments | Websites and apps that want a bKash checkout |
+| **Coding** | None | Yes, or a plugin |
+| **Comes from** | A sign-up form, then bKash contacts you | Onboarding, then API credentials from bKash |
+
+The [merchant page](https://www.bkash.com/en/business/merchant) says a merchant account lets you accept payments from "more than 70 million bKash users", and lists the bKash Merchant App, Merchant QR, counter payment, 24/7 payment collection and transaction history. The gateway is the set of API products on top, such as Tokenized Checkout, Auth & Capture and Webhook / IPN, listed in the developer [product overview](https://developer.bka.sh/docs/product-overview). The table is my plain reading of how bKash's pages use the terms.
+
+If you run a website, read my [bKash payment gateway charges and setup guide](/blog/bkash-payment-gateway-charges-setup). The code side is in the [Tokenized Checkout Django guide](/blog/bkash-tokenized-checkout-django).
+
+## How to open a merchant account
+
+The [merchant page](https://www.bkash.com/en/business/merchant) is a web form. It asks for:
+
+- Shop name and district or area
+- Contact person and phone (email is optional)
+- Whether you have an NID
+- Whether you have a valid trade license, and if so its number and expiry date
+- Whether you have a bank account
+
+bKash says it will contact you after you submit. The page doesn't publish a document list or any charges.
+
+For an online business, use the [online business form](https://www.bkash.com/en/business/online-business). It asks for business name, address, contact details, NID, trade license and bank account, your business type (Online Shopping, Market Place, Ride Sharing or Food Delivery), and your website, Facebook page or app URL. Existing merchants can use the Merchant App from that page.
+
+For the gateway, the [developer portal](https://developer.bka.sh/docs/product-overview) says you "provide the required documents (such as KYC) and sign the agreement to start activation", and a Merchant Account Manager "can help with this process".
+
+## Without a trade license: Personal Retail Account
+
+The online business page says: "If you don't have a trade license, you may open a bKash Personal Retail Account." The [PRA page](https://www.bkash.com/en/page/personal-retail-account) describes it as a business account for micro and small retail and f-commerce businesses.
+
+**Documents:**
+
+- Your NID
+- A valid mobile number registered against your NID, with no bKash account opened on it before
+- Proof of ownership of the SIM
+- A nominee's NID, if applicable
+
+You can register yourself at [account.bkash.com](https://account.bkash.com/). For help, the page lists 16247 and livechat.bkash.com.
+
+Customers can pay a PRA through its QR, through the bKash Payment Gateway, or by typing the PRA number in USSD. A PRA can use the bKash Merchant App and *247#.
+
+## Charges and cash out
+
+**Merchant account charges:** not published. The merchant and online business pages list none, and I won't repeat blog percentages. Ask bKash.
+
+**PRA:** the [PRA page](https://www.bkash.com/en/page/personal-retail-account) lists "Receive payment from customers" as Free, and payments from a PRA to another merchant at 0.20%, marked as a promotional offer running until further notice.
+
+**Cash out:** the PRA page says cash out and send money have "Charges & Limit applicable" but lists no amounts. The charge for a merchant account's cash out isn't published either, so ask bKash.
+
+## Limits
+
+Personal Retail Account limits, from the [PRA page](https://www.bkash.com/en/page/personal-retail-account) (taka):
+
+| | Per transaction | Daily | Monthly |
+| --- | --- | --- | --- |
+| **Payment receive** | 30,000 | 30,000 | 500,000 |
+| **Merchant-to-merchant send** | 30,000 | 50,000 | 450,000 |
+| **Send money to customers** | 10,000 | 10,000 | 100,000 |
+| **Agent and ATM cash out** | 20,000 | 20,000 | 300,000 |
+
+The maximum balance a PRA can hold at any moment is 500,000 taka.
+
+**Customers paying a website or app:** bKash's [limits page](https://www.bkash.com/en/customer-service/limits) says 20 payments per day and 100 per month, a minimum of 1 taka, and no maximum amount per day or month. It notes the maximum may vary by merchant type.
+
+**Other merchant categories:** the developer [FAQ](https://developer.bka.sh/docs/faq.md) names Merchant Plus, Merchant Lite A, Merchant Lite B, Medium, Small, Micro and PRA, and says limits "can be set category-wise". bKash doesn't publish the limits for the categories other than PRA, so ask.
+
+## API access
+
+From the [developer portal](https://developer.bka.sh/docs/product-overview):
+
+- The sandbox "is open to everyone, whether or not on-boarding is complete yet".
+- Production credentials are issued only after onboarding is officially complete.
+- The gateway needs TLS 1.2 or higher.
+
+A merchant account or PRA is the first step; API access comes through onboarding. Whether the API itself costs anything isn't published.
+
+## What to ask bKash in writing
+
+- [ ] The merchant charge, and whether VAT is added.
+- [ ] Any cash out charge for your account.
+- [ ] Your category and its limits (only PRA limits are published).
+- [ ] Which documents your business type needs, since the form doesn't list them.
+- [ ] Settlement: how often and to where.
+- [ ] How to get API credentials, and any API cost.
+
+## The short version
+
+Apply through bKash's form, or open a PRA if you have no trade license. Add the payment gateway only if you take payments online. bKash publishes PRA limits, but not merchant charges or the limits of other categories, so get those in writing.
+
+If you'd like help with the integration, that's [what I do](/services/payment-gateway-integration-bangladesh). To compare gateways, see [payment gateway charges in Bangladesh](/blog/payment-gateway-charges-bangladesh), the [overview for developers](/blog/bangladesh-payment-gateways-for-developers) and the [Nagad merchant account guide](/blog/nagad-merchant-account-payment-gateway).

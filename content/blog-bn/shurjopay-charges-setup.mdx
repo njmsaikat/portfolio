@@ -1,0 +1,106 @@
+export const metadata = {
+  title: "ওয়েবসাইটের জন্য shurjoPay-এর চার্জ: প্রাইসিং, রিকোয়ারমেন্ট আর সেটআপ (২০২৬)",
+  seoTitle: "shurjoPay চার্জ: প্রাইসিং, রিকোয়ারমেন্ট ও সেটআপ (২০২৬)",
+  description:
+    "shurjoPay ফি প্রকাশ করে না। যা প্রকাশ করে: কাগজপত্র, সাইন-আপ ফর্ম, সাপ্তাহিক উইথড্র, পাবলিক sandbox আর WooCommerce, Laravel-সহ অফিশিয়াল প্লাগইন।",
+  date: "2026-12-14",
+  tags: ["পেমেন্ট", "shurjoPay", "বাংলাদেশ"],
+  summary:
+    "shurjoPay তাদের প্রাইসিং প্রকাশ করে না: তাদের সাইট বলছে সাইন-আপের পর acquisition টিম কোটেশন নিয়ে যোগাযোগ করে। তবে কাগজপত্রের তালিকা, সাপ্তাহিক উইথড্র, পাবলিক sandbox আর WooCommerce, Laravel, OpenCart-সহ অফিশিয়াল প্লাগইন প্রকাশ করে, তাই টাকা দেওয়ার আগেই ইন্টিগ্রেশন করে দেখা যায়।",
+  faqs: [
+    { question: "shurjoPay কত চার্জ নেয়?", answer: "shurjoPay ফি প্রকাশ করে না। তাদের হোমপেজ বলছে সাইন-আপের পর acquisition টিম পরবর্তী ধাপ আর কোটেশন নিয়ে যোগাযোগ করে। সেটআপ ফি, প্রতিটা পেমেন্ট মাধ্যমের ট্রানজ্যাকশন রেট আর VAT আলাদা যোগ হবে কি না, লিখিতভাবে জেনে নিন।" },
+    { question: "shurjoPay-এর জন্য কী কী কাগজপত্র লাগে?", answer: "shurjoPay-এর FAQ অনুযায়ী: অনুমোদিত ব্যক্তির সইসহ আবেদন ফর্ম, Terms and Conditions গ্রহণের ফর্ম, ট্রেড লাইসেন্সের কপি, ৩০০ টাকার legal stamp-এ sub-merchant agreement, সাম্প্রতিক দুটো ছবি, TIN বা VAT সার্টিফিকেট আর NID-এর কপি। সাথে আলাদা একটা ব্যবসায়িক ব্যাংক অ্যাকাউন্ট লাগে।" },
+    { question: "shurjoPay কত দিন পরপর মার্চেন্টকে টাকা দেয়?", answer: "shurjoPay-এর FAQ বলছে সপ্তাহে একবার পেমেন্ট উইথড্র করা যায়, তবে ব্যাংকের কর্মদিবস, ছুটি বা ভেরিফিকেশনের কারণে সময় বদলাতে পারে। তাদের রেজিস্ট্রেশন ফর্মে ন্যূনতম settlement ৫,০০০ টাকার কথাও আছে।" },
+    { question: "shurjoPay-এর কি sandbox আর প্লাগইন আছে?", answer: "আছে। shurjoPay-এর পাবলিক sandbox আছে sandbox.shurjopayment.com-এ, আর GitHub-এ অফিশিয়াল প্লাগইন ও SDK আছে WooCommerce, PHP ও Laravel, OpenCart, WHMCS, PrestaShop, Magento 2, Android, Flutter, iOS, Java, Spring, Node.js, Python, .NET আর Rust-এর জন্য। লাইভ ক্রেডেনশিয়াল onboarding-এর পর shurjoPay দেয়।" },
+    { question: "প্রতিটা ওয়েবসাইটের জন্য কি আলাদা shurjoPay অ্যাকাউন্ট লাগে?", answer: "হ্যাঁ। shurjoPay-এর FAQ বলছে প্রতিটা ওয়েবসাইটের আলাদা রেজিস্ট্রেশন আর আলাদা মার্চেন্ট লাগে।" },
+  ],
+};
+
+shurjoPay বাংলাদেশের একটা পেমেন্ট গেটওয়ে, যেটা একটা ইন্টিগ্রেশনে কার্ড, মোবাইল ব্যাংকিং আর ইন্টারনেট ব্যাংকিং নেয়। এর বড় ফাঁক দামে: তারা কোনো ফিই প্রকাশ করে না। এই লেখায় onboarding, পেমেন্ট পাওয়া আর ইন্টিগ্রেশন নিয়ে shurjoPay অফিশিয়ালি যা বলে সব এক জায়গায়, আর যেখানে কিছু বলে না সেটাও পরিষ্কার লেখা।
+
+> **সোর্স নিয়ে।** এখানকার সবকিছু shurjoPay-এর নিজের সাইট থেকে, ১৪ ডিসেম্বর ২০২৬-এ পড়া: [হোমপেজ ও FAQ](https://shurjopay.com.bd/), [সার্ভিস পেজ](https://shurjopay.com.bd/frontend-service-page), [ডেভেলপার পেজ](https://shurjopay.com.bd/frontend-developers/frontend-developers-page), [ইন্টিগ্রেশন গাইড](https://shurjopay.com.bd/frontend-developers/integration-howto), [ডেভেলপার FAQ](https://shurjopay.com.bd/frontend-developers/faq) আর [মার্চেন্ট রেজিস্ট্রেশন ফর্ম](https://admin.shurjopayment.com/merchant-registration)। কোনো পাবলিক প্রাইসিং পেজ আমি পাইনি। চুক্তির আগে সবকিছু shurjoPay-এর সাথে কনফার্ম করে নিন।
+
+## shurjoPay কত চার্জ নেয়
+
+**shurjoPay এটা প্রকাশ করে না: তাদের জিজ্ঞেস করুন।** [হোমপেজে](https://shurjopay.com.bd/) সেটআপ ফি, প্রতি ট্রানজ্যাকশনের রেট বা মাসিক ফি, কিছুই নেই। শুধু বলা আছে সাইন-আপের পর "our acquisition team will contact you with the next steps and a quotation"। [সার্ভিস পেজে](https://shurjopay.com.bd/frontend-service-page) "no hidden charges" দাবি আছে, কিন্তু কোনো দাম নেই।
+
+রেজিস্ট্রেশন ফর্মে জিজ্ঞেস করা হয় ট্রানজ্যাকশন discount rate কে বহন করবে, আপনি নাকি কাস্টমার। অর্থাৎ এই সিদ্ধান্ত আপনার, আর এটা নিয়ে প্রশ্ন করা দরকার।
+
+প্রকাশিত রেট না থাকায় [ফি ক্যালকুলেটর](/tools/payment-gateway-fee-calculator-bangladesh) shurjoPay-এর দাম বের করতে পারবে না। কোটেশন পেলে সংখ্যাগুলো নিজে বসিয়ে তুলনা করুন।
+
+## টাকা কবে পাবেন
+
+[FAQ](https://shurjopay.com.bd/) থেকে: "Payments can be withdrawn on a weekly basis (once every week)." ব্যাংকের কর্মদিবস, ছুটি বা ভেরিফিকেশনে সময় বদলাতে পারে। [রেজিস্ট্রেশন ফর্মে](https://admin.shurjopayment.com/merchant-registration) সর্বোচ্চ দুটো settlement-এর দিন (রবিবার থেকে বৃহস্পতিবার) বাছতে হয়, আর ন্যূনতম settlement ৫,০০০ টাকার কথা আছে। পেআউট ফি আছে কি না প্রকাশ করা নেই: জিজ্ঞেস করুন।
+
+## shurjoPay যে কাগজপত্র চায়
+
+[FAQ](https://shurjopay.com.bd/)-এ তালিকা:
+
+- তাদের আবেদন ফর্ম, অনুমোদিত ব্যক্তির সইসহ।
+- Terms and Conditions গ্রহণের ফর্ম।
+- ট্রেড লাইসেন্সের কপি।
+- ৩০০ টাকার legal stamp-এ sub-merchant agreement।
+- সাম্প্রতিক দুটো ছবি।
+- TIN বা VAT সার্টিফিকেট।
+- জাতীয় পরিচয়পত্রের কপি।
+
+আরও বলা আছে আলাদা **ব্যবসায়িক ব্যাংক অ্যাকাউন্ট** লাগবে। [রেজিস্ট্রেশন ফর্ম](https://admin.shurjopayment.com/merchant-registration) বলছে ব্যবসার ধরন আর সেক্টর অনুযায়ী কাগজের তালিকা বদলায়, তাই পার্টনারশিপ, লিমিটেড কোম্পানি, NGO, ট্রাভেল, শিক্ষা ইত্যাদিতে আরও কিছু লাগতে পারে। ট্রেড লাইসেন্স না থাকলে দেখুন [ট্রেড লাইসেন্স ছাড়া পেমেন্ট গেটওয়ে](/bn/blog/payment-gateway-without-trade-license)।
+
+## সাইন-আপ কীভাবে হয়
+
+1. অনলাইন [মার্চেন্ট রেজিস্ট্রেশন ফর্ম](https://admin.shurjopayment.com/merchant-registration) পূরণ করুন। এতে কোম্পানি আর ট্রেড লাইসেন্সের তথ্য, অনুমোদিত স্বাক্ষরকারী, যোগাযোগের ব্যক্তি, ব্যাংকের তথ্য, ওয়েবসাইট URL, কোন সার্ভিস লাগবে (Web API, SDK, Payment Link, QR বা প্লাগইন ইনস্টলেশন) আর সম্ভাব্য ট্রানজ্যাকশনের পরিমাণ চায়।
+2. কাগজপত্র আপলোড করুন (PDF, JPG, PNG, AI, DOC বা DOCX, প্রতিটা সর্বোচ্চ ৫ MB)।
+3. মার্চেন্ট এগ্রিমেন্ট গ্রহণ করুন। অনুমোদিত স্বাক্ষরকারী সিল দিয়ে সই করেন।
+4. shurjoPay-এর টিম ভেরিফাই করে, কোটেশন পাঠায় আর onboarding করে।
+
+FAQ অনুযায়ী **প্রতিটা ওয়েবসাইটের আলাদা রেজিস্ট্রেশন** আর আলাদা মার্চেন্ট লাগে। রেজিস্ট্রেশনের কনফার্মেশন যোগাযোগের ব্যক্তির ইমেইলে যায়।
+
+মার্চেন্ট লগইন: আমার পড়া পেজগুলোতে আলাদা কোনো লগইন পেজের লিংক নেই। রেজিস্ট্রেশন ফর্ম আর ইনভয়েস পেজ admin.shurjopayment.com-এ, আর onboarding-এর পর shurjoPay সাপোর্ট লাইভ ক্রেডেনশিয়াল পাঠায়। প্যানেলের লগইন না পেলে সাপোর্টকে জিজ্ঞেস করুন।
+
+## Sandbox, API আর প্লাগইন
+
+[ডেভেলপার পেজে](https://shurjopay.com.bd/frontend-developers/frontend-developers-page) পাবলিক sandbox লিংক করা আছে: [sandbox.shurjopayment.com](https://sandbox.shurjopayment.com/), আর [ইন্টিগ্রেশন গাইডে](https://shurjopay.com.bd/frontend-developers/integration-howto) sandbox API URL আর ডেমো ক্রেডেনশিয়াল দেওয়া আছে। অর্থাৎ সাইন-আপের আগেই বানিয়ে টেস্ট করা যায়। [ডেভেলপার FAQ](https://shurjopay.com.bd/frontend-developers/faq) অনুযায়ী sandbox টোকেন শুধু sandbox ট্রানজ্যাকশনে চলে, আর লাইভ ক্রেডেনশিয়ালের জন্য shurjoPay-এর সাথে যোগাযোগ করতে হয়, তাদের বিজনেস টিম onboarding-এ গাইড করে।
+
+আরও আছে [REST API গাইড](https://shurjopay.com.bd/frontend-developers/direct-integration-with-api) আর [IPN (webhook) সেটআপ গাইড](https://shurjopay.com.bd/frontend-developers/ipn-setup)।
+
+ইন্টিগ্রেশন গাইড [shurjopay-plugins GitHub অর্গানাইজেশনের](https://github.com/shurjopay-plugins/sp-plugin-usage-examples) অফিশিয়াল প্লাগইন লিংক করে:
+
+| প্ল্যাটফর্ম | কোথায় |
+| --- | --- |
+| WooCommerce | [sp-woocommerce](https://github.com/shurjopay-plugins/sp-woocommerce) |
+| PHP ও Laravel | [Packagist](https://packagist.org/packages/shurjomukhi/shurjopay-plugin-php) |
+| OpenCart | [OpenCart marketplace](https://www.opencart.com/index.php?route=marketplace/extension/info&extension_id=44413&filter_search=shurjopay) |
+| WHMCS, PrestaShop, Magento 2 | GitHub |
+| Node.js ও JavaScript | [npm shurjopay](https://www.npmjs.com/package/shurjopay), [shurjopay-js](https://www.npmjs.com/package/shurjopay-js) |
+| Python | [PyPI](https://pypi.org/project/shurjopay-plugin/) |
+| Java, Spring, .NET, Rust | Maven, NuGet, crates.io |
+| Android, Flutter, iOS | JitPack, [pub.dev](https://pub.dev/packages/shurjopay), Swift package |
+
+গাইড WooCommerce প্লাগইন শুধু GitHub দিয়ে লিংক করে, wordpress.org দিয়ে না। wordpress.org-এর লিস্টিং পড়ার চেষ্টা করেছিলাম, লোড হয়নি, তাই সেটা নিয়ে কিছু বলছি না। WooCommerce প্লাগইনের তুলনা দেখুন [WooCommerce-এ বিকাশ ও SSLCommerz প্লাগইন](/bn/blog/woocommerce-bkash-sslcommerz-plugins) লেখায়।
+
+## পেমেন্টের মাধ্যম
+
+হোমপেজে ১৮টা চ্যানেলের তালিকা আছে, যার মধ্যে Visa, Mastercard, American Express, UnionPay, Diners Club, বিকাশ, নগদ, রকেট, Upay আর Pathao Pay, সাথে EMI ("36+ Payment Plans & 36+ Banks' EMI")। FAQ অনুযায়ী shurjoPay কার্ড নম্বর হ্যান্ডেল করে না (ব্যাংক করে), যেকোনো কারেন্সি ব্যবহার করা যায় তবে এক্সচেঞ্জ রেটে প্রাপ্ত টাকা বদলাতে পারে, আর বাংলাদেশ ব্যাংকের নিয়মে আন্তর্জাতিক পেমেন্ট নেওয়া যায় কিন্তু পাঠানো যায় না। রিফান্ড আর বিরোধ "decided based on the authenticity of documents and the legitimacy of claims"।
+
+## shurjoPay, SSLCommerz আর aamarPay
+
+| | shurjoPay | [SSLCommerz](/bn/blog/sslcommerz-charges-setup) | [aamarPay](/bn/blog/aamarpay-charges-setup) |
+| --- | --- | --- | --- |
+| ফি | প্রকাশ করে না | প্রকাশ করে | প্ল্যান অনুযায়ী প্রকাশ করে; এককালীন ফি অনুরোধে |
+| পেমেন্ট পাওয়া | সাপ্তাহিক | প্রকাশ করে না | সপ্তাহে দুবার |
+
+shurjoPay বাছুন যদি বিনামূল্যে sandbox, আপনার স্ট্যাকের জন্য অফিশিয়াল প্লাগইন চান আর কোটেশন নিতে আপত্তি না থাকে। কারও সাথে কথা বলার আগেই দাম জানতে হলে SSLCommerz বা aamarPay নিয়ে হিসাব করা সহজ। ইন্টিগ্রেশনের তফাত আছে [ডেভেলপারদের তুলনায়](/bn/blog/bangladesh-payment-gateways-for-developers)।
+
+## shurjoPay-এর কাছে লিখিতভাবে যা জেনে নেবেন
+
+- [ ] এককালীন ফি, আর বার্ষিক বা মাসিক কোনো ফি আছে কি না।
+- [ ] প্রতিটা পেমেন্ট মাধ্যমের রেট, আর VAT আলাদা যোগ হবে কি না।
+- [ ] ট্রানজ্যাকশন discount rate কে বহন করবে, আর প্রতিটা বাড়তি ওয়েবসাইটের খরচ।
+- [ ] পেমেন্টের সময়সূচি, ন্যূনতম settlement আর পেআউট ফি।
+- [ ] রিফান্ড আর চার্জব্যাকের শর্ত।
+
+## সংক্ষেপে
+
+shurjoPay ফি প্রকাশ করে না, কিন্তু কাগজপত্র, সাপ্তাহিক উইথড্র, পাবলিক sandbox আর অফিশিয়াল প্লাগইন প্রকাশ করে। sandbox-এ বানিয়ে দেখুন, কোটেশন লিখিতভাবে নিন, তারপর তুলনা করুন।
+
+ইন্টিগ্রেশনে সাহায্য চাইলে, সেটাই [আমার কাজ](/services/payment-gateway-integration-bangladesh)। সব প্রোভাইডারের দাম তুলনা করতে দেখুন [বাংলাদেশে পেমেন্ট গেটওয়ের চার্জ](/bn/blog/payment-gateway-charges-bangladesh) আর [বিকাশ পেমেন্ট গেটওয়ের চার্জ](/bn/blog/bkash-payment-gateway-charges-setup)।
