@@ -1,0 +1,106 @@
+export const metadata = {
+  title: "shurjoPay charges for your website: pricing, requirements and setup (2026)",
+  seoTitle: "shurjoPay charges: pricing, requirements & setup (2026)",
+  description:
+    "shurjoPay doesn't publish its fees. Here is what it does publish: required documents, sign-up, weekly payouts, a public sandbox and official plugins.",
+  date: "2026-12-14",
+  tags: ["Payments", "shurjoPay", "Bangladesh"],
+  summary:
+    "shurjoPay doesn't publish its pricing: its site says its acquisition team sends a quotation after you sign up. It does publish its document list, a weekly withdrawal schedule, a public sandbox and official plugins for WooCommerce, Laravel, OpenCart and more, so you can integrate before you pay anything.",
+  faqs: [
+    { question: "How much does shurjoPay charge?", answer: "shurjoPay doesn't publish its fees. Its homepage says that after you sign up, its acquisition team contacts you with the next steps and a quotation. Ask for the setup fee, the per-transaction rate for each payment method, and whether VAT is added, in writing." },
+    { question: "What documents does shurjoPay need?", answer: "shurjoPay's FAQ lists an application form signed by an authorised person, a Terms and Conditions acceptance form, a trade license copy, a sub-merchant agreement on BDT 300 legal stamp paper, two recent photos, a TIN or VAT certificate, and an NID copy. You also need a separate business bank account." },
+    { question: "How often does shurjoPay pay merchants?", answer: "shurjoPay's FAQ says payments can be withdrawn weekly, once every week, and that timing can vary with bank working days, holidays or verification. Its registration form also mentions a minimum settlement of BDT 5,000." },
+    { question: "Does shurjoPay have a sandbox and plugins?", answer: "Yes. shurjoPay runs a public sandbox at sandbox.shurjopayment.com and lists official plugins and SDKs on GitHub for WooCommerce, PHP and Laravel, OpenCart, WHMCS, PrestaShop, Magento 2, Android, Flutter, iOS, Java, Spring, Node.js, Python, .NET and Rust. Live credentials come from shurjoPay after onboarding." },
+    { question: "Do I need a separate shurjoPay account for each website?", answer: "Yes. shurjoPay's FAQ says each website needs its own registration and its own merchant." },
+  ],
+};
+
+shurjoPay is a Bangladeshi payment gateway that takes cards, mobile banking and internet banking through one integration. Its big gap is price: it publishes no fees at all. This page collects what shurjoPay officially says about onboarding, payouts and integration, and says plainly where it says nothing.
+
+> **About the sources.** Everything here comes from shurjoPay's own sites, read on 14 December 2026: the [homepage and FAQ](https://shurjopay.com.bd/), the [services page](https://shurjopay.com.bd/frontend-service-page), the [developers page](https://shurjopay.com.bd/frontend-developers/frontend-developers-page), the [integration guide](https://shurjopay.com.bd/frontend-developers/integration-howto), the [developer FAQ](https://shurjopay.com.bd/frontend-developers/faq) and the [merchant registration form](https://admin.shurjopayment.com/merchant-registration). I found no public pricing page. Confirm everything with shurjoPay before you sign.
+
+## What shurjoPay charges
+
+**shurjoPay doesn't publish this: ask them.** The [homepage](https://shurjopay.com.bd/) gives no setup fee, no per-transaction rate and no monthly fee. It says only that after sign-up "our acquisition team will contact you with the next steps and a quotation". The [services page](https://shurjopay.com.bd/frontend-service-page) claims "no hidden charges" but lists no prices.
+
+The registration form does ask who bears the transaction discount rate, you or your customer. So that choice is yours to make, and worth asking about.
+
+Because there is no published rate, the [fee calculator](/tools/payment-gateway-fee-calculator-bangladesh) can't price shurjoPay for you. Once you have a quote, enter the numbers yourself to compare.
+
+## When you get paid
+
+From the [FAQ](https://shurjopay.com.bd/): "Payments can be withdrawn on a weekly basis (once every week)." Settlement time may vary with bank working days, holidays or verification. The [registration form](https://admin.shurjopayment.com/merchant-registration) asks you to pick up to two settlement days (Sunday to Thursday) and mentions a minimum settlement of BDT 5,000. Any payout fee isn't published: ask.
+
+## Documents shurjoPay asks for
+
+The [FAQ](https://shurjopay.com.bd/) lists:
+
+- Its application form, signed by an authorised person.
+- A Terms and Conditions acceptance form.
+- A trade license copy.
+- A sub-merchant agreement on BDT 300 legal stamp paper.
+- Two recent photographs.
+- A TIN or VAT certificate.
+- A national ID copy.
+
+It also says you need a **separate business bank account**. The [registration form](https://admin.shurjopayment.com/merchant-registration) says the exact document list depends on your business category and sector, so partnerships, limited companies, NGOs, travel, education and others may need more. If you don't have a trade license yet, see [payment gateway without a trade license](/blog/payment-gateway-without-trade-license).
+
+## How sign-up works
+
+1. Fill in the online [merchant registration form](https://admin.shurjopayment.com/merchant-registration). It asks for company and trade license details, the authorised signatory, a point of contact, bank details, your website URL, the services you need (Web API, SDK, Payment Link, QR or plugin installation), and your expected transaction volumes.
+2. Upload the documents (PDF, JPG, PNG, AI, DOC or DOCX, up to 5 MB each).
+3. Accept the merchant agreement. The authorised signatory signs it with a seal.
+4. shurjoPay's team verifies you, sends a quotation, and onboards you.
+
+**Each website needs its own registration** and its own merchant, per the FAQ. Registration confirmations go to the point-of-contact email.
+
+Merchant login: the pages I read don't link a separate login page. The registration form and the invoice page sit on admin.shurjopayment.com, and shurjoPay's support sends your live credentials after onboarding. Ask support for your panel login if you don't receive one.
+
+## Sandbox, API and plugins
+
+The [developers page](https://shurjopay.com.bd/frontend-developers/frontend-developers-page) links a public sandbox at [sandbox.shurjopayment.com](https://sandbox.shurjopayment.com/), and the [integration guide](https://shurjopay.com.bd/frontend-developers/integration-howto) publishes the sandbox API URL and demo credentials. So you can build and test before signing up. Per the [developer FAQ](https://shurjopay.com.bd/frontend-developers/faq), sandbox tokens only work for sandbox transactions, and for live credentials you contact shurjoPay, whose business team guides onboarding.
+
+There is also a [REST API guide](https://shurjopay.com.bd/frontend-developers/direct-integration-with-api) and an [IPN (webhook) setup guide](https://shurjopay.com.bd/frontend-developers/ipn-setup).
+
+The integration guide links official plugins on the [shurjopay-plugins GitHub organisation](https://github.com/shurjopay-plugins/sp-plugin-usage-examples):
+
+| Platform | Where |
+| --- | --- |
+| WooCommerce | [sp-woocommerce](https://github.com/shurjopay-plugins/sp-woocommerce) |
+| PHP and Laravel | [Packagist](https://packagist.org/packages/shurjomukhi/shurjopay-plugin-php) |
+| OpenCart | [OpenCart marketplace](https://www.opencart.com/index.php?route=marketplace/extension/info&extension_id=44413&filter_search=shurjopay) |
+| WHMCS, PrestaShop, Magento 2 | GitHub |
+| Node.js and JavaScript | [npm shurjopay](https://www.npmjs.com/package/shurjopay), [shurjopay-js](https://www.npmjs.com/package/shurjopay-js) |
+| Python | [PyPI](https://pypi.org/project/shurjopay-plugin/) |
+| Java, Spring, .NET, Rust | Maven, NuGet, crates.io |
+| Android, Flutter, iOS | JitPack, [pub.dev](https://pub.dev/packages/shurjopay), Swift packages |
+
+The guide links the WooCommerce plugin only through GitHub, not wordpress.org. I tried to read the wordpress.org listing and it didn't load, so I'm not stating anything about it. For how WooCommerce plugins compare, see [WooCommerce with bKash and SSLCommerz plugins](/blog/woocommerce-bkash-sslcommerz-plugins).
+
+## Payment methods
+
+The homepage lists 18 channels, including Visa, Mastercard, American Express, UnionPay, Diners Club, bKash, Nagad, Rocket, Upay and Pathao Pay, plus EMI ("36+ Payment Plans & 36+ Banks' EMI"). Per the FAQ, shurjoPay doesn't handle card numbers (banks do), you can use any currency though exchange rates may change the amount you receive, and international payments can be received but not sent, per Bangladesh Bank rules. Refunds and disputes are "decided based on the authenticity of documents and the legitimacy of claims".
+
+## shurjoPay vs SSLCommerz vs aamarPay
+
+| | shurjoPay | [SSLCommerz](/blog/sslcommerz-charges-setup) | [aamarPay](/blog/aamarpay-charges-setup) |
+| --- | --- | --- | --- |
+| Fees | Not published | Published | Published per plan; one-time fee on request |
+| Payouts | Weekly | Not published | Twice a week |
+
+Choose shurjoPay if you want a free sandbox, an official plugin for your stack, and are happy to get a quote. If you must know the price before you talk to anyone, SSLCommerz or aamarPay is easier to plan around. The [developer's comparison](/blog/bangladesh-payment-gateways-for-developers) covers how the integrations differ.
+
+## What to ask shurjoPay in writing
+
+- [ ] The one-time fee and any annual or monthly fee.
+- [ ] The rate for each payment method, and whether VAT is added.
+- [ ] Who bears the transaction discount rate, and the cost of each extra website.
+- [ ] The payout schedule, minimum settlement and any payout fee.
+- [ ] The refund and chargeback terms.
+
+## The short version
+
+shurjoPay publishes no fees, but it publishes its documents, weekly withdrawals, a public sandbox and official plugins. Build in the sandbox, get the quotation in writing, then compare.
+
+If you'd like help with the integration, that's [what I do](/services/payment-gateway-integration-bangladesh). To compare prices across providers, see [payment gateway charges in Bangladesh](/blog/payment-gateway-charges-bangladesh) and [bKash payment gateway charges](/blog/bkash-payment-gateway-charges-setup).
