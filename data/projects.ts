@@ -407,6 +407,31 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    type: "product",
+    slug: "unupload",
+    name: "Unupload",
+    description:
+      "Free AI tools for audio and video that never upload your files: transcribe audio to text and add subtitles to videos. The Whisper model runs in the browser, with no signup, no watermark and no minute limits.",
+    overview: [
+      "Unupload is a set of free AI media tools that run entirely on your device. Drop in an audio or video file and get a transcript as TXT, SRT or DOCX, or generate subtitles, fix them in an editor, and download SRT or VTT or a video with the captions burned in at full resolution.",
+      "The speech model is OpenAI's open-source Whisper (Tiny, Base or Small), downloaded once and cached by the browser. It runs on WebGPU when the device supports it and falls back to WebAssembly, inside a Web Worker, so files are never sent to a server and the tools keep working offline after the first visit. Whisper understands about 99 languages, with automatic detection.",
+      "It's a static Astro site on Cloudflare Pages with no backend, database or account. A build-time budget check keeps pages light, and comparison pages explain how it differs from upload-based tools.",
+    ],
+    features: [
+      "Transcribe audio and video to TXT, SRT or DOCX",
+      "Auto-generated subtitles with an editor, exported as SRT or VTT",
+      "Burn subtitles into the video at full resolution, with no watermark",
+      "About 99 languages with automatic language detection",
+      "Choice of Whisper model size: fastest, balanced or most accurate",
+      "WebGPU when available, WebAssembly otherwise; works offline after the first visit",
+      "No upload, no signup, no minute limits",
+    ],
+    stack: ["Astro", "TypeScript", "transformers.js (Whisper, ONNX)", "WebGPU + WebAssembly", "Web Workers", "Mediabunny", "Cloudflare Pages"],
+    image: "/images/projects/unupload.webp",
+    liveUrl: "https://unupload.pages.dev",
+    repoUrl: "https://github.com/saikatnjm/unupload",
+  },
+  {
     type: "github",
     name: "chobi",
     description:
