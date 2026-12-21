@@ -74,7 +74,7 @@ All content lives in `data/*.ts`. These files are typed (`data/types.ts`) and co
 | `data/focus.ts` | "What I build" bento tiles on the home page (`size: "large"` = 2×2, `"wide"` = full row) |
 | `data/experience.ts` | Work history, education, certifications |
 | `data/skills.ts` | Skill groups (also feeds JSON-LD `knowsAbout`) |
-| `data/projects.ts` | GitHub repos and client work. `featured: true` puts an entry on the home page |
+| `data/projects.ts` | Products, GitHub repos and client work, in display order. `featured: true` puts an entry on the home page. Star counts come from `data/github-stars.json` (weekly workflow, `npm run stars`) |
 | `data/services.ts` | Service cards; a service with a `page` also gets `/services/<slug>` (deliverables, stack, related projects/posts, FAQs) |
 | `data/testimonials.ts` | Review screenshots |
 | `data/site.ts` | Site URL, title, description, GA ID, social links |
