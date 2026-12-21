@@ -49,6 +49,18 @@ export function ProjectCard({ project }: { project: Project }) {
         className="spotlight-overlay pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
       />
       <div className="relative h-44 w-full border-b border-[var(--color-border)]">
+        {project.type === "product" && (project.stars ?? 0) >= 5 && (
+          <span
+            className="glass absolute right-3 top-3 z-20 flex items-center gap-1 rounded-full px-2.5 py-1 font-[family-name:var(--font-technical)] text-xs text-[var(--color-text)]"
+            title={`${project.stars} GitHub stars`}
+          >
+            <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 text-[var(--color-accent)]" fill="currentColor" aria-hidden>
+              <path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9L10 1.5z" />
+            </svg>
+            {project.stars}
+            <span className="sr-only">GitHub stars</span>
+          </span>
+        )}
         <ThemedImage
           src={project.image}
           darkSrc={project.type === "product" ? project.imageDark : undefined}

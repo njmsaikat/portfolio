@@ -73,6 +73,7 @@ export interface ProductProject {
   imageDark?: string; // optional dark-mode screenshot; shown when the site is in dark mode
   liveUrl: string;
   repoUrl?: string; // public source repository, when there is one
+  stars?: number; // filled from data/github-stars.json; the card shows it at 5 or more
   listings?: { name: string; url: string }[]; // third-party app directories that list it, e.g. Rustyard
   platform?: "Web" | "Chrome" | "Linux"; // schema.org operatingSystem; defaults to "Web"
   featured?: boolean;

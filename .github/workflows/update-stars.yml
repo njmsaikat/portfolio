@@ -1,0 +1,40 @@
+# Once a week, refresh the GitHub star counts shown on project cards
+# (data/github-stars.json). It commits only when a count changed, so a quiet
+# week costs no Netlify build; a change is one small commit to master, which
+# Netlify deploys like any other push.
+name: Update GitHub stars
+
+on:
+  schedule:
+    - cron: "0 3 * * 1" # Mondays 03:00 UTC (09:00 in Dhaka)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-stars
+  cancel-in-progress: false
+
+jobs:
+  stars:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/update-stars.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/github-stars.json; then
+            echo "No star changes; nothing to deploy."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/github-stars.json
+          git commit -m "Update GitHub star counts"
+          git push

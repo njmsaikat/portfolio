@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint",
     "check-links": "node scripts/check-links.mjs",
-    "thumbs": "node scripts/make-thumbs.mjs"
+    "thumbs": "node scripts/make-thumbs.mjs",
+    "stars": "node scripts/update-stars.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "3.1.1",
