@@ -377,6 +377,7 @@ export const projects: Project[] = [
     image: "/images/projects/apiferry.webp",
     liveUrl: "https://saikatnjm.github.io/apiferry/",
     repoUrl: "https://github.com/saikatnjm/apiferry",
+    listings: [{ name: "Rustyard", url: "https://rustyard.store/apps/apiferry/" }],
     featured: true,
   },
   {
@@ -455,6 +456,7 @@ export const projects: Project[] = [
     image: "/images/projects/lockdot.webp",
     liveUrl: "https://saikatnjm.github.io/Lockdot/",
     repoUrl: "https://github.com/saikatnjm/Lockdot",
+    listings: [{ name: "Rustyard", url: "https://rustyard.store/apps/lockdot/" }],
   },
   {
     type: "product",

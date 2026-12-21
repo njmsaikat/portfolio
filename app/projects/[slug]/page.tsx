@@ -87,6 +87,11 @@ export default async function ProductPage({ params }: Props) {
                   Source on GitHub
                 </ButtonLink>
               )}
+              {product.listings?.map((l) => (
+                <ButtonLink key={l.url} href={l.url} variant="secondary" target="_blank" rel="noopener noreferrer">
+                  On {l.name}
+                </ButtonLink>
+              ))}
             </div>
           </div>
           <div className="surface-panel relative aspect-[8/5] overflow-hidden rounded-xl">
