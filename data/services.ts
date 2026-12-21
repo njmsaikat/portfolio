@@ -48,7 +48,7 @@ export const services: Service[] = [
       ],
       stack: ["Python", "Django", "Django REST Framework", "PostgreSQL", "Redis", "Docker", "Nginx"],
       relatedProjects: ["django-postgres-setup-docker-compose", "kafka-local", "rabbitmq-local"],
-      relatedPosts: ["bkash-tokenized-checkout-django", "django-postgres-docker-compose"],
+      relatedPosts: ["bkash-tokenized-checkout-django", "django-postgres-docker-compose", "steadfast-pathao-courier-api", "sms-gateway-bangladesh"],
       faqs: [
         {
           question: "Can you work on an existing Django project?",

@@ -1,0 +1,107 @@
+export const metadata = {
+  title: "SMS gateway in Bangladesh (2026): SMS API prices, masking vs non-masking, and how to send OTP and order SMS",
+  seoTitle: "SMS gateway in Bangladesh (2026): API prices, masking, OTP",
+  description:
+    "SMS gateway prices in Bangladesh: published per-SMS rates from MiMSMS and sms.bd, masking vs non-masking, sender ID rules, and how to send OTP by API.",
+  date: "2026-12-21",
+  tags: ["SMS", "OTP", "API", "Bangladesh", "Django"],
+  summary:
+    "Of the providers I checked, MiMSMS and sms.bd publish per-SMS prices: non-masking from ৳0.25 (MiMSMS) and ৳0.31 (sms.bd), masking from ৳0.48 and ৳0.55, depending on package size. Masking needs a registered sender ID (MiMSMS lists a ৳499 fee and 3–7 working days); non-masking sends from a number. You send OTP and order SMS with an HTTP call and an API key kept on your server.",
+  faqs: [
+    { question: "How much does an SMS cost in Bangladesh?", answer: "From what the providers publish: MiMSMS lists non-masking SMS from ৳0.25 and masking from ৳0.48 per SMS, and sms.bd lists non-masking from ৳0.31 and masking from ৳0.55. The lowest rates need large packages (MiMSMS ৳125,000 for 500,000 SMS; sms.bd a ৳90,000 minimum recharge). Neither page says whether VAT is included." },
+    { question: "What is the difference between masking and non-masking SMS?", answer: "Masking SMS shows a sender name (for example your brand name, up to 11 letters and digits on MiMSMS) and needs a registered sender ID with documents. Non-masking SMS comes from a phone number and needs no sender ID, and costs less per SMS on both providers I checked." },
+    { question: "Is there a free SMS gateway in Bangladesh?", answer: "I found no provider that publishes a free SMS gateway or a free-credit offer on the pages I read. Every price listed here is paid. Be careful with anything that promises unlimited free SMS." },
+    { question: "How do I send an OTP SMS from my website?", answer: "Call your provider's HTTP API from your server with your API key, the recipient's number and the message. MiMSMS says OTP messages must name your brand or company in the text, for example \"Your {company name} OTP code is {xxxx}.\"" },
+    { question: "How long does a masking sender ID take?", answer: "MiMSMS says a new sender ID takes about 3 to 7 working days and a transfer from another provider about 15 to 30 days, with a one-time ৳499 registration fee. Other providers may differ; ask before you pay." },
+  ],
+};
+
+"What does an SMS gateway cost in Bangladesh, and which one should I use?" is the question behind most searches for *sms gateway bangladesh*, *sms api bd* and *bulk sms bd price*. Many pages answer from memory. This one uses only what providers publish on their own sites, plus BTRC's own website. Where a provider doesn't say, I say so.
+
+> **About the sources.** Prices and rules come from each provider's own pages, read on 21 December 2026: [MiMSMS masking](https://www.mimsms.com/masking-sms), [non-masking](https://www.mimsms.com/non-masking-sms) and [OTP](https://www.mimsms.com/otp-sms-bangladesh) packages, and [sms.bd](https://sms.bd/) with its [API page](https://sms.bd/api). Regulation comes from [btrc.gov.bd](https://btrc.gov.bd/). Prices change, so confirm with the provider before you pay.
+
+## What an SMS gateway is
+
+An SMS gateway (or SMS API) is a service that connects your website or app to the mobile operators. Your server makes an HTTP request with a number and a message; the provider delivers the SMS and gives you a status. You don't talk to Grameenphone, Robi or Banglalink yourself. Shops use it for order confirmations and delivery updates; developers use it for OTP login and password reset.
+
+## Masking vs non-masking
+
+| | Masking | Non-masking |
+| --- | --- | --- |
+| Sender shows as | A name, such as your brand | A phone number |
+| Needs | A registered sender ID and documents | An account and balance |
+| Price | Higher per SMS | Lower per SMS |
+
+On [MiMSMS's masking page](https://www.mimsms.com/masking-sms) the sender ID rules are: up to 11 characters, English A–Z and 0–9 only, no special characters. It lists a one-time ৳499 registration fee (also for transfers), about 3 to 7 working days for a new ID and about 15 to 30 days to transfer one from another provider. Documents: a signed authorization letter on letterhead with seal, the signatory's NID, passport or driving licence, and a trade license, BIN, TIN or relevant authorization. If the ID is a person's name, it must match their NID.
+
+## What the providers publish
+
+| Provider | Non-masking, per SMS | Masking, per SMS | Packages | Read on |
+| --- | --- | --- | --- | --- |
+| **[MiMSMS](https://www.mimsms.com/)** | ৳0.25 to ৳0.34 | ৳0.48 to ৳0.60 | Non-masking: ৳1,700 for 5,000 SMS up to ৳125,000 for 500,000 SMS. Masking: ৳3,000 for 5,000 SMS up to ৳96,000 for 200,000 SMS. Unused SMS carry forward | 21 Dec 2026 |
+| **[MiMSMS OTP](https://www.mimsms.com/otp-sms-bangladesh)** | ৳0.34 to ৳0.40 (sender "GSM Long Code") | Not listed | ৳2,000 for 5,000 SMS up to ৳17,000 for 50,000 SMS | 21 Dec 2026 |
+| **[sms.bd](https://sms.bd/)** | ৳0.31 to ৳0.40 | ৳0.55 to ৳0.64 | Minimum recharge ৳1,500 (Basic) up to ৳90,000 (Platinum); 6 months to 1 year validity | 21 Dec 2026 |
+| **BulkSMSBD** | Not published | Not published | The [homepage](https://bulksmsbd.net/) I loaded shows only a login and sign-up | 21 Dec 2026 |
+
+Neither MiMSMS nor sms.bd says on these pages whether VAT is included. The sms.bd table has an "MNP Charge Included" row that is blank, so ask about it. I could not load SSL Wireless's site, so it isn't in the table, and I haven't included mobile operators' own business SMS because I didn't read their pages.
+
+**Cheapest isn't the whole story.** A lower rate often needs a bigger up-front package. For a small shop sending a few hundred SMS a month, the smallest packages matter more than the headline rate.
+
+## BTRC and content rules
+
+BTRC's website has a notice dated 5 August 2026, titled (in Bangla) about [cancelling the existing listing certificates of A2P SMS service providers (aggregators)](https://btrc.gov.bd/). The details are in an attached file that I did not open, so I can't tell you what it requires. Check it, and ask your provider whether it is registered, before you buy a large package.
+
+On content, MiMSMS's pages say that, under a BTRC notice dated 3 January 2019, promotional SMS must be in Bangla, and that international traffic through local SMS accounts is prohibited. I didn't find that notice on btrc.gov.bd, so treat it as the provider's statement.
+
+## How integration works
+
+Almost every provider works the same way:
+
+1. Create an account and buy a package.
+2. Get an API key from the dashboard.
+3. Call an HTTP endpoint with the key, the number and the message.
+4. Read the response, and later the delivery report.
+
+Here is the example from [sms.bd's API page](https://sms.bd/api), which says GET and POST both work. Parameters: `api_key`, `msg` and `to` are required; `sender_id` is optional (an approved one). Success returns `"error": 0`.
+
+```python
+import requests
+
+API_KEY = "YOUR_API_KEY"  # keep it in an environment variable
+
+resp = requests.get(
+    "https://api.sms.net.bd/sendsms",
+    params={
+        "api_key": API_KEY,
+        "msg": "Your order #1042 has been shipped.",
+        "to": "8801XXXXXXXXX",
+    },
+    timeout=10,
+)
+data = resp.json()
+if data["error"] == 0:
+    print("Submitted, request id:", data["data"]["request_id"])
+else:
+    print("Failed:", data["error"], data["msg"])
+```
+
+The same page lists error codes, such as 417 for insufficient balance and 413 for an invalid sender ID, and a report endpoint (`https://api.sms.net.bd/report/request/{id}/`) that returns each recipient's status. Its docs say sending to many numbers at once is for campaign SMS, and that bulk SMS needs an approved `content_id`. If you use another provider, follow its own docs; the parameters differ.
+
+## Tips for OTP and order SMS
+
+- **Keep the API key on the server.** Never put it in browser or app code.
+- **Rate-limit OTP requests** per number and per IP, and expire codes in a few minutes, or someone can drain your balance.
+- **Name your brand in OTP text.** MiMSMS says OTP messages without the brand name are rejected.
+- **Log request IDs and delivery reports,** so you can answer "I never got the code".
+- **Watch your balance** and alert yourself before it hits zero; a failed OTP locks customers out.
+- **Bangla SMS and long messages.** MiMSMS says Unicode and Bangla are supported and long messages go as multiple segments, but its pages don't give character counts. Ask the provider before you write long Bangla templates.
+
+## How to choose
+
+Compare, with a real quote: price per SMS at *your* volume, masking fee and time, VAT, whether unused SMS carry forward, delivery reports, and API docs you can read before paying. Start with a small package and send test OTPs to numbers on different operators.
+
+## The short version
+
+MiMSMS and sms.bd publish their SMS prices: non-masking from ৳0.25 and ৳0.31, masking from ৳0.48 and ৳0.55, depending on package. Masking needs a registered sender ID; non-masking doesn't. Send through an HTTP API from your server, rate-limit OTP, and log delivery reports.
+
+Related: [what an ecommerce website costs](/blog/ecommerce-website-cost-bangladesh), [payment gateway charges](/blog/payment-gateway-charges-bangladesh), [the bKash merchant account](/blog/bkash-merchant-account) and [Steadfast and Pathao courier APIs](/blog/steadfast-pathao-courier-api). If you want OTP or order SMS built into your site, see [Django REST API development](/services/django-rest-api-development) and [payment gateway integration](/services/payment-gateway-integration-bangladesh).
