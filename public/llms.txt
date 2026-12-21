@@ -33,6 +33,8 @@ Python, JavaScript, TypeScript, PHP, HTML5, CSS3, Django, Django REST Framework,
 - Apiferry — open-source, self-hosted Postman alternative written in Rust (team workspaces, web and desktop apps, built-in MCP server): https://saikatnjm.github.io/apiferry/
 - Kagoj — free in-browser paperwork tools for Bangladeshi applicants (exact-size form photos and signatures, PDF tools, Bangla typing), Bangla and English, files never leave the device: https://kagoj.pages.dev/en/
 - Unupload — free AI transcription and subtitles that run in the browser (Whisper on WebGPU/WebAssembly), files never uploaded: https://unupload.pages.dev
+- Lockdot — free, open-source app locker for Linux, Windows and macOS: lock any app with a PIN, pattern, password or fingerprint, fully offline: https://saikatnjm.github.io/Lockdot/
+- Tapatomy — free, lightweight interactive 3D anatomy of the whole human body in the browser, with a viva-style quiz, in English and Bangla: https://tapatomy.pages.dev
 
 ## Free tools
 
@@ -68,6 +70,8 @@ Each guide is also available in Bangla at /bn/blog/<slug> and as Markdown at /bl
 - Can I get a payment gateway in Bangladesh without a trade license, and what documents does each gateway ask for? https://saikatroy.netlify.app/blog/payment-gateway-without-trade-license
 - What does shurjoPay charge, and what documents and setup does it need? https://saikatroy.netlify.app/blog/shurjopay-charges-setup
 - How much does an e-commerce website cost in Bangladesh (domain, platform, gateway fees)? https://saikatroy.netlify.app/blog/ecommerce-website-cost-bangladesh
+- How do I connect Steadfast and Pathao courier APIs to my online shop? https://saikatroy.netlify.app/blog/steadfast-pathao-courier-api
+- Which SMS gateways in Bangladesh publish prices and APIs, and what is masking vs non-masking? https://saikatroy.netlify.app/blog/sms-gateway-bangladesh
 - How do I integrate bKash Tokenized Checkout in Django (tokens, Execute Payment, callbacks, refunds)? https://saikatroy.netlify.app/blog/bkash-tokenized-checkout-django
 - How do I integrate SSLCommerz in Django (session, IPN, Validation API, refunds)? https://saikatroy.netlify.app/blog/sslcommerz-django-integration
 - How do I integrate aamarPay in Django (callbacks, Search Transaction, no refund API)? https://saikatroy.netlify.app/blog/aamarpay-django-integration
@@ -91,7 +95,7 @@ Each guide is also available in Bangla at /bn/blog/<slug> and as Markdown at /bl
 ## Links
 
 - About Saikat Roy (canonical profile page): https://saikatroy.netlify.app/about
-- Product pages: https://saikatroy.netlify.app/projects/hisabbd, /projects/hottogol, /projects/bd-rail-ticket-alarm, /projects/bangladesh-healthcare-search, /projects/pujo-guide, /projects/bd-price-compare, /projects/amardin, /projects/dimly, /projects/superv, /projects/louder, /projects/superdot, /projects/tempo, /projects/alcatraz, /projects/apiferry, /projects/kagoj, /projects/unupload
+- Product pages: https://saikatroy.netlify.app/projects/hisabbd, /projects/hottogol, /projects/bd-rail-ticket-alarm, /projects/bangladesh-healthcare-search, /projects/pujo-guide, /projects/bd-price-compare, /projects/amardin, /projects/dimly, /projects/superv, /projects/louder, /projects/superdot, /projects/tempo, /projects/alcatraz, /projects/apiferry, /projects/kagoj, /projects/unupload, /projects/lockdot, /projects/tapatomy
 - Portfolio: https://saikatroy.netlify.app
 - GitHub: https://github.com/njmsaikat
 - LinkedIn: https://www.linkedin.com/in/njmsaikat/

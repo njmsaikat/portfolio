@@ -1,0 +1,88 @@
+export const metadata = {
+  title: "আপনার অনলাইন শপের জন্য Steadfast আর Pathao কুরিয়ার API ইন্টিগ্রেশন (২০২৬): আসলে কী প্রকাশিত",
+  seoTitle: "Steadfast আর Pathao কুরিয়ার API ইন্টিগ্রেশন (২০২৬)",
+  description:
+    "Steadfast আর Pathao কুরিয়ার API-র অ্যাক্সেস, কী, webhook আর প্লাগিন: দুই কুরিয়ার প্রকাশ্যে কী জানায়, আর কোনটা তাদের কাছ থেকে চেয়ে নিতে হবে।",
+  date: "2026-12-21",
+  tags: ["কুরিয়ার", "Steadfast", "Pathao", "API", "বাংলাদেশ"],
+  summary:
+    "দুই কুরিয়ারেরই মার্চেন্ট API আছে, আর কী পাবেন মার্চেন্ট অ্যাকাউন্ট বা সাপোর্ট থেকে। Steadfast-এর অফিশিয়াল WooCommerce প্লাগিনে portal.packzy.com-এর তিনটা endpoint আছে (অর্ডার তৈরি, consignment ID দিয়ে স্ট্যাটাস, ব্যালেন্স)। Pathao বলে তাদের Developer API থেকে Client ID, Client Secret আর access token পাওয়া যায়, সাথে webhook-ও আছে। কোনো কুরিয়ারেরই পূর্ণ API রেফারেন্স পাবলিক নয়, তাই কোড লেখার আগে তাদের কাছে চেয়ে নিন।",
+  faqs: [
+    { question: "Steadfast কুরিয়ারের API key কীভাবে পাব?", answer: "Steadfast-এর একটা মার্চেন্ট অ্যাকাউন্ট লাগবে। অফিশিয়াল Steadfast WooCommerce প্লাগিনের পেজ বলছে API-KEY আর API-SECRET-KEY মার্চেন্ট ড্যাশবোর্ড থেকে বা Steadfast সাপোর্ট থেকে পাওয়া যায়। হটলাইন ০৯৬৭৮-০৪৫০৪৫, আর রেজিস্টার্ড মার্চেন্ট ড্যাশবোর্ড থেকে টিকিট খুলতে পারে।" },
+    { question: "Steadfast কুরিয়ার API-র base URL কী?", answer: "wordpress.org-এ Steadfast-এর অফিশিয়াল প্লাগিন portal.packzy.com/api/v1-এর তিনটা URL দেয়: create_order, status_by_cid আর get_balance। Steadfast-এর নিজের ওয়েবসাইটে API রেফারেন্স নেই, তাই বাকিটা Steadfast-এর কাছ থেকে নিশ্চিত করুন।" },
+    { question: "Pathao-র কি কুরিয়ার API আছে?", answer: "হ্যাঁ। Pathao-র ব্লগ বলছে তাদের Developer API থেকে মার্চেন্টরা Client ID, Client Secret আর access token তৈরি করতে পারে, আর webhook-এর মাধ্যমে আপনার দেওয়া callback URL-এ ট্র্যাকিং আপডেট আসে। API ডকুমেন্ট Pathao মার্চেন্ট প্যানেলের Developer API অপশনের ভেতরে, তাই মার্চেন্ট লগইন লাগে।" },
+    { question: "Pathao-র কি অফিশিয়াল প্লাগিন আছে?", answer: "Shopify-র জন্য আছে: Pathao Courier অ্যাপটা Pathao Ltd.-এর প্রকাশিত, আর Pathao মার্চেন্ট প্যানেলের ক্লায়েন্ট ক্রেডেনশিয়াল দিয়ে কানেক্ট হয়। wordpress.org-এ Pathao-র নিজের প্রকাশিত কোনো WooCommerce প্লাগিন পাইনি; সেখানকার Pathao প্লাগিনগুলো অন্য ডেভেলপারদের।" },
+    { question: "বারবার পোল না করে ডেলিভারি আপডেট পাওয়া যায়?", answer: "Pathao বলে তারা webhook সাপোর্ট করে (প্যানেলে callback URL আর secret দিতে হয়)। Steadfast-এর পাবলিক পেজে webhook-এর উল্লেখ নেই, তাই আপনার অ্যাকাউন্টে আছে কি না তাদের জিজ্ঞেস করুন।" },
+  ],
+};
+
+অনলাইন শপে প্রতিটা পার্সেল হাতে বুক করা খুব দ্রুত বিরক্তিকর হয়ে যায়। Steadfast আর Pathao দুটোই নিজের সাইট থেকে পার্সেল বুক আর ট্র্যাক করতে দেয়। সমস্যা হলো, কেউই পূর্ণ API রেফারেন্স পাবলিক পেজে প্রকাশ করেনি। এই পোস্টে বলা আছে কী পাবলিক, তার সোর্স, আর প্রতিটা কুরিয়ারের কাছে কী চাইতে হবে।
+
+> **সোর্স নিয়ে।** সবকিছু কুরিয়ারগুলোর নিজেদের পেজ থেকে, ২১ ডিসেম্বর ২০২৬-এ পড়া: [steadfast.com.bd](https://steadfast.com.bd/), তাদের [business পেজ](https://steadfast.com.bd/business) আর [contact পেজ](https://steadfast.com.bd/contact); wordpress.org-এ SteadFast Courier LTD-র প্রকাশিত [SteadFast API প্লাগিন](https://wordpress.org/plugins/steadfast-api/); [Pathao-র ব্লগ](https://pathao.com/blog/pathao-commerce-instant-delivery/), [Pathao-র কুরিয়ার পেজ](https://pathao.com/courier/) আর Pathao Ltd.-এর প্রকাশিত [Pathao Courier Shopify অ্যাপ](https://apps.shopify.com/pathao-courier) আর [Pathao-র মার্চেন্ট পেজ](https://merchant.pathao.com/login)। নিচে "প্রকাশিত নয়" মানে ওই পেজগুলোতে আমি পাইনি। আমি কোনো কুরিয়ারের বিরুদ্ধে কোনো কল চালাইনি, আর যা কুরিয়ারগুলো প্রকাশ করেনি তার জন্য কোড দিচ্ছি না।
+
+## দ্রুত উত্তর
+
+| | Steadfast | Pathao |
+| --- | --- | --- |
+| অ্যাক্সেস | মার্চেন্ট অ্যাকাউন্ট, তারপর ড্যাশবোর্ড বা সাপোর্ট থেকে API-KEY আর API-SECRET-KEY | মার্চেন্ট অ্যাকাউন্ট, তারপর মার্চেন্ট প্যানেলের Developer API অংশ থেকে Client ID আর Client Secret |
+| পাবলিক endpoint | তিনটা, অফিশিয়াল প্লাগিন পেজে | নেই; ডকুমেন্ট মার্চেন্ট প্যানেলের Developer API অপশনে |
+| Webhook | পাবলিক পেজে উল্লেখ নেই | আছে: প্যানেলে callback URL আর secret |
+| Sandbox | প্রকাশিত নয় | প্রকাশিত নয় |
+| অফিশিয়াল প্লাগিন | WooCommerce (wordpress.org) | Shopify অ্যাপ; WooCommerce প্লাগিন পাইনি |
+
+## Steadfast
+
+**অ্যাক্সেস।** Steadfast-এ মার্চেন্ট হিসেবে রেজিস্টার করুন। প্লাগিনের পেজ বলছে "API credentials (API-KEY and API-SECRET-KEY)" লাগবে, আর সেগুলো [মার্চেন্ট ড্যাশবোর্ড বা সাপোর্ট থেকে](https://wordpress.org/plugins/steadfast-api/) পাওয়া যায়। Steadfast-এর [contact পেজে](https://steadfast.com.bd/contact) হটলাইন ০৯৬৭৮-০৪৫০৪৫, আর বলা আছে রেজিস্টার্ড মার্চেন্ট ড্যাশবোর্ড থেকে সাপোর্ট টিকিট খুলতে পারে।
+
+**পাবলিক সাইট কী বলে।** Steadfast-এর [হোম পেজে](https://steadfast.com.bd/) "API and plugins" আছে, বর্ণনা: নিজের সাইট থেকে অর্ডার পাঠানো আর স্ট্যাটাস পড়া। [business পেজ](https://steadfast.com.bd/business) আরও বলে, ৫০০ অর্ডার পর্যন্ত স্প্রেডশিট আপলোড করলে প্রতিটা সারির জন্য একটা ID আর ট্র্যাকিং লিংক ফেরত আসে।
+
+**Endpoint।** [অফিশিয়াল প্লাগিন পেজে](https://wordpress.org/plugins/steadfast-api/) এই তিনটা আছে:
+
+- অর্ডার তৈরি: `https://portal.packzy.com/api/v1/create_order`
+- consignment ID দিয়ে অর্ডারের স্ট্যাটাস: `https://portal.packzy.com/api/v1/status_by_cid/`
+- অ্যাকাউন্ট ব্যালেন্স: `https://portal.packzy.com/api/v1/get_balance`
+
+একই পেজ বলছে প্লাগিন একটা একটা করে বা বাল্কে পার্সেল বুক করে, ডেলিভারি স্ট্যাটাস আর ব্যালেন্স দেখায়।
+
+**প্রকাশিত নয়।** প্রতিটা কলের HTTP মেথড, key আর secret কীভাবে পাঠাতে হয় (header-এর নাম), অর্ডারের ফিল্ড, রেসপন্সের ফিল্ড, স্ট্যাটাসের মান, কোনো webhook আর কোনো sandbox। এগুলো আমি শুধু অন্যদের বানানো প্যাকেজে দেখেছি, যেগুলো এখানে ব্যবহার করিনি। আপনার অ্যাকাউন্টের জন্য API ডকুমেন্টেশন Steadfast সাপোর্টের কাছে চান।
+
+**প্লাগিন।** WooCommerce-এর জন্য [SteadFast API প্লাগিন](https://wordpress.org/plugins/steadfast-api/) SteadFast Courier LTD-র। অ্যাডমিন মেনু থেকে চালু করে দুটো ক্রেডেনশিয়াল দিতে হয়। WooCommerce হলে এটাই সহজ পথ; পেমেন্টের দিকটা আছে [WooCommerce প্লাগিন গাইডে](/bn/blog/woocommerce-bkash-sslcommerz-plugins)।
+
+## Pathao
+
+**অ্যাক্সেস।** Pathao-র ব্লগ বলছে তাদের [Developer API](https://pathao.com/blog/pathao-commerce-instant-delivery/) থেকে মার্চেন্টরা system-to-system ক্রেডেনশিয়াল তৈরি করতে পারে: Client ID, Client Secret আর access token। আরও বলা আছে, Pathao-র সাপোর্ট স্টাফ কখনো আপনার Client Secret বা access token চাইবে না। [Pathao-র কুরিয়ার পেজ](https://pathao.com/courier/) থেকে মার্চেন্ট হিসেবে রেজিস্টার করুন; [Shopify অ্যাপের লিস্টিং](https://apps.shopify.com/pathao-courier) বলছে ক্লায়েন্ট ক্রেডেনশিয়াল Pathao মার্চেন্ট প্যানেল থেকে আসে।
+
+**Webhook।** একই ব্লগ বলছে প্যানেলের "Webhook Integration" অংশে আপনার callback URL আর একটা secret দিলে আপনার সাইট নিজে থেকে ট্র্যাকিং আপডেট পায়।
+
+**ডকুমেন্ট কোথায়।** Pathao-র [মার্চেন্ট পেজে](https://merchant.pathao.com/login) "Can I integrate Pathao's panel with my website?" প্রশ্নের উত্তরে বলা আছে, API ব্যবহার করে ইন্টিগ্রেট করা যায়, "from the Developer API option in Pathao's Merchant Panel"। অর্থাৎ API ডকুমেন্ট মার্চেন্ট প্যানেলের ভেতরে, সাইন-আপ আর লগইনের পর। তাই এই পাবলিক পোস্টে endpoint লিস্ট করা যাচ্ছে না। base URL, টোকেন নেওয়ার কল, অর্ডারের ফিল্ড আর sandbox-এর তথ্য ওখানে দেখুন।
+
+**ওই পেজে Pathao যা প্রকাশ করে।**
+
+- চার্জ: "1% COD charge will be applicable"। ২ কেজির বেশি পণ্যে বাড়তি "15TK / Additional Kilo (SAME CITY)" আর "25TK / Additional Kilo (SUBURBS & INTER CITY)"। বেস ডেলিভারি চার্জ আসে ক্যালকুলেটর থেকে (শহর, ধরন, ওজন), টেবিল আকারে প্রকাশিত নয়।
+- গতি: ঢাকা, চট্টগ্রাম, খুলনা, রাজশাহী ও সিলেটে Standard আর Next Day ডেলিভারি ২৪–৭২ ঘণ্টায়; সারা দেশে ৪৮–৭২ ঘণ্টায়; ঢাকায় on-demand ৪–৬ ঘণ্টায়।
+- পেমেন্ট: "COD remittance payment 5 days a week"।
+
+**প্লাগিন।** [Shopify-র Pathao Courier অ্যাপ](https://apps.shopify.com/pathao-courier) Pathao Ltd.-এর। এটা একটা একটা করে বা বাল্কে অর্ডার পাঠায় আর consignment ID দিয়ে ট্র্যাক করে। ফ্রি, তবে ৬টা রিভিউয়ে রেটিং ২.১, আর রিভিউয়াররা কিছু অর্ডার-সিঙ্কের সমস্যার কথা বলেছেন। wordpress.org-এ Pathao-র নিজের প্রকাশিত কোনো WooCommerce প্লাগিন পাইনি।
+
+## এখানে Python উদাহরণ কেন নেই
+
+আমি Django ডেভেলপার, সাধারণত প্রতি কুরিয়ারে একটা `requests` কল দেখাতাম। কিন্তু header-এর নাম, ফিল্ড আর (Pathao-র ক্ষেত্রে) URL-ই পাবলিক পেজে নেই, আর আন্দাজের উদাহরণ না থাকার চেয়েও খারাপ। অফিশিয়াল ডকুমেন্ট হাতে পেলে ইন্টিগ্রেশনটা একটা ছোট ক্লায়েন্ট ক্লাস, যেমন আমার [bKash Tokenized Checkout পোস্টে](/bn/blog/bkash-tokenized-checkout-django): এনভায়রনমেন্ট থেকে ক্রেডেনশিয়াল, প্রতি কলের জন্য একটা ফাংশন, আর প্রতিটা রিকোয়েস্টে টাইমআউট।
+
+## কাজের টিপস
+
+- **consignment ID সেভ করুন।** বুকিং সফল হওয়ার মুহূর্তেই কুরিয়ারের consignment (ট্র্যাকিং) ID অর্ডারে রাখুন। স্ট্যাটাস চেকে এটা লাগবে, আর এতে একই অর্ডার দুবার বুক হয় না।
+- **বুকিংয়ের আগে অর্ডার কনফার্ম করুন।** অর্ডার কনফার্ম হওয়ার পর (ক্যাশ অন ডেলিভারিতে ক্রেতা সাড়া দেওয়ার পর) বুক করুন, নইলে রিটার্নের খরচ আপনার।
+- **key সার্ভারে রাখুন।** key, secret আর টোকেন থাকবে আপনার ব্যাকএন্ডের এনভায়রনমেন্ট ভ্যারিয়েবলে; কখনো JavaScript-এ বা ফ্রন্ট-এন্ড থেকে পড়া যায় এমন সেটিংয়ে নয়।
+- **বুকিং idempotent রাখুন।** বুকিং রিকোয়েস্ট টাইমআউট হলে আবার পাঠানোর আগে দেখুন আগেরটা হয়ে গেছে কি না।
+- **যেখানে webhook আছে সেটা নিন,** আর ব্যাকআপ হিসেবে ধীর গতির স্ট্যাটাস পোল রাখুন।
+- **কোড লেখার আগে জিজ্ঞেস করুন:** API রেফারেন্স, রেট লিমিট, sandbox, webhook সাপোর্ট আর API-র কোনো চার্জ। Steadfast আমার পড়া পেজগুলোতে ডেলিভারি চার্জ প্রকাশ করেনি, আর Pathao-র বেস চার্জ আসে তাদের ক্যালকুলেটর থেকে, তাই দুটোই লিখিতভাবে নিন।
+
+## প্লাগিনই কখন যথেষ্ট
+
+শপ WooCommerce-এ হলে Steadfast-এর অফিশিয়াল প্লাগিন দিয়ে শুরু করুন। Shopify-তে হলে Pathao-র অ্যাপ আছে। নিজের ব্যাকএন্ড থাকলে, নিজের অর্ডার ফ্লো থেকে বুকিং চালাতে চাইলে, বা দুই কুরিয়ার এক স্ক্রিনে চাইলে কাস্টম API ইন্টিগ্রেশন অর্থবহ। সেটাই [আমি Django দিয়ে বানাই](/services/django-rest-api-development), আর WordPress-এর দিকটা [এখানে](/services/wordpress-development)।
+
+## সংক্ষেপে
+
+Steadfast: key ড্যাশবোর্ড বা সাপোর্ট থেকে, অফিশিয়াল প্লাগিন পেজে তিনটা endpoint, বাকি কিছু পাবলিক নয়। Pathao: প্যানেল থেকে Client ID আর Secret, webhook সাপোর্ট আছে, endpoint পাবলিক নয়। দুটোর ক্ষেত্রেই কোড লেখার আগে কুরিয়ারের কাছে পূর্ণ ডকুমেন্ট চান।
+
+শপ বানানোর পরিকল্পনা? দেখুন [বাংলাদেশে ইকমার্স ওয়েবসাইটের খরচ](/bn/blog/ecommerce-website-cost-bangladesh), [পেমেন্ট গেটওয়ের চার্জ](/bn/blog/payment-gateway-charges-bangladesh) আর [SMS গেটওয়ে গাইড](/bn/blog/sms-gateway-bangladesh)।

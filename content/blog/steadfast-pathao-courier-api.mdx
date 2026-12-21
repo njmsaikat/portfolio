@@ -1,0 +1,88 @@
+export const metadata = {
+  title: "Steadfast and Pathao courier API integration for your online shop (2026): what is actually published",
+  seoTitle: "Steadfast and Pathao courier API integration (2026)",
+  description:
+    "Steadfast and Pathao courier API access, keys, webhooks and plugins: what each courier publishes publicly, and what you must ask them for.",
+  date: "2026-12-21",
+  tags: ["Courier", "Steadfast", "Pathao", "API", "Bangladesh"],
+  summary:
+    "Both couriers have a merchant API, and you get the keys from your merchant account or support. Steadfast's official WooCommerce plugin lists three endpoints on portal.packzy.com (create order, status by consignment ID, balance). Pathao says its Developer API gives a Client ID, Client Secret and access tokens, plus webhooks. Neither courier's full API reference is public, so ask them for it before you write code.",
+  faqs: [
+    { question: "How do I get a Steadfast courier API key?", answer: "You need a Steadfast merchant account. The official Steadfast WooCommerce plugin's page says the API-KEY and API-SECRET-KEY come from your merchant dashboard or from Steadfast support. Steadfast's hotline is 09678-045045, and registered merchants can open a ticket from the dashboard." },
+    { question: "What is the Steadfast courier API base URL?", answer: "The official Steadfast plugin on wordpress.org lists three URLs on portal.packzy.com/api/v1: create_order, status_by_cid and get_balance. Steadfast's own website doesn't publish an API reference, so confirm the rest with Steadfast." },
+    { question: "Does Pathao have a courier API?", answer: "Yes. Pathao's blog says its Developer API lets merchants generate a Client ID, Client Secret and access tokens from the platform, and that webhooks send tracking updates to a callback URL you enter. The API docs are in the Developer API option inside the Pathao Merchant Panel, so they need a merchant login." },
+    { question: "Is there an official Pathao plugin?", answer: "For Shopify, yes: the Pathao Courier app is published by Pathao Ltd. and connects with the client credentials from your Pathao merchant panel. I found no Pathao-published WooCommerce plugin on wordpress.org; the Pathao plugins there are by other developers." },
+    { question: "Can I get delivery updates without polling?", answer: "Pathao says it supports webhooks (callback URL and secret, set in the merchant panel). Steadfast's public pages don't mention webhooks, so ask Steadfast whether they're available for your account." },
+  ],
+};
+
+If you run an online shop in Bangladesh, booking each parcel by hand gets old fast. Both Steadfast and Pathao let you book and track parcels from your own site. The catch is that neither publishes its full API reference on a public page. This post says what is public, links the source, and tells you what to ask each courier for.
+
+> **About the sources.** Everything here comes from the couriers' own pages, read on 21 December 2026: [steadfast.com.bd](https://steadfast.com.bd/), its [business page](https://steadfast.com.bd/business) and [contact page](https://steadfast.com.bd/contact); the [SteadFast API plugin](https://wordpress.org/plugins/steadfast-api/) on wordpress.org, published by SteadFast Courier LTD; [Pathao's blog](https://pathao.com/blog/pathao-commerce-instant-delivery/), [Pathao's courier page](https://pathao.com/courier/) and the [Pathao Courier Shopify app](https://apps.shopify.com/pathao-courier), published by Pathao Ltd.; and [Pathao's merchant page](https://merchant.pathao.com/login). If something below says "not published", it means I couldn't find it on those pages. I haven't run any call against either courier, and I'm giving you no code for details the couriers haven't published.
+
+## Quick answer
+
+| | Steadfast | Pathao |
+| --- | --- | --- |
+| Get access | Merchant account, then API-KEY and API-SECRET-KEY from the dashboard or support | Merchant account, then Client ID and Client Secret from the Developer API section of the merchant panel |
+| Public endpoints | Three, listed on the official plugin page | None; docs are in the Developer API option of the merchant panel |
+| Webhooks | Not mentioned on public pages | Yes: callback URL and secret in the panel |
+| Sandbox | Not published | Not published |
+| Official plugin | WooCommerce (wordpress.org) | Shopify app; no WooCommerce plugin found |
+
+## Steadfast
+
+**Access.** Register as a merchant at Steadfast. The plugin's page says you need "API credentials (API-KEY and API-SECRET-KEY)" and that you can get them [from your merchant dashboard or by contacting support](https://wordpress.org/plugins/steadfast-api/). Steadfast's [contact page](https://steadfast.com.bd/contact) gives the hotline 09678-045045 and says registered merchants can open a support ticket from the dashboard.
+
+**What the public site says.** Steadfast's [home page](https://steadfast.com.bd/) lists "API and plugins", described as pushing orders from your own site and reading the status back. The [business page](https://steadfast.com.bd/business) adds that a spreadsheet of up to 500 orders can be uploaded and returns an ID and a tracking link per row.
+
+**Endpoints.** The [official plugin page](https://wordpress.org/plugins/steadfast-api/) lists these three:
+
+- Create order: `https://portal.packzy.com/api/v1/create_order`
+- Order status by consignment ID: `https://portal.packzy.com/api/v1/status_by_cid/`
+- Account balance: `https://portal.packzy.com/api/v1/get_balance`
+
+The same page says the plugin books parcels singly or in bulk, checks delivery status and balance.
+
+**Not published.** The HTTP method for each call, how the key and secret are sent (header names), the order fields, the response fields, the status values, any webhook and any sandbox. I found these only in third-party packages, which I haven't used here. Ask Steadfast support for the API documentation for your account.
+
+**Plugin.** For WooCommerce, the [SteadFast API plugin](https://wordpress.org/plugins/steadfast-api/) is by SteadFast Courier LTD. You enable it from the admin menu and enter the two credentials. If you're on WooCommerce, this is the easiest route; my [WooCommerce plugins guide](/blog/woocommerce-bkash-sslcommerz-plugins) covers the payment side.
+
+## Pathao
+
+**Access.** Pathao's blog says its [Developer API](https://pathao.com/blog/pathao-commerce-instant-delivery/) lets merchants generate system-to-system credentials: a Client ID, a Client Secret and access tokens. It adds that Pathao's support staff will never ask for your Client Secret or access token. Register as a merchant at [merchant.pathao.com](https://pathao.com/courier/); the [Shopify app listing](https://apps.shopify.com/pathao-courier) says the client credentials come from the Pathao merchant panel.
+
+**Webhooks.** The same blog says that under "Webhook Integration" in the panel you enter your callback URL and a secret, and your site then receives tracking updates automatically.
+
+**Where the docs are.** Pathao's [merchant page](https://merchant.pathao.com/login) answers "Can I integrate Pathao's panel with my website?" by saying you can, using its API, "from the Developer API option in Pathao's Merchant Panel". So the API docs sit inside the merchant panel, after sign-up and login. That's why this public post can't list endpoints. Look there for the base URL, the token call, the order fields and any sandbox details.
+
+**What Pathao publishes on that page.**
+
+- Charges: "1% COD charge will be applicable". For products over 2 kg, an extra "15TK / Additional Kilo (SAME CITY)" and "25TK / Additional Kilo (SUBURBS & INTER CITY)". The base delivery charge comes from its calculator (city, type, weight), not a published table.
+- Speed: Standard and Next Day delivery within 24–72 hours in Dhaka, Chittagong, Khulna, Rajshahi and Sylhet; nationwide within 48–72 hours; on-demand within 4–6 hours in Dhaka.
+- Payouts: "COD remittance payment 5 days a week".
+
+**Plugin.** The [Pathao Courier app for Shopify](https://apps.shopify.com/pathao-courier) is published by Pathao Ltd. It sends orders singly or in bulk and tracks them by consignment ID. It is free, but it's rated 2.1 from 6 reviews, and reviewers report some order-sync bugs. I found no WooCommerce plugin published by Pathao on wordpress.org.
+
+## Why there is no Python example here
+
+I'm a Django developer, so I'd normally show a `requests` call per courier. But the header names, the fields and (for Pathao) the URLs are exactly what the public pages don't state, and a guessed example is worse than none. Once you have the official docs, the integration is a thin client class like the one in my [bKash Tokenized Checkout post](/blog/bkash-tokenized-checkout-django): credentials from the environment, one function per call, and a timeout on every request.
+
+## Practical tips
+
+- **Store the consignment ID.** Save the courier's consignment (tracking) ID on your order the moment booking succeeds. You need it for status checks, and it stops you booking the same order twice.
+- **Confirm the order before booking.** Book only after the order is confirmed (and the buyer has answered, for cash on delivery), or you pay for returns.
+- **Keep keys server-side.** The key, secret and tokens belong in environment variables on your backend, never in JavaScript or a plugin setting that front-end code can read.
+- **Make booking idempotent.** If a booking request times out, check whether it went through before retrying.
+- **Prefer webhooks where they exist,** and keep a slow status poll as a backup.
+- **Ask before you build:** the API reference, rate limits, sandbox access, webhook support and any API charges. Steadfast publishes no delivery charges on the pages I read, and Pathao's base charge comes from its calculator, so get both in writing.
+
+## When a plugin is enough
+
+If your shop is on WooCommerce, start with Steadfast's official plugin. If it's on Shopify, Pathao's app is there. A custom API integration makes sense when you run your own backend, want booking triggered by your own order flow, or need both couriers behind one screen. That is [what I build with Django](/services/django-rest-api-development), and the WordPress side is [here](/services/wordpress-development).
+
+## The short version
+
+Steadfast: keys from the dashboard or support, three endpoints on the official plugin page, nothing else public. Pathao: Client ID and Secret from the panel, webhooks supported, endpoints not public. For both, ask the courier for the full docs before you code.
+
+Planning a shop? See [what an ecommerce website costs in Bangladesh](/blog/ecommerce-website-cost-bangladesh), [payment gateway charges](/blog/payment-gateway-charges-bangladesh) and the [SMS gateway guide](/blog/sms-gateway-bangladesh).
